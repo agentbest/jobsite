@@ -4,7 +4,7 @@ description: 経営企画の求人票は、予算・中期経営計画・M&A・I
 hub: corporate-planning
 pubDate: 2026-11-23
 tags: ["経営企画","求人票の読み方","経営戦略"]
-related: ["corporate-planning-requirements","corporate-planning-scope","corporate-planning-budget","corporate-planning-ma-pmi","corporate-planning-ipo"]
+related: ["corporate-planning-requirements","corporate-planning-job-scope","corporate-planning-budget","corporate-planning-ma-pmi","corporate-planning-ipo"]
 sources: [{"t":"会社法（e-Gov法令検索）","u":"https://laws.e-gov.go.jp/law/417AC0000000086"},{"t":"金融商品取引法（e-Gov法令検索）","u":"https://laws.e-gov.go.jp/law/323AC0000000025"}]
 ---
 経営企画の求人票は、「予算と予実管理、中期経営計画、M&A、上場準備、会議体の運営などのうち、どのテーマが仕事の中心か」「社長・CFO・管理部門長など、誰の直下で働くのか」「会社が上場企業・上場準備中・成長途中のどの段階にあるのか」の3点で読むと、仕事の中身が見えてきます。経営企画は会社ごとに担う範囲の差が特に大きい職種で、同じ職種名でも数字の管理が中心の求人と、案件を動かすことが中心の求人ではまったく違う仕事になります。この記事では、求人票の欄ごとに何を拾えばよいかを整理します。
@@ -30,7 +30,7 @@ sources: [{"t":"会社法（e-Gov法令検索）","u":"https://laws.e-gov.go.jp/
 - **会議体の運営**：取締役会や経営会議の資料作成、論点の整理、事務局
 - **全社の横断プロジェクト**：業務改革、コスト削減、新規事業の立ち上げ支援、社長室としての横断支援
 
-予算と会議体の業務名が前に並ぶ求人は、毎月・毎年の決まった流れを回すことが中心です。M&Aや上場準備が前に出る求人は、案件や期限のあるプロジェクトを動かすことが中心になります。テーマの違いは[経営企画の求人の担当範囲の読み方](/guide/corporate-planning-scope/)で詳しく扱っています。
+予算と会議体の業務名が前に並ぶ求人は、毎月・毎年の決まった流れを回すことが中心です。M&Aや上場準備が前に出る求人は、案件や期限のあるプロジェクトを動かすことが中心になります。テーマの違いは[経営企画の仕事の範囲](/guide/corporate-planning-job-scope/)で詳しく扱っています。
 
 ### 「いずれか」と書かれた業務の読み方
 

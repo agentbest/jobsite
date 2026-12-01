@@ -4,7 +4,7 @@ description: 社内SEの担当範囲は、支える相手の広さ、問い合�
 hub: corporate-it
 pubDate: 2026-11-23
 tags: ["社内SE","情報システム","仕事の範囲","コーポレートIT"]
-related: ["corporate-it-posting","corporate-it-requirements","corporate-it-scope","corporate-it-hitorijoshi","corporate-it-team-structure","corporate-it-first-90days"]
+related: ["corporate-it-posting","corporate-it-requirements","corporate-it-hitorijoshi","corporate-it-team-structure","corporate-it-first-90days"]
 sources: [{"t":"令和6年4月1日から募集時等に明示すべき事項が追加されます（厚生労働省）","u":"https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/haken-shoukai/r0604anteisokukaisei1.html"}]
 ---
 情報システム（社内SE）の担当範囲は、「誰を支えるか（1社か、グループや拠点まで含むか）」「どこまで深く持つか（問い合わせ対応から予算・計画まで）」「隣の部署との境界をどこに引くか」「定常の仕事と期限のあるプロジェクトの比率」の4つで、求人ごとに大きく違います。同じ「ヘルプデスクからインフラまで」と書かれた求人でも、社員の少ない1社だけを支えるのか、統合した複数の会社や地方の拠点まで支えるのかで、仕事の量も中身も変わります。仕事内容の業務の一覧を、この4つの軸に当てはめて読むのが基本です。
@@ -42,7 +42,7 @@ sources: [{"t":"令和6年4月1日から募集時等に明示すべき事項が�
 - **統制・セキュリティ**：「ISMS・プライバシーマークの運用と審査対応」「監査対応」「社内規程の整備」。書類づくりや証跡の管理が仕事の一部になる
 - **事業部の業務改善**：「業務の自動化」「生成AIの全社展開」「現場への定着支援」。事業部に入り込んで業務の流れを聞き取る仕事が増える
 
-少人数の部門の求人では、こうした周辺の仕事まで仕事内容に並んでいることがあります。担当領域の分け方は[情報システム部門の求人の担当範囲の読み方](/guide/corporate-it-scope/)でも扱っています。
+少人数の部門の求人では、こうした周辺の仕事まで仕事内容に並んでいることがあります。
 
 :::view
 求人をご紹介する中でよく見る傾向として、情報システムの求人は、複合機や電話、オフィスの設備、規程づくりといった周辺の仕事がどこまで範囲に入るかが、求人票に書かれていないことがあります。日々の仕事の中でそうした作業がどのくらいの割合を占めるかは、ご質問いただければ企業に確認できます。

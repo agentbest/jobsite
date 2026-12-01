@@ -4,7 +4,7 @@ description: 経営企画の担当範囲は、社内に経理・財務・IR・�
 hub: corporate-planning
 pubDate: 2026-11-23
 tags: ["経営企画","仕事の範囲","担当業務","FP&A","社長室"]
-related: ["corporate-planning-posting","corporate-planning-scope","corporate-planning-team-structure","corporate-planning-similar-jobs","business-planning-vs-corporate-planning"]
+related: ["corporate-planning-posting","corporate-planning-team-structure","corporate-planning-similar-jobs","business-planning-vs-corporate-planning"]
 sources: []
 ---
 経営企画の仕事の範囲は、求人ごとに大きく違います。違いを生むのは主に2つで、「社内に経理・財務・IR・事業企画などの部署がどこまで揃っていて、経営企画がどこで線を引かれているか」と、「数字を分析して示すところまでか、施策の実行と定着まで持つか」です。この2つが分かると、同じ「経営企画」という職種名の求人でも、入社後にどこまでを自分の仕事として持つのかが見えてきます。
@@ -23,7 +23,7 @@ sources: []
 | 立ち上げ型 | 経営企画として初めての採用、コーポレート部門の立ち上げ、オープンポジション | 経営企画以外の管理業務まで含むことがある。最も広い |
 | 補佐・アシスタント型 | 役員のサポート、リサーチ、会議資料の作成、社外との窓口、契約書の一次確認 | 判断より準備と進行が中心。将来の広がりを書く求人が多い |
 
-予実管理・FP&A型は、決まった数字の流れを精度高く回すことが中心で、経理の締めの後ろにつながる仕事です。全社横断・社長室型は、既存の部署に収まらない課題を拾う役割で、担当範囲を求人票で決め切っていないことがよくあります。案件専任型は、M&AやIPO準備など、終わりのある仕事が範囲の中心です。テーマごとの詳しい読み方は[経営企画の求人の担当範囲の読み方](/guide/corporate-planning-scope/)にまとめています。
+予実管理・FP&A型は、決まった数字の流れを精度高く回すことが中心で、経理の締めの後ろにつながる仕事です。全社横断・社長室型は、既存の部署に収まらない課題を拾う役割で、担当範囲を求人票で決め切っていないことがよくあります。案件専任型は、M&AやIPO準備など、終わりのある仕事が範囲の中心です。
 
 ## 範囲の線は「隣の部署がどこまであるか」で引かれる
 

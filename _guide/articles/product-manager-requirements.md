@@ -4,7 +4,7 @@ description: PdMの必須要件は、プロダクトを前に進めた経験を�
 hub: product-manager
 pubDate: 2026-11-23
 tags: ["プロダクトマネージャー","PdM","必須要件","歓迎要件","応募条件"]
-related: ["product-manager-posting","product-manager-from-engineer","product-manager-from-sales","product-manager-technical","product-manager-scope"]
+related: ["product-manager-posting","product-manager-from-engineer","product-manager-from-sales","product-manager-technical","product-manager-job-scope"]
 sources: []
 ---
 プロダクトマネージャー（PdM）の求人の必須要件は、「プロダクトを前に進めた経験があるか」を、PdM・エンジニア・企画など複数の入口から問う書き方が中心です。PdMという肩書きがなくても、課題を決めて要件にし、リリースして改善する流れを主導した経験があれば、届く求人は少なくありません。足りない条件があるときは、肩書き・技術・工程・領域のどれの差なのかを分けると、応募するかどうかを判断しやすくなります。
@@ -94,7 +94,7 @@ PdMの求人には、経験の年数ではなく、仕事の進め方を必須�
 3. **工程の差（一部の工程しか経験していない）**：主導した工程と関わった工程を分け、改善まで見届けた場面を示します。全体を主導した経験が必須の求人では差が残るので、担当範囲を限った求人もあわせて探すと選択肢が広がります
 4. **領域の差（業界やBtoB・BtoCの違い）**：顧客の種類や業界の知識が必須に入っていれば、その部分は置き換えにくい差です。歓迎要件に置かれているだけなら、入社後に学ぶ前提と読めます
 
-1と3は、経験の書き方で届く余地が大きい差です。2と4は、求人がどこまでを前提にしているかで判断が分かれます。担当範囲の違いは[プロダクトマネージャーの求人の担当範囲の読み方](/guide/product-manager-scope/)も参考にしてください。
+1と3は、経験の書き方で届く余地が大きい差です。2と4は、求人がどこまでを前提にしているかで判断が分かれます。担当範囲の違いは[プロダクトマネージャーの仕事の範囲](/guide/product-manager-job-scope/)も参考にしてください。
 
 ## 職務経歴書で条件と照らし合わせやすくする
 

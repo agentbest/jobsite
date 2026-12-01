@@ -131,8 +131,6 @@ TOPICS_EXTRA = {
         ('career-tanaoroshi', '経験の棚卸しのしかた｜求人の要件と照らす'),
         ('oubo-mae-chousa', '応募前に会社について調べておくこと'),
         ('oubo-kanri', '応募した求人の管理のしかた'),
-        ('oubo-shippai', '応募しても書類が通らないときの見直し方'),
-        ('saiyou-shinsa', '中途採用の書類選考で見られるところ'),
     ],
     'selection': [
         ('ichiji-mensetsu', '一次面接で見られること｜現場の担当者の視点'),

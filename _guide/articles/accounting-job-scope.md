@@ -4,12 +4,12 @@ description: 経理の担当範囲は、決算の深さだけでなく、財務�
 hub: accounting
 pubDate: 2026-11-23
 tags: ["経理","仕事の範囲","担当業務","経理財務","グループ経理"]
-related: ["accounting-posting","accounting-scope","accounting-team-structure","accounting-tax","accounting-similar-jobs"]
+related: ["accounting-posting","accounting-team-structure","accounting-tax","accounting-similar-jobs"]
 sources: []
 ---
 経理の仕事の範囲は、求人ごとに3つの方向で違います。財務・税務・管理会計・総務などの隣の業務へどこまで広がるかという「横」、単体の1社か、子会社を含むグループか、顧客企業を何社も持つかという「量」、不動産・製造・ソフトウェアなど業種ごとに出てくる会計の論点という「業種」です。日次から開示までのどこまでを持つかという決算の深さに加えて、この3つを読むと、同じ「経理」の求人の違いがはっきりします。
 
-決算の深さ（日次・月次・年次・連結・開示）の読み方は[経理の求人の担当範囲の読み方](/guide/accounting-scope/)と[経理の求人票の読み方](/guide/accounting-posting/)で扱っています。この記事では、それ以外の3つの方向に絞って整理します。
+決算の深さ（日次・月次・年次・連結・開示）の読み方は[経理の求人票の読み方](/guide/accounting-posting/)で扱っています。この記事では、それ以外の3つの方向に絞って整理します。
 
 ## 横の広がり：経理の隣にある業務をどこまで持つか
 

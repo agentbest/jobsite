@@ -4,7 +4,7 @@ description: 採用担当の仕事の範囲は、1人で全工程を持つか分
 hub: recruiter
 pubDate: 2026-11-23
 tags: ["採用担当","仕事の範囲","人事"]
-related: ["recruiter-posting","recruiter-scope","recruiter-team-structure","recruiter-employer-branding","recruiter-rpo","recruiter-manager"]
+related: ["recruiter-posting","recruiter-team-structure","recruiter-employer-branding","recruiter-rpo","recruiter-manager"]
 sources: []
 ---
 採用担当の求人は、同じ「採用全般」と書かれていても、実際の担当範囲は3つの点で大きく違います。1つ目は「担当の持ち方」で、1人で採用の全工程を持つのか、職種や工程ごとに分担するのか。2つ目は「決める範囲」で、決まった手法を回すのか、手法・予算・採用計画まで自分で決めるのか。3つ目は「採用の外の仕事」で、労務や研修、制度づくりなどをどこまで兼ねるのかです。この3つで求人を読むと、入社後の毎日の仕事と、身につく経験の見当がつきます。
