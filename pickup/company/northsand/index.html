@@ -7,7 +7,7 @@
 <meta name="description" content="ノースサンドへの転職を考える方へ。ITコンサルタントの仕事、年収の目安、働き方、募集中のポジションを、エージェントベストがまとめました。IT業界未経験向けの募集もあります。">
 <link rel="canonical" href="https://jobs.agent-best.net/pickup/company/northsand/">
 <meta property="og:type" content="website"><meta property="og:title" content="ノースサンドへの転職｜ITコンサルタントの年収・選考・求人｜エージェントベスト"><meta property="og:description" content="ノースサンドへの転職を考える方へ。ITコンサルタントの仕事、年収の目安、働き方、募集中のポジションを、エージェントベストがまとめました。IT業界未経験向けの募集もあります。"><meta property="og:url" content="https://jobs.agent-best.net/pickup/company/northsand/">
-<meta property="og:image" content="https://images.unsplash.com/photo-1779275859289-9bcf24ee065a?w=1200&q=75"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jobs.agent-best.net/assets/pickup-visuals/consulting-1200.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="image" href="/assets/pickup-visuals/consulting-1536.webp" fetchpriority="high">
 <link rel="icon" href="/favicon.ico">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1XXMP8Y1B4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-1XXMP8Y1B4');</script>
@@ -187,23 +187,81 @@ footer dt{font-weight:700}footer dd{margin:0}
 .deck__meta span{color:var(--ink-faint)}
 .deck__meta a{margin-left:auto;color:var(--navy)}
 @media (max-width:760px){.gr-hl{grid-template-columns:1fr 1fr}.gr-st,.decks,.gr-mk{grid-template-columns:1fr}}
+/* 2026-12: 全特集共通のオリジナルビジュアルとエディトリアル仕上げ */
+.top .wrap{height:88px;border-bottom:1px solid rgba(225,230,240,.16)}
+.hero{min-height:850px;min-height:clamp(740px,92svh,1000px);padding-top:120px;background-position:center;background-color:#0b1729;isolation:isolate}
+.hero::before{z-index:-1;background:linear-gradient(90deg,rgba(7,17,33,.85) 0%,rgba(7,17,33,.65) 38%,rgba(7,17,33,.12) 75%),linear-gradient(0deg,rgba(7,17,33,.85),transparent 46%)}
+.hero .wrap{padding-bottom:56px}
+.hero--index{min-height:670px;min-height:clamp(620px,80svh,820px)}
+.hero--feature{min-height:760px}
+.hero h1{font-size:clamp(32px,4.8vw,60px);max-width:960px;line-height:1.42;letter-spacing:.025em;text-shadow:0 2px 24px rgba(3,12,24,.15)}
+.hero .label{display:flex;align-items:center;gap:16px;color:#e8cb92;font-size:11px;letter-spacing:.22em;margin-bottom:24px}
+.hero .label::before{content:"";display:block;width:32px;height:1px;background:#d5b77b}
+.hero p{max-width:620px;color:#e0e6ef;line-height:2}
+.hero .cap{font-size:11px;color:#b2bece;margin-bottom:0;max-width:880px}
+.strip{max-width:880px;margin-top:36px;border-color:rgba(213,183,123,.4)}
+.strip div{padding:22px 20px 10px 0}
+.strip b{color:#f2dfb9}
+.btn{background:#b99a5d;color:#091629;box-shadow:0 6px 20px rgba(0,0,0,.12);border-radius:4px;padding:15px 28px;transition:background .2s,transform .2s}
+.btn:hover{background:#dbc18f;color:#091629;transform:translateY(-1px)}
+.btn--line{background:rgba(8,23,42,.22);border-color:rgba(238,242,247,.65);color:#fff;box-shadow:none}
+.btn--line:hover{background:rgba(255,255,255,.12);color:#fff}
+.top .btn{padding:10px 20px}
+.ph{border-radius:2px;background:#0b1729;box-shadow:0 22px 54px rgba(8,20,39,.12);isolation:isolate}
+.ph img{object-position:72% center;transition:transform .6s}
+.ph::after{content:"";position:absolute;inset:12px;border:1px solid rgba(232,203,146,.3);pointer-events:none}
+.night{background-position:center 62%}
+.night::before{background:linear-gradient(100deg,rgba(5,15,30,.94),rgba(5,15,30,.72))}
+.closing{background-position:center 50%;padding:112px 0}
+.closing::before{background:linear-gradient(100deg,rgba(5,15,30,.86),rgba(5,15,30,.58))}
+.pklist .pk{border-radius:2px;border-color:var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
+.pklist .pk:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(7,17,33,.12);border-color:#b99a5d}
+.pklist .pk__img{position:relative;overflow:hidden;background:#0b1729;aspect-ratio:16/10;border-bottom:1px solid rgba(185,154,93,.45)}
+.pk__img img{width:100%;height:100%;object-fit:cover;object-position:68% center;transition:transform .6s}
+.pk:hover .pk__img img{transform:scale(1.045)}
+.pk__img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,13,27,.5),transparent 60%);pointer-events:none}
+.pk__view{position:absolute;bottom:16px;right:16px;z-index:1;font:10px var(--mono);letter-spacing:.14em;color:#ead2a4}
+.pklist .pk__body{padding:22px 22px 26px;gap:9px;flex:1}
+.pklist .pk__body small{font-size:10px;line-height:1.7;letter-spacing:.1em;color:var(--gold)}
+.pklist .pk__body b{font-size:18px}
+.pklist .pk__body em{padding-top:12px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b99a5d;outline-offset:5px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#b9cce9}}
+:root[data-theme="dark"]{--navy:#b9cce9}
+.stairs .stair,.gr-mk{background:#10233e}
+@media(max-width:760px){
+  .top .wrap{height:76px}.top .brand{font-size:14px}.top .brand small{display:block;margin:0;font-size:10px}
+  .top .btn{font-size:12px;padding:9px 12px;white-space:nowrap}
+  .hero,.hero--feature,.hero--index{min-height:0;padding-top:142px;background-position:65% center}
+  .hero::before{background:linear-gradient(90deg,rgba(7,17,33,.83),rgba(7,17,33,.44)),linear-gradient(0deg,rgba(7,17,33,.95),transparent 80%)}
+  .hero .wrap{padding-bottom:38px}.hero h1{font-size:clamp(26px,6.4vw,40px);line-height:1.5;margin-bottom:24px}
+  .hero .label{font-size:10px;letter-spacing:.12em;margin-bottom:20px;gap:10px}.hero .label::before{width:22px;flex-shrink:0}
+  .hero p{font-size:14px;line-height:1.95}.hero .ctas{gap:10px}.hero .ctas .btn{font-size:13px;padding:12px 16px}
+  .strip{margin-top:30px;gap:18px 12px}.strip div{padding:16px 0 0}.strip b{font-size:29px}.strip span{font-size:11px}
+  .strip.strip--3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.strip.strip--3 b{font-size:25px}
+  .sec{padding:64px 0}.ph{aspect-ratio:5/4}.ph--wide{aspect-ratio:16/10}
+  .closing{padding:80px 0}.closing .btn{font-size:14px;padding:14px 18px}
+  .pklist .pk__img{aspect-ratio:16/9}.pklist .pk__body{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
+
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/">エージェントベスト<small>おすすめ企業特集</small></a>
   <a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=northsand" target="_blank" rel="noopener" data-consult="pickup-northsand">無料で相談する</a>
 </div></header>
-<section class="hero" style="background-image:url('https://images.unsplash.com/photo-1779275859289-9bcf24ee065a?w=2000&q=75')"><div class="wrap">
+<section class="hero" style="background-image:url('/assets/pickup-visuals/consulting-1536.webp')"><div class="wrap">
   <p class="label">NORTHSAND ／ CAREER GUIDE</p>
   <h1>“人”を大切にするコンサルティングファームで、<br>大手企業のIT・業務改革を担う。</h1>
   <p>ノースサンドへの転職を考えている方へ。ITコンサルタントの仕事、年収の目安、働き方、募集中のポジションまで、エージェントベストがまとめました。</p>
   <div class="ctas"><a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=northsand" target="_blank" rel="noopener" data-consult="pickup-northsand">ノースサンドへの転職を相談する（無料）</a><a class="btn btn--line" href="#jobs">募集中のポジション</a></div>
   <div class="strip"><div><b>2,304<small>名</small></b><span>従業員数（2026年7月末時点）</span></div><div><b>約9<small>割</small></b><span>プロジェクトの継続率</span></div><div><b>約8<small>割</small></b><span>プライム案件の割合</span></div><div><b>6<small>％程度</small></b><span>離職率</span></div></div>
-  <p class="cap">出典：同社の採用サイト・会社概要（2026年11月時点）／写真はイメージです</p>
+  <p class="cap">出典：同社の採用サイト・会社概要（2026年11月時点）／写真はイメージです<br>画像はAI生成のイメージです</p>
 </div></section>
 <section class="sec"><div class="wrap split">
-  <div class="ph"><img src="https://images.unsplash.com/photo-1681489933902-bb3644b91d65?w=1000&q=75" alt="オフィスビルの外観（イメージ）" loading="lazy"></div>
+  <div class="ph"><img src="/assets/pickup-visuals/architecture-1536.webp" alt="ガラス建築と朝の光（AI生成のイメージ・実際の企業施設ではありません）" loading="lazy"></div>
   <div><div class="chapter"><i>01</i><span>COMPANY</span></div><h2>どんな会社か</h2>
   <p class="lead" style="margin-bottom:24px">事業・IT戦略の立案からプロジェクトマネジメント、最新テクノロジーの導入支援までを手がけるコンサルティングファームです。2015年7月設立、本社は東京・銀座です。</p><ul class="points"><li><b>東京・大阪・福岡に拠点</b><p>東京・大阪・福岡に拠点があります。東証グロース市場に上場しています。</p></li><li><b>大手クライアントが中心</b><p>金融、製造、人材、通信などの大手企業を担当します。外資・内資は問いません。</p></li><li><b>働きやすさの認定・認証</b><p>「働きがいのある会社」に9年連続で認定されています。人的資本の開示（ISO30414）や情報セキュリティ（ISO/IEC 27001）の認証も取得しています。</p></li></ul><p class="cap">設立2015年7月／資本金4,717百万円／従業員2,304名（2026年7月末時点）。出典：同社の会社概要</p></div>
 </div></section>
@@ -218,7 +276,7 @@ footer dt{font-weight:700}footer dd{margin:0}
   <p class="cap">出典：同社の有価証券報告書（2026年4月）・2027年1月期第2四半期決算短信（2026年9月）、IDC Japan『国内ITサービス市場予測』（2026年3月）・『国内ビジネスコンサルティング市場予測』（2025年12月）</p>
 </div></section>
 <section class="sec sec--alt"><div class="wrap">
-  <div class="split split--rev"><div class="ph ph--wide"><img src="https://images.unsplash.com/photo-1681505531034-8d67054e07f6?w=1200&q=75" alt="書類の上で握手を交わす様子（イメージ）" loading="lazy"></div>
+  <div class="split split--rev"><div class="ph ph--wide"><img src="/assets/pickup-visuals/consulting-1536.webp" alt="都市を望むボードルーム（AI生成のイメージ・実際の企業施設ではありません）" loading="lazy"></div>
   <div><div class="chapter"><i>03</i><span>WORK</span></div><h2>ノースサンドのコンサルタントの仕事</h2><p class="lead" style="margin:0">大手クライアントを中心に、業務改革からIT戦略立案、IT導入、新規事業立案まで、幅広いコンサルティングを担当します。</p></div></div>
   <div class="process" style="margin-top:48px"><div><span class="n">POINT 1</span><b>IT戦略からPMOまで</b><p>IT戦略立案、ITコスト削減、ITシステム調達、PMOなどのプロジェクトマネジメントを担います。</p></div><div><span class="n">POINT 2</span><b>業務とITの両面から</b><p>業務改革、業務分析、業務設計などの、プロセス・ITコンサルティングに携わります。</p></div><div><span class="n">POINT 3</span><b>大規模プロジェクトに関わる</b><p>大規模な基幹システムの刷新など、各種プロジェクトのマネジメントも担当します。</p></div><div><span class="n">POINT 4</span><b>入社後の支援が手厚い</b><p>営業担当のキャリアパートナーが、案件やキャリアの相談に乗ります。研修やOJTもあります。</p></div></div><p class="oneperson">配属先は、キャリアパートナーとの相談、提案面談、現場リーダーとお客様との面談を経て決まります（同社の採用サイトより）。</p>
 </div></section>
@@ -228,7 +286,7 @@ footer dt{font-weight:700}footer dd{margin:0}
   <div class="realized"><div><small>年間休日</small><b>120日以上</b></div><div><small>昇給・昇格</small><b>年1回（4月）</b></div></div>
   <p class="breakdown">年俸制で、固定残業40時間分を含みます（超過分は別途支給）。勤務時間は10:00〜19:00で、クライアント先に準じます。フレックスタイム制はなく、リモート可能な案件もありますが、出社が前提です。</p><p class="cap">出典：同社の公開求人票・採用サイト（2026年11月時点）</p>
 </div></section>
-<section class="sec night" style="background-image:url('https://images.unsplash.com/photo-1634201580620-110223756709?w=2000&q=75')"><div class="wrap">
+<section class="sec night" style="background-image:url('/assets/pickup-visuals/consulting-1536.webp')"><div class="wrap">
   <div class="chapter"><i>05</i><span>SELECTION</span></div><h2>選考は、書類と面接。</h2><p class="lead">選考の詳しい流れは公開されていません。ポジションによって異なります。</p>
   <div class="timeline"><div class="us"><span class="t">BEFORE</span><b>当社と面談</b><p>経歴の棚卸しと、どのポジションで受けるかを一緒に決めます。</p></div><div><span class="t">STEP 1</span><b>書類選考</b><p>履歴書・職務経歴書で選考します。</p></div><div><span class="t">STEP 2</span><b>面接</b><p>回数はポジションによります。</p></div><div><span class="t">STEP 3</span><b>内定</b><p>条件を確認したうえで、入社を決めます。</p></div></div>
   <p class="cap">詳しい流れは相談時にお伝えします／写真はイメージです</p>
@@ -238,7 +296,7 @@ footer dt{font-weight:700}footer dd{margin:0}
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-g="g0">コンサルタント</button><button role="tab" aria-selected="false" data-g="g1">営業</button><button role="tab" aria-selected="false" data-g="g2">人事・コーポレート</button></div><ul class="joblist" data-g="g0"><li><a href="/job/recFo9WxESwz2lK8L/?utm_source=pickup&utm_medium=company-lp&utm_campaign=northsand"><b>コンサルタント【東京/大阪/福岡】【全ポジション】<span class="pick">厳選</span></b><span class="sal">400万円〜（ポジションにより異なる）</span></a></li><li><a href="/job/recXLgcHlydMGjmwC/?utm_source=pickup&utm_medium=company-lp&utm_campaign=northsand"><b>コンサルタント【IT業界未経験】【東京/大阪】<span class="pick">厳選</span></b><span class="sal">400万円〜</span></a></li></ul><ul class="joblist" data-g="g1" hidden><li><a href="/job/recN8TYahNRFrbVFq/?utm_source=pickup&utm_medium=company-lp&utm_campaign=northsand"><b>コンサルティング事業部 / 営業【東京】</b><span class="sal">500〜1,000万円</span></a></li><li><a href="/job/recugkQbu3AEhE5uT/?utm_source=pickup&utm_medium=company-lp&utm_campaign=northsand"><b>コンサルティング事業部 / 営業【大阪】</b><span class="sal">500〜1,000万円</span></a></li></ul><ul class="joblist" data-g="g2" hidden><li><a href="/job/recaKeKBWs2HUcikw/?utm_source=pickup&utm_medium=company-lp&utm_campaign=northsand"><b>人事部 / 人的資本推進チーム【東京】</b><span class="sal">400〜650万円</span></a></li><li><a href="/job/recS2ht3SIjtlCL4e/?utm_source=pickup&utm_medium=company-lp&utm_campaign=northsand"><b>人事部 / フォローアップチーム【東京】</b><span class="sal">350〜700万円</span></a></li><li><a href="/job/recTLgssVq1CY3oTp/?utm_source=pickup&utm_medium=company-lp&utm_campaign=northsand"><b>人事部 / 広報担当クリエイター【東京】</b><span class="sal">400〜700万円</span></a></li><li><a href="/job/rec8Cajfepvgo4PMS/?utm_source=pickup&utm_medium=company-lp&utm_campaign=northsand"><b>人事部 / キャリア採用 メンバー【東京】</b><span class="sal">400〜600万円</span></a></li><li><a href="/job/recjUmtQBWHVfmt5F/?utm_source=pickup&utm_medium=company-lp&utm_campaign=northsand"><b>コーポレート本部 / 法務【東京】</b><span class="sal">450〜700万円</span></a></li><li><a href="/job/recaoFIpdJX6VrMn5/?utm_source=pickup&utm_medium=company-lp&utm_campaign=northsand"><b>コーポレート本部 / 労務 / 産業保健師【東京】</b><span class="sal">400〜600万円</span></a></li><li><a href="/job/rec7is5o37445VzYf/?utm_source=pickup&utm_medium=company-lp&utm_campaign=northsand"><b>コーポレート本部 / 労務 / 臨床心理士【東京】</b><span class="sal">400〜600万円</span></a></li></ul>
 </div></section>
 <section class="sec sec--alt"><div class="wrap">
-  <div class="split"><div class="ph ph--wide"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1200&q=75" alt="打ち合わせの様子（イメージ）" loading="lazy"></div>
+  <div class="split"><div class="ph ph--wide"><img src="/assets/pickup-visuals/sales-1536.webp" alt="対話のためのビジネスラウンジ（AI生成のイメージ・実際の企業施設ではありません）" loading="lazy"></div>
   <div><div class="chapter"><i>07</i><span>FIT</span></div><h2>応募条件と、合う人</h2><p class="lead" style="margin:0">応募条件は、コンサルタント各ポジションの求人票のとおりです。合う人は、同社が求人票で示している人物像をもとにまとめました。</p></div></div>
   <div class="fit" style="margin-top:40px"><div><h3>応募条件（コンサルタント）</h3><ul><li>【コンサルタント】IT領域でのエンジニアの実務経験2年以上（設計〜開発、アプリ・インフラ不問）</li><li>【シニアコンサルタント】設計〜開発の経験3年以上と、PL・PM・PMOなどのマネジメント経験2年以上</li><li>【マネージャー】プロジェクトマネジメント経験3年以上</li><li>【IT業界未経験の募集】社会人経験2年以上で、コンサルタントを志す方。論理的なコミュニケーションと思考力、PCでの資料作成経験</li></ul></div><div><h3>合う人</h3><ul><li>向上心が強く、新しいことにも果敢にチャレンジしたい人</li><li>お客様や上司、メンバーの指摘を素直に受け止め、改善を提案できる人</li><li>業界を問わず、IT領域から経営戦略まで幅広く経験したい人</li><li>一人ひとりの裁量が大きく、意思決定が速い環境で働きたい人</li></ul></div></div>
 </div></section>
@@ -257,14 +315,14 @@ footer dt{font-weight:700}footer dd{margin:0}
   <details><summary>IT業界の経験がなくても応募できますか？</summary><p>「IT業界未経験」の募集があります。応募条件は、社会人経験が2年以上あり、コンサルタントを志す方です。入社後は研修とOJTで、先輩がフォローします。</p></details><details><summary>働く場所と時間を教えてください。</summary><p>勤務地は参画するクライアント先が中心です。勤務時間は10:00〜19:00で、クライアント先に準じます。フレックスタイム制はなく、リモート可能な案件もあります。</p></details><details><summary>評価や昇給はどのように決まりますか？</summary><p>粗利・稼働率・現場評価・会社貢献の4つの軸で評価されます。昇給・昇格は年1回、4月です。</p></details><details><summary>入社後のプロジェクトはどう決まりますか？</summary><p>キャリアパートナーとのキャリア相談のあと、提案面談を設定します。現場リーダーとお客様との面談を経て、アサイン先が決まります。</p></details>
   <details><summary>相談したら必ず応募しないといけませんか？</summary><p>いいえ。話を聞いてから決めていただいて大丈夫です。ノースサンド以外の選択肢も一緒に検討できます。</p></details>
 </div></section>
-<section class="closing" style="background-image:url('https://images.unsplash.com/photo-1606044466411-207a9a49711f?w=2000&q=75')"><div class="wrap">
+<section class="closing" style="background-image:url('/assets/pickup-visuals/architecture-1536.webp')"><div class="wrap">
   <h2>まずは、話を聞いてみませんか。</h2><p>どのポジションが合うか、今の経歴でどう見られるかからお話しします。相談は無料です。</p>
   <a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=northsand" target="_blank" rel="noopener" data-consult="pickup-northsand">無料で相談する（オンライン30分）</a>
 </div></section>
 <footer><div class="wrap">
   <dl><dt>運営</dt><dd>株式会社エージェントベスト</dd><dt>許可番号</dt><dd>有料職業紹介事業 13-ユ-316964</dd><dt>所在地</dt><dd>東京都港区六本木4-8-7 嶋田ビル5階</dd></dl>
-  <p>掲載している数字・条件は、ノースサンドの採用サイト・公開求人票・会社概要（2026年11月時点）にもとづきます。最新の条件はご相談時にご確認ください。写真はイメージで、同社とは関係ありません。</p>
-  <p>写真：Unsplash（Ryusei Machida／Sho Shimada／Amina Atar／Javier Haro／Dylan Gillis／Marek Okon）</p>
+  <p>掲載している数字・条件は、ノースサンドの採用サイト・公開求人票・会社概要（2026年11月時点）にもとづきます。最新の条件はご相談時にご確認ください。画像はAI生成のイメージで、実際の企業・施設とは関係ありません。</p>
+  <p>ビジュアル：エージェントベスト特集用オリジナル（AI生成）</p>
   <p><a href="/pickup/">厳選特集の一覧</a>｜<a href="https://lp.consultenshoku.com/">コンサル転職のキャリア支援（特設サイト）</a>｜<a href="/">求人を探す</a>｜<a href="/company/">企業を探す</a></p>
 </div></footer>
 <a class="btn float" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=northsand" target="_blank" rel="noopener" data-consult="pickup-northsand">無料で相談する</a>

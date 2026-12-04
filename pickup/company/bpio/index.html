@@ -7,7 +7,7 @@
 <meta name="description" content="BPIOへの転職を考える方へ。経理・労務BPOとDXコンサルの仕事、年収の目安、募集中のポジションを、エージェントベストがまとめました。">
 <link rel="canonical" href="https://jobs.agent-best.net/pickup/company/bpio/">
 <meta property="og:type" content="website"><meta property="og:title" content="BPIOへの転職｜経理・労務BPO／DXコンサルの年収・選考・求人｜エージェントベスト"><meta property="og:description" content="BPIOへの転職を考える方へ。経理・労務BPOとDXコンサルの仕事、年収の目安、募集中のポジションを、エージェントベストがまとめました。"><meta property="og:url" content="https://jobs.agent-best.net/pickup/company/bpio/">
-<meta property="og:image" content="https://images.unsplash.com/photo-1758095520684-99d5a1cc2768?w=1200&q=75"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jobs.agent-best.net/assets/pickup-visuals/consulting-1200.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="image" href="/assets/pickup-visuals/consulting-1536.webp" fetchpriority="high">
 <link rel="icon" href="/favicon.ico">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1XXMP8Y1B4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-1XXMP8Y1B4');</script>
@@ -187,23 +187,81 @@ footer dt{font-weight:700}footer dd{margin:0}
 .deck__meta span{color:var(--ink-faint)}
 .deck__meta a{margin-left:auto;color:var(--navy)}
 @media (max-width:760px){.gr-hl{grid-template-columns:1fr 1fr}.gr-st,.decks,.gr-mk{grid-template-columns:1fr}}
+/* 2026-12: 全特集共通のオリジナルビジュアルとエディトリアル仕上げ */
+.top .wrap{height:88px;border-bottom:1px solid rgba(225,230,240,.16)}
+.hero{min-height:850px;min-height:clamp(740px,92svh,1000px);padding-top:120px;background-position:center;background-color:#0b1729;isolation:isolate}
+.hero::before{z-index:-1;background:linear-gradient(90deg,rgba(7,17,33,.85) 0%,rgba(7,17,33,.65) 38%,rgba(7,17,33,.12) 75%),linear-gradient(0deg,rgba(7,17,33,.85),transparent 46%)}
+.hero .wrap{padding-bottom:56px}
+.hero--index{min-height:670px;min-height:clamp(620px,80svh,820px)}
+.hero--feature{min-height:760px}
+.hero h1{font-size:clamp(32px,4.8vw,60px);max-width:960px;line-height:1.42;letter-spacing:.025em;text-shadow:0 2px 24px rgba(3,12,24,.15)}
+.hero .label{display:flex;align-items:center;gap:16px;color:#e8cb92;font-size:11px;letter-spacing:.22em;margin-bottom:24px}
+.hero .label::before{content:"";display:block;width:32px;height:1px;background:#d5b77b}
+.hero p{max-width:620px;color:#e0e6ef;line-height:2}
+.hero .cap{font-size:11px;color:#b2bece;margin-bottom:0;max-width:880px}
+.strip{max-width:880px;margin-top:36px;border-color:rgba(213,183,123,.4)}
+.strip div{padding:22px 20px 10px 0}
+.strip b{color:#f2dfb9}
+.btn{background:#b99a5d;color:#091629;box-shadow:0 6px 20px rgba(0,0,0,.12);border-radius:4px;padding:15px 28px;transition:background .2s,transform .2s}
+.btn:hover{background:#dbc18f;color:#091629;transform:translateY(-1px)}
+.btn--line{background:rgba(8,23,42,.22);border-color:rgba(238,242,247,.65);color:#fff;box-shadow:none}
+.btn--line:hover{background:rgba(255,255,255,.12);color:#fff}
+.top .btn{padding:10px 20px}
+.ph{border-radius:2px;background:#0b1729;box-shadow:0 22px 54px rgba(8,20,39,.12);isolation:isolate}
+.ph img{object-position:72% center;transition:transform .6s}
+.ph::after{content:"";position:absolute;inset:12px;border:1px solid rgba(232,203,146,.3);pointer-events:none}
+.night{background-position:center 62%}
+.night::before{background:linear-gradient(100deg,rgba(5,15,30,.94),rgba(5,15,30,.72))}
+.closing{background-position:center 50%;padding:112px 0}
+.closing::before{background:linear-gradient(100deg,rgba(5,15,30,.86),rgba(5,15,30,.58))}
+.pklist .pk{border-radius:2px;border-color:var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
+.pklist .pk:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(7,17,33,.12);border-color:#b99a5d}
+.pklist .pk__img{position:relative;overflow:hidden;background:#0b1729;aspect-ratio:16/10;border-bottom:1px solid rgba(185,154,93,.45)}
+.pk__img img{width:100%;height:100%;object-fit:cover;object-position:68% center;transition:transform .6s}
+.pk:hover .pk__img img{transform:scale(1.045)}
+.pk__img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,13,27,.5),transparent 60%);pointer-events:none}
+.pk__view{position:absolute;bottom:16px;right:16px;z-index:1;font:10px var(--mono);letter-spacing:.14em;color:#ead2a4}
+.pklist .pk__body{padding:22px 22px 26px;gap:9px;flex:1}
+.pklist .pk__body small{font-size:10px;line-height:1.7;letter-spacing:.1em;color:var(--gold)}
+.pklist .pk__body b{font-size:18px}
+.pklist .pk__body em{padding-top:12px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b99a5d;outline-offset:5px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#b9cce9}}
+:root[data-theme="dark"]{--navy:#b9cce9}
+.stairs .stair,.gr-mk{background:#10233e}
+@media(max-width:760px){
+  .top .wrap{height:76px}.top .brand{font-size:14px}.top .brand small{display:block;margin:0;font-size:10px}
+  .top .btn{font-size:12px;padding:9px 12px;white-space:nowrap}
+  .hero,.hero--feature,.hero--index{min-height:0;padding-top:142px;background-position:65% center}
+  .hero::before{background:linear-gradient(90deg,rgba(7,17,33,.83),rgba(7,17,33,.44)),linear-gradient(0deg,rgba(7,17,33,.95),transparent 80%)}
+  .hero .wrap{padding-bottom:38px}.hero h1{font-size:clamp(26px,6.4vw,40px);line-height:1.5;margin-bottom:24px}
+  .hero .label{font-size:10px;letter-spacing:.12em;margin-bottom:20px;gap:10px}.hero .label::before{width:22px;flex-shrink:0}
+  .hero p{font-size:14px;line-height:1.95}.hero .ctas{gap:10px}.hero .ctas .btn{font-size:13px;padding:12px 16px}
+  .strip{margin-top:30px;gap:18px 12px}.strip div{padding:16px 0 0}.strip b{font-size:29px}.strip span{font-size:11px}
+  .strip.strip--3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.strip.strip--3 b{font-size:25px}
+  .sec{padding:64px 0}.ph{aspect-ratio:5/4}.ph--wide{aspect-ratio:16/10}
+  .closing{padding:80px 0}.closing .btn{font-size:14px;padding:14px 18px}
+  .pklist .pk__img{aspect-ratio:16/9}.pklist .pk__body{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
+
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/">エージェントベスト<small>おすすめ企業特集</small></a>
   <a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=bpio" target="_blank" rel="noopener" data-consult="pickup-bpio">無料で相談する</a>
 </div></header>
-<section class="hero" style="background-image:url('https://images.unsplash.com/photo-1758095520684-99d5a1cc2768?w=2000&q=75')"><div class="wrap">
+<section class="hero" style="background-image:url('/assets/pickup-visuals/consulting-1536.webp')"><div class="wrap">
   <p class="label">BPIO ／ CAREER GUIDE</p>
   <h1>経理・労務の代行から、<br>バックオフィスのDXまで。</h1>
   <p>BPIOへの転職を考えている方へ。経理・労務BPOとDXコンサルの仕事、年収、募集中のポジションまで、エージェントベストがまとめました。</p>
   <div class="ctas"><a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=bpio" target="_blank" rel="noopener" data-consult="pickup-bpio">BPIOへの転職を相談する（無料）</a><a class="btn btn--line" href="#jobs">募集中のポジション</a></div>
   <div class="strip"><div><b>180<small>社以上</small></b><span>BPOのお客様の数（2026年6月時点）</span></div><div><b>94<small>名</small></b><span>従業員数（2026年6月現在）</span></div><div><b>100<small>%</small></b><span>自社スタッフ率（外部委託を使わない運用）</span></div><div><b>125<small>日</small></b><span>年間休日（完全週休2日制）</span></div></div>
-  <p class="cap">出典：同社の公式サイト、公開求人票（2026年11月時点）／写真はイメージです</p>
+  <p class="cap">出典：同社の公式サイト、公開求人票（2026年11月時点）／写真はイメージです<br>画像はAI生成のイメージです</p>
 </div></section>
 <section class="sec"><div class="wrap split">
-  <div class="ph"><img src="https://images.unsplash.com/photo-1681489933902-bb3644b91d65?w=1000&q=75" alt="オフィスビルの外観（イメージ）" loading="lazy"></div>
+  <div class="ph"><img src="/assets/pickup-visuals/architecture-1536.webp" alt="ガラス建築と朝の光（AI生成のイメージ・実際の企業施設ではありません）" loading="lazy"></div>
   <div><div class="chapter"><i>01</i><span>COMPANY</span></div><h2>どんな会社か</h2>
   <p class="lead" style="margin-bottom:24px">経理・労務・総務のBPOとDX支援を手がける会社です。Sevenrich会計事務所を母体とし、2023年4月に事業譲渡で独立して設立されました。</p><ul class="points"><li><b>4つのサービス</b><p>経理BPO、労務BPO、DX支援、採用代行（RPO）を提供しています。実務の代行と、仕組みづくりの両方を担います。</p></li><li><b>お客様の自走まで伴走する</b><p>代行しながら業務を見直し、最終的にお客様へ業務をお戻しすることを目指しています。「関わる全ての会社に、最適なバックオフィス環境を実現していきたい」がビジョンです。</p></li><li><b>東京・札幌・福岡・大阪に拠点</b><p>東京本社は渋谷、札幌にも本社があります。福岡と大阪に事務所があります。求人は東京・札幌・福岡で出ています。</p></li></ul><p class="cap">設立2023年4月（母体のSevenrich会計事務所は2011年設立）／従業員94名（2026年6月現在）。出典：同社の会社概要</p></div>
 </div></section>
@@ -218,7 +276,7 @@ footer dt{font-weight:700}footer dd{margin:0}
   <p class="cap">出典：同社公式サイト（トップ・会社概要・お知らせ、2026年11月時点）、矢野経済研究所『BPO（ビジネスプロセスアウトソーシング）市場に関する調査』（2025年11月）</p>
 </div></section>
 <section class="sec sec--alt"><div class="wrap">
-  <div class="split split--rev"><div class="ph ph--wide"><img src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?w=1200&q=75" alt="チームで打ち合わせをする様子（イメージ）" loading="lazy"></div>
+  <div class="split split--rev"><div class="ph ph--wide"><img src="/assets/pickup-visuals/consulting-1536.webp" alt="都市を望むボードルーム（AI生成のイメージ・実際の企業施設ではありません）" loading="lazy"></div>
   <div><div class="chapter"><i>03</i><span>WORK</span></div><h2>BPIOのBPO・DXコンサルの仕事</h2><p class="lead" style="margin:0">給与計算や月次決算などの実務を代行するだけでなく、業務フローの見直しやSaaSの導入、運用の定着までを、お客様のバックオフィスに入り込んで担当します。</p></div></div>
   <div class="process" style="margin-top:48px"><div><span class="n">POINT 1</span><b>代行と改善を両方やる</b><p>経理・労務の運用や成果物のレビューを担いながら、CSVやAIを使った自動化・仕組み化も提案します。</p></div><div><span class="n">POINT 2</span><b>チームでお客様を担当</b><p>労務BPOは、1つのお客様に対して原則3名体制です。マネージャーはメンバーのタスクや案件の品質・進行を管理します。</p></div><div><span class="n">POINT 3</span><b>SaaSの導入から定着まで</b><p>MFクラウド、バクラク、SmartHR、freeeなど複数のツールを扱います。特定のベンダーに縛られず、お客様に合うものを選びます。</p></div><div><span class="n">POINT 4</span><b>AIを日常で使う</b><p>Gemini、Claude Code、NotebookLMなどを積極的に取り入れています。</p></div></div><p class="oneperson">DXコンサルタントの案件は紹介が中心で、自分で新規開拓の営業活動をする必要はないと、同社の求人票に書かれています。</p>
 </div></section>
@@ -228,7 +286,7 @@ footer dt{font-weight:700}footer dd{margin:0}
   <div class="realized"><div><small>昇給</small><b>最大年2回</b></div><div><small>賞与</small><b>年2回</b></div></div>
   <p class="breakdown">BPO・DXコンサルの年収には月45時間分のみなし残業手当を含みます。勤務は基本的に出社中心で、リモート勤務は試用期間の満了後に原則月2回までです。年間休日は125日、試用期間は6か月です。</p><p class="cap">出典：同社公開求人票（2026年11月時点）</p>
 </div></section>
-<section class="sec night" style="background-image:url('https://images.unsplash.com/photo-1634201580620-110223756709?w=2000&q=75')"><div class="wrap">
+<section class="sec night" style="background-image:url('/assets/pickup-visuals/consulting-1536.webp')"><div class="wrap">
   <div class="chapter"><i>05</i><span>SELECTION</span></div><h2>選考は、書類と面接。</h2><p class="lead">選考の流れはポジションによって異なります。詳しい流れは、相談のときにお伝えします。</p>
   <div class="timeline"><div class="us"><span class="t">BEFORE</span><b>当社と面談</b><p>経歴の棚卸しと、どのポジションで受けるかを一緒に決めます。</p></div><div><span class="t">STEP 1</span><b>書類選考</b><p>履歴書・職務経歴書で選考します。</p></div><div><span class="t">STEP 2</span><b>面接</b><p>回数はポジションによります。</p></div><div><span class="t">STEP 3</span><b>内定</b><p>面接を通過するとオファーです。</p></div></div>
   <p class="cap">選考フローは公開されていないため、概要のみ記載しています。詳しい流れは相談時にお伝えします／写真はイメージです</p>
@@ -238,7 +296,7 @@ footer dt{font-weight:700}footer dd{margin:0}
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-g="g0">DXコンサル・プリセールス</button><button role="tab" aria-selected="false" data-g="g1">経理BPO</button><button role="tab" aria-selected="false" data-g="g2">労務BPO</button><button role="tab" aria-selected="false" data-g="g3">PMI・社長室・人事</button></div><ul class="joblist" data-g="g0"><li><div class="j"><b>DXコンサルタントマネージャー<span class="pick">厳選</span></b><span class="sal">600〜900万円</span></div></li><li><div class="j"><b>DXコンサルタントリーダー</b><span class="sal">500〜700万円</span></div></li><li><div class="j"><b>労務DXコンサルタントリーダー（東京）</b><span class="sal">500〜800万円</span></div></li><li><div class="j"><b>SaaS導入プリセールス リーダー（東京）</b><span class="sal">500〜650万円</span></div></li></ul><ul class="joblist" data-g="g1" hidden><li><div class="j"><b>経理BPOマネージャー（東京）<span class="pick">厳選</span></b><span class="sal">600〜1,000万円</span></div></li><li><div class="j"><b>経理BPOマネージャー（札幌）</b><span class="sal">600〜1,000万円</span></div></li><li><div class="j"><b>経理BPOマネージャー（福岡）</b><span class="sal">600〜1,000万円</span></div></li><li><div class="j"><b>経理BPOリーダー（東京）</b><span class="sal">500〜700万円</span></div></li><li><div class="j"><b>経理BPOリーダー（札幌）</b><span class="sal">500〜700万円</span></div></li><li><div class="j"><b>経理BPOリーダー（福岡）</b><span class="sal">500〜700万円</span></div></li></ul><ul class="joblist" data-g="g2" hidden><li><div class="j"><b>労務BPOマネージャー（東京）</b><span class="sal">600〜1,000万円</span></div></li><li><div class="j"><b>労務BPOマネージャー（札幌）</b><span class="sal">600〜1,000万円</span></div></li><li><div class="j"><b>労務BPOマネージャー（福岡）</b><span class="sal">600〜1,000万円</span></div></li><li><div class="j"><b>労務BPOリーダー（東京）</b><span class="sal">500〜800万円</span></div></li><li><div class="j"><b>労務BPOリーダー（札幌）</b><span class="sal">500〜800万円</span></div></li><li><div class="j"><b>労務BPOリーダー（福岡）</b><span class="sal">500〜800万円</span></div></li></ul><ul class="joblist" data-g="g3" hidden><li><div class="j"><b>バックオフィスPMI推進（東京）</b><span class="sal">700〜1,500万円</span></div></li><li><div class="j"><b>社長室（SRA・BPIO）</b><span class="sal">850〜1,500万円</span></div></li><li><div class="j"><b>人事（HRBP）リーダー（東京）</b><span class="sal">550〜800万円</span></div></li></ul>
 </div></section>
 <section class="sec sec--alt"><div class="wrap">
-  <div class="split"><div class="ph ph--wide"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1200&q=75" alt="打ち合わせの様子（イメージ）" loading="lazy"></div>
+  <div class="split"><div class="ph ph--wide"><img src="/assets/pickup-visuals/sales-1536.webp" alt="対話のためのビジネスラウンジ（AI生成のイメージ・実際の企業施設ではありません）" loading="lazy"></div>
   <div><div class="chapter"><i>07</i><span>FIT</span></div><h2>応募条件と、合う人</h2><p class="lead" style="margin:0">応募条件は、DXコンサルタントマネージャーと、経理・労務BPOマネージャーの求人票のとおりです。合う人は、同社が求人票で示している人物像をもとにまとめました。</p></div></div>
   <div class="fit" style="margin-top:40px"><div><h3>応募条件（マネージャー職）</h3><ul><li>【DXコンサルタントマネージャー】業務コンサルタント経験5年以上、またはバックオフィス業務システムの経験5年以上（導入プロジェクトリーダー、カスタマーサポート、カスタマーサクセスのいずれか）</li><li>【経理BPOマネージャー】3名以上のマネジメント経験と、月次決算の経験（他の人が作った試算表をレビューできること）</li><li>【労務BPOマネージャー】給与計算実務の経験が合計5年以上（事業会社、社労士事務所、労務アウトソーシング会社は問わない）</li><li>歓迎：SaaS／ERPの導入経験、バックオフィスBPOの経験、生成AIを使った業務効率化の実績</li></ul></div><div><h3>合う人</h3><ul><li>お客様のニーズをくみ取り、課題を一緒に解決したい人</li><li>スピード感や大きな変化を楽しみながら働ける人</li><li>新しいツールやAIを、自分から学んで使いこなしたい人</li><li>既存の手順にとらわれず、手順そのものをアップデートしたい人</li></ul></div></div>
 </div></section>
@@ -257,14 +315,14 @@ footer dt{font-weight:700}footer dd{margin:0}
   <details><summary>経理や労務の実務経験を活かせますか？</summary><p>活かせます。労務BPOマネージャーは給与計算実務が合計5年以上、経理BPOマネージャーは月次決算のレビュー経験などが求人票の必須条件です。経験に応じてDX支援やPMIの業務に携われる場合もあります。</p></details><details><summary>勤務地はどこですか？</summary><p>求人は東京（渋谷）・札幌・福岡で出ています。会社都合の転勤はなく、応募した勤務地に配属されます。</p></details><details><summary>リモートで働けますか？</summary><p>基本は出社中心です。DXコンサルタントの求人票では、リモート勤務は試用期間の満了後に原則月2回までと書かれています。</p></details><details><summary>DXコンサルタントは営業活動が必要ですか？</summary><p>求人票では、案件は紹介が中心で、自分で新規開拓の営業活動をする必要はないと書かれています。クライアントの課題解決に集中できる環境です。</p></details>
   <details><summary>相談したら必ず応募しないといけませんか？</summary><p>いいえ。話を聞いてから決めていただいて大丈夫です。BPIO以外の選択肢も一緒に検討できます。</p></details>
 </div></section>
-<section class="closing" style="background-image:url('https://images.unsplash.com/photo-1779275859289-9bcf24ee065a?w=2000&q=75')"><div class="wrap">
+<section class="closing" style="background-image:url('/assets/pickup-visuals/architecture-1536.webp')"><div class="wrap">
   <h2>まずは、話を聞いてみませんか。</h2><p>どのポジションが合うか、今の経歴でどう見られるかからお話しします。相談は無料です。</p>
   <a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=bpio" target="_blank" rel="noopener" data-consult="pickup-bpio">無料で相談する（オンライン30分）</a>
 </div></section>
 <footer><div class="wrap">
   <dl><dt>運営</dt><dd>株式会社エージェントベスト</dd><dt>許可番号</dt><dd>有料職業紹介事業 13-ユ-316964</dd><dt>所在地</dt><dd>東京都港区六本木4-8-7 嶋田ビル5階</dd></dl>
-  <p>掲載している数字・条件は、BPIOの公式サイトと公開求人票（2026年11月時点）にもとづきます。最新の条件はご相談時にご確認ください。写真はイメージで、同社とは関係ありません。</p>
-  <p>写真：Unsplash（Dmitrijs Tokyo／Sho Shimada／Christina @ wocintechchat.com／Javier Haro／Dylan Gillis／Ryusei Machida）</p>
+  <p>掲載している数字・条件は、BPIOの公式サイトと公開求人票（2026年11月時点）にもとづきます。最新の条件はご相談時にご確認ください。画像はAI生成のイメージで、実際の企業・施設とは関係ありません。</p>
+  <p>ビジュアル：エージェントベスト特集用オリジナル（AI生成）</p>
   <p><a href="/pickup/">厳選特集の一覧</a>｜<a href="/">求人を探す</a>｜<a href="/company/">企業を探す</a></p>
 </div></footer>
 <a class="btn float" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=bpio" target="_blank" rel="noopener" data-consult="pickup-bpio">無料で相談する</a>

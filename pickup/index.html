@@ -7,7 +7,7 @@
 <meta name="description" content="業績好調・事業成長中の企業を中心に、エージェントベストがいまおすすめする会社を1社ずつ紹介します。仕事の中身・年収・選考の流れ・募集中のポジションを、公開情報をもとにまとめました。">
 <link rel="canonical" href="https://jobs.agent-best.net/pickup/">
 <meta property="og:type" content="website"><meta property="og:title" content="おすすめ企業特集｜業績好調・成長中の企業を1社ずつ紹介｜エージェントベストジョブ転職"><meta property="og:description" content="業績好調・事業成長中の企業を中心に、エージェントベストがいまおすすめする会社を1社ずつ紹介します。仕事の中身・年収・選考の流れ・募集中のポジションを、公開情報をもとにまとめました。"><meta property="og:url" content="https://jobs.agent-best.net/pickup/">
-<meta property="og:image" content="https://images.unsplash.com/photo-1758095520684-99d5a1cc2768?w=1200&q=75"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jobs.agent-best.net/assets/pickup-visuals/architecture-1200.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="image" href="/assets/pickup-visuals/architecture-1536.webp" fetchpriority="high">
 <link rel="icon" href="/favicon.ico">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1XXMP8Y1B4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-1XXMP8Y1B4');</script>
@@ -187,48 +187,106 @@ footer dt{font-weight:700}footer dd{margin:0}
 .deck__meta span{color:var(--ink-faint)}
 .deck__meta a{margin-left:auto;color:var(--navy)}
 @media (max-width:760px){.gr-hl{grid-template-columns:1fr 1fr}.gr-st,.decks,.gr-mk{grid-template-columns:1fr}}
+/* 2026-12: 全特集共通のオリジナルビジュアルとエディトリアル仕上げ */
+.top .wrap{height:88px;border-bottom:1px solid rgba(225,230,240,.16)}
+.hero{min-height:850px;min-height:clamp(740px,92svh,1000px);padding-top:120px;background-position:center;background-color:#0b1729;isolation:isolate}
+.hero::before{z-index:-1;background:linear-gradient(90deg,rgba(7,17,33,.85) 0%,rgba(7,17,33,.65) 38%,rgba(7,17,33,.12) 75%),linear-gradient(0deg,rgba(7,17,33,.85),transparent 46%)}
+.hero .wrap{padding-bottom:56px}
+.hero--index{min-height:670px;min-height:clamp(620px,80svh,820px)}
+.hero--feature{min-height:760px}
+.hero h1{font-size:clamp(32px,4.8vw,60px);max-width:960px;line-height:1.42;letter-spacing:.025em;text-shadow:0 2px 24px rgba(3,12,24,.15)}
+.hero .label{display:flex;align-items:center;gap:16px;color:#e8cb92;font-size:11px;letter-spacing:.22em;margin-bottom:24px}
+.hero .label::before{content:"";display:block;width:32px;height:1px;background:#d5b77b}
+.hero p{max-width:620px;color:#e0e6ef;line-height:2}
+.hero .cap{font-size:11px;color:#b2bece;margin-bottom:0;max-width:880px}
+.strip{max-width:880px;margin-top:36px;border-color:rgba(213,183,123,.4)}
+.strip div{padding:22px 20px 10px 0}
+.strip b{color:#f2dfb9}
+.btn{background:#b99a5d;color:#091629;box-shadow:0 6px 20px rgba(0,0,0,.12);border-radius:4px;padding:15px 28px;transition:background .2s,transform .2s}
+.btn:hover{background:#dbc18f;color:#091629;transform:translateY(-1px)}
+.btn--line{background:rgba(8,23,42,.22);border-color:rgba(238,242,247,.65);color:#fff;box-shadow:none}
+.btn--line:hover{background:rgba(255,255,255,.12);color:#fff}
+.top .btn{padding:10px 20px}
+.ph{border-radius:2px;background:#0b1729;box-shadow:0 22px 54px rgba(8,20,39,.12);isolation:isolate}
+.ph img{object-position:72% center;transition:transform .6s}
+.ph::after{content:"";position:absolute;inset:12px;border:1px solid rgba(232,203,146,.3);pointer-events:none}
+.night{background-position:center 62%}
+.night::before{background:linear-gradient(100deg,rgba(5,15,30,.94),rgba(5,15,30,.72))}
+.closing{background-position:center 50%;padding:112px 0}
+.closing::before{background:linear-gradient(100deg,rgba(5,15,30,.86),rgba(5,15,30,.58))}
+.pklist .pk{border-radius:2px;border-color:var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
+.pklist .pk:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(7,17,33,.12);border-color:#b99a5d}
+.pklist .pk__img{position:relative;overflow:hidden;background:#0b1729;aspect-ratio:16/10;border-bottom:1px solid rgba(185,154,93,.45)}
+.pk__img img{width:100%;height:100%;object-fit:cover;object-position:68% center;transition:transform .6s}
+.pk:hover .pk__img img{transform:scale(1.045)}
+.pk__img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,13,27,.5),transparent 60%);pointer-events:none}
+.pk__view{position:absolute;bottom:16px;right:16px;z-index:1;font:10px var(--mono);letter-spacing:.14em;color:#ead2a4}
+.pklist .pk__body{padding:22px 22px 26px;gap:9px;flex:1}
+.pklist .pk__body small{font-size:10px;line-height:1.7;letter-spacing:.1em;color:var(--gold)}
+.pklist .pk__body b{font-size:18px}
+.pklist .pk__body em{padding-top:12px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b99a5d;outline-offset:5px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#b9cce9}}
+:root[data-theme="dark"]{--navy:#b9cce9}
+.stairs .stair,.gr-mk{background:#10233e}
+@media(max-width:760px){
+  .top .wrap{height:76px}.top .brand{font-size:14px}.top .brand small{display:block;margin:0;font-size:10px}
+  .top .btn{font-size:12px;padding:9px 12px;white-space:nowrap}
+  .hero,.hero--feature,.hero--index{min-height:0;padding-top:142px;background-position:65% center}
+  .hero::before{background:linear-gradient(90deg,rgba(7,17,33,.83),rgba(7,17,33,.44)),linear-gradient(0deg,rgba(7,17,33,.95),transparent 80%)}
+  .hero .wrap{padding-bottom:38px}.hero h1{font-size:clamp(26px,6.4vw,40px);line-height:1.5;margin-bottom:24px}
+  .hero .label{font-size:10px;letter-spacing:.12em;margin-bottom:20px;gap:10px}.hero .label::before{width:22px;flex-shrink:0}
+  .hero p{font-size:14px;line-height:1.95}.hero .ctas{gap:10px}.hero .ctas .btn{font-size:13px;padding:12px 16px}
+  .strip{margin-top:30px;gap:18px 12px}.strip div{padding:16px 0 0}.strip b{font-size:29px}.strip span{font-size:11px}
+  .strip.strip--3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.strip.strip--3 b{font-size:25px}
+  .sec{padding:64px 0}.ph{aspect-ratio:5/4}.ph--wide{aspect-ratio:16/10}
+  .closing{padding:80px 0}.closing .btn{font-size:14px;padding:14px 18px}
+  .pklist .pk__img{aspect-ratio:16/9}.pklist .pk__body{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
+
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/">エージェントベスト<small>おすすめ企業特集</small></a>
   <a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=index" target="_blank" rel="noopener" data-consult="pickup-index">無料で相談する</a>
 </div></header>
-<section class="hero" style="min-height:62vh;background-image:url('https://images.unsplash.com/photo-1758095520684-99d5a1cc2768?w=2000&q=75')"><div class="wrap">
+<section class="hero hero--index" style="background-image:url('/assets/pickup-visuals/architecture-1536.webp')"><div class="wrap">
   <p class="label">AGENT BEST ／ PICKUP</p>
   <h1>業績好調・成長中の、<br>おすすめ企業特集。</h1>
   <p>業績が好調な会社や、事業を伸ばしている会社を中心に、エージェントベストがいまおすすめしたい企業を1社ずつまとめました。仕事の中身、年収の仕組み、選考の流れ、募集中のポジションまで、公開情報をもとに紹介しています。</p>
-  <p class="cap">写真はイメージです</p>
+  <p class="cap">画像はAI生成のイメージです</p>
 </div></section>
 <section class="sec"><div class="wrap">
   <div class="chapter"><i>01</i><span>THEMES</span></div><h2>テーマ別のおすすめ企業特集</h2>
   <p class="lead">職種やキャリアの方向ごとに、合う会社だけを集めました。</p>
   <ul class="pklist"><li><a class="pk" href="/pickup/pm/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1758095520684-99d5a1cc2768?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/pm-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>PICKUP ／ PROJECT MANAGER</small><b>PMのおすすめ企業特集</b><span>事業を背負うPMへ。伸びている企業から選ぶ。</span></span>
   </a></li><li><a class="pk" href="/pickup/consulting/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1779275859289-9bcf24ee065a?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/consulting-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>PICKUP ／ CONSULTING</small><b>コンサルのおすすめ企業特集</b><span>コンサルへの入口を、伸びている企業から探す。</span></span>
   </a></li><li><a class="pk" href="/pickup/it-consulting/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1758095520684-99d5a1cc2768?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/technology-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>PICKUP ／ IT CONSULTING</small><b>ITコンサルのおすすめ企業特集</b><span>エンジニアの経験を、コンサルの仕事で使う。</span></span>
   </a></li><li><a class="pk" href="/pickup/ma/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1606044466411-207a9a49711f?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/ma-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>PICKUP ／ M&amp;A</small><b>M&amp;Aのおすすめ企業特集</b><span>M&amp;Aの仕事を、伸びている企業から選ぶ。</span></span>
   </a></li><li><a class="pk" href="/pickup/fde/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1779275859289-9bcf24ee065a?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/fde-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>PICKUP ／ FORWARD DEPLOYED ENGINEER</small><b>FDEのおすすめ企業特集</b><span>顧客の現場で書くエンジニア、FDEの求人を集めました。</span></span>
   </a></li><li><a class="pk" href="/pickup/executive/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1606044466411-207a9a49711f?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/executive-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>PICKUP ／ EXECUTIVE</small><b>事業責任者・経営幹部候補のおすすめ企業特集</b><span>コンサルの経験を、事業の当事者として使う。</span></span>
   </a></li><li><a class="pk" href="/pickup/engineer/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1779275859289-9bcf24ee065a?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/engineer-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>PICKUP ／ ENGINEER</small><b>未経験からエンジニアのおすすめ企業特集</b><span>未経験からエンジニアへ。入口の中身で選ぶ。</span></span>
   </a></li><li><a class="pk" href="/pickup/sales/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/sales-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>PICKUP ／ SALES</small><b>営業のおすすめ企業特集</b><span>営業の経験を、伸びている会社で活かす。</span></span>
   </a></li><li><a class="pk" href="/pickup/zaiseika/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1758095520684-99d5a1cc2768?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/public-finance-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>PICKUP ／ PUBLIC FINANCE</small><b>財政課の経験を活かせるおすすめ企業特集</b><span>財政課の経験を、民間のプロダクトで活かす。</span></span>
   </a></li></ul>
 </div></section>
@@ -236,85 +294,85 @@ footer dt{font-weight:700}footer dd{margin:0}
   <div class="chapter"><i>02</i><span>COMPANIES</span></div><h2>企業の一覧</h2>
   <p class="lead">気になる会社があれば、どのポジションが合うかから一緒に考えます。</p>
   <ul class="pklist"><li><a class="pk" href="/pickup/company/datax/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1758095520684-99d5a1cc2768?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/technology-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>dataX ／ CAREER GUIDE</small><b>株式会社データX</b><span>データを、誰もが使える道具に。</span><em>募集中のポジション 56件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/ninae/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1779275859289-9bcf24ee065a?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/fde-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>NINAE ／ CAREER GUIDE</small><b>株式会社NINAE</b><span>導入したAIを、現場の成果に変える側へ。</span><em>募集中のポジション 5件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/3-shake/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1681489933902-bb3644b91d65?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/technology-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>3-SHAKE ／ CAREER GUIDE</small><b>株式会社スリーシェイク</b><span>インフラとセキュリティで、ITの土台を支える側へ。</span><em>募集中のポジション 15件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/architex/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1573164574572-cb89e39749b4?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/architecture-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>ARCHITEX ／ CAREER GUIDE</small><b>アーキテックス株式会社</b><span>住まいと不動産を、東海エリアで広げる営業へ。</span><em>募集中のポジション 63件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/beyondwell/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1681505531034-8d67054e07f6?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/consulting-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>BEYONDWELL ／ CAREER GUIDE</small><b>株式会社BeyondWell</b><span>SAPの標準機能で、企業の基幹業務を変えるコンサルへ。</span><em>募集中のポジション 5件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/bpio/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/consulting-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>BPIO ／ CAREER GUIDE</small><b>株式会社BPIO</b><span>経理・労務の代行から、バックオフィスのDXまで。</span><em>募集中のポジション 19件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/bridgeone/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1606044466411-207a9a49711f?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/sales-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>BRIDGE ONE ／ CAREER GUIDE</small><b>株式会社ブリッジワン</b><span>営業ひとりが窓口になって、経営課題をまるごと解く。</span><em>募集中のポジション 37件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/channel/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1758095520684-99d5a1cc2768?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/technology-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>CHANNEL CORPORATION ／ CAREER GUIDE</small><b>株式会社Channel Corporation</b><span>AIで、顧客対応を変える。「チャネルトーク」をつくる会社へ。</span><em>募集中のポジション 22件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/estie/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1779275859289-9bcf24ee065a?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/architecture-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>ESTIE ／ CAREER GUIDE</small><b>株式会社estie</b><span>商業用不動産の市場を、データとテクノロジーで変える。</span><em>募集中のポジション 25件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/feriest/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1681489933902-bb3644b91d65?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/sales-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>FERIEST ／ CAREER GUIDE</small><b>株式会社フェリエスト</b><span>SNSマーケティングの最前線で、営業の経験を活かす。</span><em>募集中のポジション 2件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/finatext/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1573164574572-cb89e39749b4?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/pm-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>FINATEXT HOLDINGS ／ CAREER GUIDE</small><b>株式会社Finatextホールディングス</b><span>金融を、つくり直す側のプロジェクトマネージャーへ。</span><em>募集中のポジション 9件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/frogwell/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1681505531034-8d67054e07f6?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/consulting-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>FROGWELL ／ CAREER GUIDE</small><b>フロッグウェル株式会社</b><span>Salesforceで、仕事の流れをつくり直すコンサルタントへ。</span><em>募集中のポジション 4件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/globalway/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/pm-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>GLOBALWAY ／ CAREER GUIDE</small><b>株式会社グローバルウェイ</b><span>プライム案件を、上流からリードするPM・ITコンサルへ。</span><em>募集中のポジション 7件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/hal/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1606044466411-207a9a49711f?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/engineer-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>HAL ／ CAREER GUIDE</small><b>株式会社HAL</b><span>エンジニアの側に立つ会社で、案件を自分で選んで働く。</span><em>募集中のポジション 12件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/keis-software/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1758095520684-99d5a1cc2768?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/engineer-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>KEIS SOFTWARE ／ CAREER GUIDE</small><b>株式会社ケイズ・ソフトウェア</b><span>未経験から、一生現場で開発を続けるエンジニアへ。</span><em>募集中のポジション 2件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/levacari/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1779275859289-9bcf24ee065a?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/sales-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>LEVACARI ／ CAREER GUIDE</small><b>株式会社レバキャリ</b><span>建設の現場を、人の提案で支える営業へ。</span><em>募集中のポジション 1件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/loglass/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1681489933902-bb3644b91d65?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/executive-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>LOGLASS ／ CAREER GUIDE</small><b>株式会社ログラス</b><span>「良い景気を作ろう。」を、プロダクトとデータで進める。</span><em>募集中のポジション 49件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/lts/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1573164574572-cb89e39749b4?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/consulting-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>LTS ／ CAREER GUIDE</small><b>株式会社エル・ティー・エス</b><span>お客様の内側に入り、変革を最後まで支えるコンサルへ。</span><em>募集中のポジション 42件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/macp/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1681505531034-8d67054e07f6?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/ma-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>M&amp;A CAPITAL PARTNERS ／ CAREER GUIDE</small><b>M&amp;Aキャピタルパートナーズ株式会社</b><span>M&amp;Aの最初から最後までを、ひとりで担う仕事へ。</span><em>募集中のポジション 19件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/nohara/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/architecture-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>NOHARA GROUP ／ CAREER GUIDE</small><b>野原グループ株式会社</b><span>創業1598年の建材商社で、建設業界の変革に関わる。</span><em>募集中のポジション 38件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/northsand/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1606044466411-207a9a49711f?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/consulting-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>NORTHSAND ／ CAREER GUIDE</small><b>株式会社ノースサンド</b><span>“人”を大切にするコンサルティングファームで、大手企業のIT・業務改革を担う。</span><em>募集中のポジション 11件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/plex/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1758095520684-99d5a1cc2768?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/sales-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>PLEX ／ CAREER GUIDE</small><b>株式会社プレックス</b><span>日本の基幹産業を支える、人材紹介のキャリアアドバイザーへ。</span><em>募集中のポジション 3件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/upsider/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1779275859289-9bcf24ee065a?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/technology-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>UPSIDER ／ CAREER GUIDE</small><b>株式会社UPSIDER</b><span>法人カードの基盤を、エンジニアとして築く。</span><em>募集中のポジション 4件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/vantage/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1681489933902-bb3644b91d65?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/sales-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>VANTAGE MANAGEMENT ／ CAREER GUIDE</small><b>ヴァンテージマネジメント株式会社</b><span>Web×BtoBの現場で、経営者と向き合う営業へ。</span><em>募集中のポジション 14件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/varietas/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1573164574572-cb89e39749b4?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/technology-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>VARIETAS ／ CAREER GUIDE</small><b>株式会社VARIETAS</b><span>採用と評価のデータで、人と機会の出会い方をつくり直す。</span><em>募集中のポジション 13件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/willgate/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1681505531034-8d67054e07f6?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/ma-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>WILLGATE ／ CAREER GUIDE</small><b>株式会社ウィルゲート</b><span>ベンチャー・IT領域のM&amp;Aを、ディールに集中して担う。</span><em>募集中のポジション 6件</em></span>
   </a></li><li><a class="pk" href="/pickup/company/wisevine/">
-    <span class="pk__img" style="background-image:url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&q=75')"></span>
+    <span class="pk__img"><img src="/assets/pickup-visuals/public-finance-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>WISEVINE ／ CAREER GUIDE</small><b>株式会社WiseVine</b><span>自治体の予算編成を、SaaSでつくり直す。</span><em>募集中のポジション 10件</em></span>
   </a></li></ul>
 </div></section>
@@ -332,8 +390,8 @@ footer dt{font-weight:700}footer dd{margin:0}
 </style>
 <footer><div class="wrap">
   <dl><dt>運営</dt><dd>株式会社エージェントベスト</dd><dt>許可番号</dt><dd>有料職業紹介事業 13-ユ-316964</dd><dt>所在地</dt><dd>東京都港区六本木4-8-7 嶋田ビル5階</dd></dl>
-  <p>掲載している内容は、各社の公開求人票・公式サイト（2026年11月時点）にもとづきます。最新の条件はご相談時にご確認ください。写真はイメージで、各社とは関係ありません。</p>
-  <p>写真：Unsplash（Dmitrijs Tokyo／Ryusei Machida／Sho Shimada／Christina @ wocintechchat.com／Amina Atar／Dylan Gillis／Marek Okon）</p>
+  <p>掲載している内容は、各社の公開求人票・公式サイト（2026年11月時点）にもとづきます。最新の条件はご相談時にご確認ください。画像はAI生成のイメージで、実際の企業・施設とは関係ありません。</p>
+  <p>ビジュアル：エージェントベスト特集用オリジナル（AI生成）</p>
   <p><a href="/pickup/">厳選特集の一覧</a>｜<a href="/">求人を探す</a>｜<a href="/company/">企業を探す</a></p>
 </div></footer>
 </body>

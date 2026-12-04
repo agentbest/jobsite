@@ -7,7 +7,7 @@
 <meta name="description" content="ケイズ・ソフトウェアへの転職を考える方へ。未経験から始めるWeb開発エンジニアの仕事、年収の目安、書類と面接2回の選考の流れ、募集中のポジションを、エージェントベストがまとめました。">
 <link rel="canonical" href="https://jobs.agent-best.net/pickup/company/keis-software/">
 <meta property="og:type" content="website"><meta property="og:title" content="ケイズ・ソフトウェアへの転職｜未経験Web開発エンジニアの年収・選考・求人｜エージェントベスト"><meta property="og:description" content="ケイズ・ソフトウェアへの転職を考える方へ。未経験から始めるWeb開発エンジニアの仕事、年収の目安、書類と面接2回の選考の流れ、募集中のポジションを、エージェントベストがまとめました。"><meta property="og:url" content="https://jobs.agent-best.net/pickup/company/keis-software/">
-<meta property="og:image" content="https://images.unsplash.com/photo-1779275859289-9bcf24ee065a?w=1200&q=75"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jobs.agent-best.net/assets/pickup-visuals/engineer-1200.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="image" href="/assets/pickup-visuals/engineer-1536.webp" fetchpriority="high">
 <link rel="icon" href="/favicon.ico">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1XXMP8Y1B4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-1XXMP8Y1B4');</script>
@@ -187,23 +187,81 @@ footer dt{font-weight:700}footer dd{margin:0}
 .deck__meta span{color:var(--ink-faint)}
 .deck__meta a{margin-left:auto;color:var(--navy)}
 @media (max-width:760px){.gr-hl{grid-template-columns:1fr 1fr}.gr-st,.decks,.gr-mk{grid-template-columns:1fr}}
+/* 2026-12: 全特集共通のオリジナルビジュアルとエディトリアル仕上げ */
+.top .wrap{height:88px;border-bottom:1px solid rgba(225,230,240,.16)}
+.hero{min-height:850px;min-height:clamp(740px,92svh,1000px);padding-top:120px;background-position:center;background-color:#0b1729;isolation:isolate}
+.hero::before{z-index:-1;background:linear-gradient(90deg,rgba(7,17,33,.85) 0%,rgba(7,17,33,.65) 38%,rgba(7,17,33,.12) 75%),linear-gradient(0deg,rgba(7,17,33,.85),transparent 46%)}
+.hero .wrap{padding-bottom:56px}
+.hero--index{min-height:670px;min-height:clamp(620px,80svh,820px)}
+.hero--feature{min-height:760px}
+.hero h1{font-size:clamp(32px,4.8vw,60px);max-width:960px;line-height:1.42;letter-spacing:.025em;text-shadow:0 2px 24px rgba(3,12,24,.15)}
+.hero .label{display:flex;align-items:center;gap:16px;color:#e8cb92;font-size:11px;letter-spacing:.22em;margin-bottom:24px}
+.hero .label::before{content:"";display:block;width:32px;height:1px;background:#d5b77b}
+.hero p{max-width:620px;color:#e0e6ef;line-height:2}
+.hero .cap{font-size:11px;color:#b2bece;margin-bottom:0;max-width:880px}
+.strip{max-width:880px;margin-top:36px;border-color:rgba(213,183,123,.4)}
+.strip div{padding:22px 20px 10px 0}
+.strip b{color:#f2dfb9}
+.btn{background:#b99a5d;color:#091629;box-shadow:0 6px 20px rgba(0,0,0,.12);border-radius:4px;padding:15px 28px;transition:background .2s,transform .2s}
+.btn:hover{background:#dbc18f;color:#091629;transform:translateY(-1px)}
+.btn--line{background:rgba(8,23,42,.22);border-color:rgba(238,242,247,.65);color:#fff;box-shadow:none}
+.btn--line:hover{background:rgba(255,255,255,.12);color:#fff}
+.top .btn{padding:10px 20px}
+.ph{border-radius:2px;background:#0b1729;box-shadow:0 22px 54px rgba(8,20,39,.12);isolation:isolate}
+.ph img{object-position:72% center;transition:transform .6s}
+.ph::after{content:"";position:absolute;inset:12px;border:1px solid rgba(232,203,146,.3);pointer-events:none}
+.night{background-position:center 62%}
+.night::before{background:linear-gradient(100deg,rgba(5,15,30,.94),rgba(5,15,30,.72))}
+.closing{background-position:center 50%;padding:112px 0}
+.closing::before{background:linear-gradient(100deg,rgba(5,15,30,.86),rgba(5,15,30,.58))}
+.pklist .pk{border-radius:2px;border-color:var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
+.pklist .pk:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(7,17,33,.12);border-color:#b99a5d}
+.pklist .pk__img{position:relative;overflow:hidden;background:#0b1729;aspect-ratio:16/10;border-bottom:1px solid rgba(185,154,93,.45)}
+.pk__img img{width:100%;height:100%;object-fit:cover;object-position:68% center;transition:transform .6s}
+.pk:hover .pk__img img{transform:scale(1.045)}
+.pk__img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,13,27,.5),transparent 60%);pointer-events:none}
+.pk__view{position:absolute;bottom:16px;right:16px;z-index:1;font:10px var(--mono);letter-spacing:.14em;color:#ead2a4}
+.pklist .pk__body{padding:22px 22px 26px;gap:9px;flex:1}
+.pklist .pk__body small{font-size:10px;line-height:1.7;letter-spacing:.1em;color:var(--gold)}
+.pklist .pk__body b{font-size:18px}
+.pklist .pk__body em{padding-top:12px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b99a5d;outline-offset:5px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#b9cce9}}
+:root[data-theme="dark"]{--navy:#b9cce9}
+.stairs .stair,.gr-mk{background:#10233e}
+@media(max-width:760px){
+  .top .wrap{height:76px}.top .brand{font-size:14px}.top .brand small{display:block;margin:0;font-size:10px}
+  .top .btn{font-size:12px;padding:9px 12px;white-space:nowrap}
+  .hero,.hero--feature,.hero--index{min-height:0;padding-top:142px;background-position:65% center}
+  .hero::before{background:linear-gradient(90deg,rgba(7,17,33,.83),rgba(7,17,33,.44)),linear-gradient(0deg,rgba(7,17,33,.95),transparent 80%)}
+  .hero .wrap{padding-bottom:38px}.hero h1{font-size:clamp(26px,6.4vw,40px);line-height:1.5;margin-bottom:24px}
+  .hero .label{font-size:10px;letter-spacing:.12em;margin-bottom:20px;gap:10px}.hero .label::before{width:22px;flex-shrink:0}
+  .hero p{font-size:14px;line-height:1.95}.hero .ctas{gap:10px}.hero .ctas .btn{font-size:13px;padding:12px 16px}
+  .strip{margin-top:30px;gap:18px 12px}.strip div{padding:16px 0 0}.strip b{font-size:29px}.strip span{font-size:11px}
+  .strip.strip--3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.strip.strip--3 b{font-size:25px}
+  .sec{padding:64px 0}.ph{aspect-ratio:5/4}.ph--wide{aspect-ratio:16/10}
+  .closing{padding:80px 0}.closing .btn{font-size:14px;padding:14px 18px}
+  .pklist .pk__img{aspect-ratio:16/9}.pklist .pk__body{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
+
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/">エージェントベスト<small>おすすめ企業特集</small></a>
   <a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=keis-software" target="_blank" rel="noopener" data-consult="pickup-keis-software">無料で相談する</a>
 </div></header>
-<section class="hero" style="background-image:url('https://images.unsplash.com/photo-1779275859289-9bcf24ee065a?w=2000&q=75')"><div class="wrap">
+<section class="hero" style="background-image:url('/assets/pickup-visuals/engineer-1536.webp')"><div class="wrap">
   <p class="label">KEIS SOFTWARE ／ CAREER GUIDE</p>
   <h1>未経験から、一生現場で<br>開発を続けるエンジニアへ。</h1>
   <p>ケイズ・ソフトウェアへの転職を考えている方へ。未経験から始めるWeb開発エンジニアの仕事、年収、選考の流れ、入社後の育て方まで、エージェントベストがまとめました。</p>
   <div class="ctas"><a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=keis-software" target="_blank" rel="noopener" data-consult="pickup-keis-software">ケイズ・ソフトウェアへの転職を相談する（無料）</a><a class="btn btn--line" href="#jobs">募集中のポジション</a></div>
   <div class="strip"><div><b>350〜400<small>万円</small></b><span>入社時の想定年収</span></div><div><b>125<small>日</small></b><span>年間休日</span></div><div><b>2<small>回</small></b><span>面接回数（一次はオンライン、最終は対面）</span></div><div><b>1<small>か月</small></b><span>最短での応募から入社までの期間</span></div></div>
-  <p class="cap">出典：同社の求人票（2026年11月時点）／写真はイメージです</p>
+  <p class="cap">出典：同社の求人票（2026年11月時点）／写真はイメージです<br>画像はAI生成のイメージです</p>
 </div></section>
 <section class="sec"><div class="wrap split">
-  <div class="ph"><img src="https://images.unsplash.com/photo-1681489933902-bb3644b91d65?w=1000&q=75" alt="オフィスビルの外観（イメージ）" loading="lazy"></div>
+  <div class="ph"><img src="/assets/pickup-visuals/architecture-1536.webp" alt="ガラス建築と朝の光（AI生成のイメージ・実際の企業施設ではありません）" loading="lazy"></div>
   <div><div class="chapter"><i>01</i><span>COMPANY</span></div><h2>どんな会社か</h2>
   <p class="lead" style="margin-bottom:24px">「生涯エンジニア」を掲げる、BtoCのWeb系を中心とした受託開発の会社です。2000年に設立し、本社は東京・五反田にあります。</p><ul class="points"><li><b>一次請けの長期案件だけ</b><p>単発ではなく、長く関われる案件を受注しています。取引先には、SBIアルヒ、D2C、KINTOテクノロジーズなどがあります。</p></li><li><b>客先常駐なしのワンフロア開発</b><p>社員全員がエンジニアとして現場に入ります。フル出社で、先輩にすぐ相談できる環境です。</p></li><li><b>未経験を育てる仕組み</b><p>新人1名に、フォロー役の先輩を1名つけます。個人の状況にあわせて、最大1年程度フォローします。</p></li></ul><p class="cap">設立2000年5月30日／資本金5,000万円／従業員29名。出典：同社の企業概要・求人票</p></div>
 </div></section>
@@ -218,7 +276,7 @@ footer dt{font-weight:700}footer dd{margin:0}
   <p class="cap">出典：同社コーポレートサイト（企業概要・沿革、2026年11月時点）、同社の会社紹介資料（2026年4月）、情報処理推進機構『DX動向2025』（2025年6月26日公表）</p>
 </div></section>
 <section class="sec sec--alt"><div class="wrap">
-  <div class="split split--rev"><div class="ph ph--wide"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1200&q=75" alt="打ち合わせの様子（イメージ）" loading="lazy"></div>
+  <div class="split split--rev"><div class="ph ph--wide"><img src="/assets/pickup-visuals/engineer-1536.webp" alt="開発に向き合うデスク（AI生成のイメージ・実際の企業施設ではありません）" loading="lazy"></div>
   <div><div class="chapter"><i>03</i><span>WORK</span></div><h2>入社後の流れと、仕事</h2><p class="lead" style="margin:0">BtoC向けのWebシステムを、要件定義・設計から実装・テストまで一貫して担当します。スキルや意欲に応じて、担当する工程が広がります。</p></div></div>
   <div class="process" style="margin-top:48px"><div><span class="n">STEP 1</span><b>最初の1週間</b><p>社内ツールの使い方やサービスの概要を学び、開発環境を整えます。</p></div><div><span class="n">STEP 2</span><b>最初の1か月</b><p>先輩のフォローのもと、納期のないタスクから始めます。</p></div><div><span class="n">STEP 3</span><b>案件に参加</b><p>入社後は、SBIアルヒの案件に参加します。開発しながら案件のキャッチアップを進めます。</p></div><div><span class="n">STEP 4</span><b>上流工程へ</b><p>長期の案件なので、要件定義や設計などの上流工程にも関われます。</p></div></div><p class="oneperson">インフラやSREの案件もあり、ビッグデータ・大規模システムを専門領域としています。</p>
 </div></section>
@@ -228,7 +286,7 @@ footer dt{font-weight:700}footer dd{margin:0}
   <div class="realized"><div><small>賞与</small><b>年2回（月給の1〜2か月分）</b></div><div><small>ベビーシッター利用料補助</small><b>月52,800円＋年120,000円</b></div></div>
   <p class="breakdown">賞与は入社半年経過後から支給の対象です。完全週休2日制（土日祝）で、GW休暇と年末年始休暇があります。通勤手当は電車なら月2万円まで、徒歩なら月1万円です。</p><p class="cap">出典：同社の求人票（2026年11月時点）</p>
 </div></section>
-<section class="sec night" style="background-image:url('https://images.unsplash.com/photo-1634201580620-110223756709?w=2000&q=75')"><div class="wrap">
+<section class="sec night" style="background-image:url('/assets/pickup-visuals/consulting-1536.webp')"><div class="wrap">
   <div class="chapter"><i>05</i><span>SELECTION</span></div><h2>選考は、書類と面接2回。</h2><p class="lead">同社の求人票に書かれている選考の流れです。面接や入社日は相談できます。</p>
   <div class="timeline"><div class="us"><span class="t">BEFORE</span><b>当社と面談</b><p>経歴の棚卸しと、どのポジションで受けるかを一緒に決めます。</p></div><div><span class="t">STEP 1</span><b>書類選考</b><p>履歴書・職務経歴書を確認します。</p></div><div><span class="t">STEP 2</span><b>一次面接（オンライン）</b><p>現場のエンジニアが担当します。</p></div><div><span class="t">STEP 3</span><b>最終面接（来社）</b><p>代表取締役が担当します。</p></div><div><span class="t">STEP 4</span><b>内定</b><p>最短で、応募から1か月で入社できます。</p></div></div>
   <p class="cap">出典：同社の求人票（2026年11月時点）。筆記・Web試験はありません。在職中の方も応募できます／写真はイメージです</p>
@@ -238,7 +296,7 @@ footer dt{font-weight:700}footer dd{margin:0}
   <div class="tabs" role="tablist"></div><ul class="joblist" data-g="g0"><li><a href="/job/reckL0eYIAwcMZ1Q3/?utm_source=pickup&utm_medium=company-lp&utm_campaign=keis-software"><b>【未経験可】Web開発エンジニア（100％自社勤務・受託開発）<span class="pick">厳選</span></b><span class="sal">350〜400万円</span></a></li><li><a href="/job/recah4iSivahT1lMB/?utm_source=pickup&utm_medium=company-lp&utm_campaign=keis-software"><b>受託開発100％×未経験可（Web開発エンジニア）</b><span class="sal">350〜400万円</span></a></li></ul>
 </div></section>
 <section class="sec sec--alt"><div class="wrap">
-  <div class="split"><div class="ph ph--wide"><img src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?w=1200&q=75" alt="会議室で話し合う様子（イメージ）" loading="lazy"></div>
+  <div class="split"><div class="ph ph--wide"><img src="/assets/pickup-visuals/sales-1536.webp" alt="対話のためのビジネスラウンジ（AI生成のイメージ・実際の企業施設ではありません）" loading="lazy"></div>
   <div><div class="chapter"><i>07</i><span>FIT</span></div><h2>応募条件と、合う人</h2><p class="lead" style="margin:0">応募条件は求人票のとおりです。合う人は、同社が求人票で示している人物像をもとにまとめました。</p></div></div>
   <div class="fit" style="margin-top:40px"><div><h3>応募条件（Web開発エンジニア）</h3><ul><li>業種・職種は未経験でも応募できます</li><li>大学院・大学・短大・情報系専門学校のいずれかを卒業した方</li><li>ITに関する学習経験がある方（自己学習も含む）</li><li>歓迎：基本情報技術者試験の合格者</li></ul></div><div><h3>合う人</h3><ul><li>エンジニアを通過点でなく、ゴールとして長く続けたい人</li><li>周囲をフォローすることを、自分のためになると考えられる人</li><li>リスクを避けず、見きわめたうえで一歩踏み込める人</li><li>完璧を目指しすぎず、まず結果を出せる人</li></ul></div></div>
 </div></section>
@@ -257,14 +315,14 @@ footer dt{font-weight:700}footer dd{margin:0}
   <details><summary>プログラミング未経験でも大丈夫ですか？</summary><p>業種・職種の未経験は応募できます。ただしITに関する学習経験は必要で、自己学習でも構いません。入社後は、新人1名にフォロー役の先輩がつきます。</p></details><details><summary>客先に常駐しますか？</summary><p>客先常駐はなく、五反田のオフィスでのワンフロア開発です。フル出社で、先輩にすぐ相談できる環境です。</p></details><details><summary>年収はどのように上がりますか？</summary><p>求人票のモデル年収は、入社2年目が500万円、5年目が610万円、10年目が940万円です。実際の金額は経験やスキルで決まります。</p></details><details><summary>選考にはどのくらいかかりますか？</summary><p>書類選考のあと、面接が2回です。最短で、応募から1か月で入社できます。</p></details>
   <details><summary>相談したら必ず応募しないといけませんか？</summary><p>いいえ。話を聞いてから決めていただいて大丈夫です。ケイズ・ソフトウェア以外の選択肢も一緒に検討できます。</p></details>
 </div></section>
-<section class="closing" style="background-image:url('https://images.unsplash.com/photo-1758095520684-99d5a1cc2768?w=2000&q=75')"><div class="wrap">
+<section class="closing" style="background-image:url('/assets/pickup-visuals/architecture-1536.webp')"><div class="wrap">
   <h2>まずは、話を聞いてみませんか。</h2><p>どのポジションが合うか、今の経歴でどう見られるかからお話しします。相談は無料です。</p>
   <a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=keis-software" target="_blank" rel="noopener" data-consult="pickup-keis-software">無料で相談する（オンライン30分）</a>
 </div></section>
 <footer><div class="wrap">
   <dl><dt>運営</dt><dd>株式会社エージェントベスト</dd><dt>許可番号</dt><dd>有料職業紹介事業 13-ユ-316964</dd><dt>所在地</dt><dd>東京都港区六本木4-8-7 嶋田ビル5階</dd></dl>
-  <p>掲載している数字・条件は、ケイズ・ソフトウェアの求人票（2026年11月時点）にもとづきます。最新の条件はご相談時にご確認ください。写真はイメージで、同社とは関係ありません。</p>
-  <p>写真：Unsplash（Ryusei Machida／Sho Shimada／Dylan Gillis／Javier Haro／Christina @ wocintechchat.com／Dmitrijs Tokyo）</p>
+  <p>掲載している数字・条件は、ケイズ・ソフトウェアの求人票（2026年11月時点）にもとづきます。最新の条件はご相談時にご確認ください。画像はAI生成のイメージで、実際の企業・施設とは関係ありません。</p>
+  <p>ビジュアル：エージェントベスト特集用オリジナル（AI生成）</p>
   <p><a href="/pickup/">厳選特集の一覧</a>｜<a href="https://engineertenshoku.com/">未経験からのエンジニア転職（特設サイト）</a>｜<a href="/">求人を探す</a>｜<a href="/company/">企業を探す</a></p>
 </div></footer>
 <a class="btn float" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=keis-software" target="_blank" rel="noopener" data-consult="pickup-keis-software">無料で相談する</a>

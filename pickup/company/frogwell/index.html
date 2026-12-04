@@ -7,7 +7,7 @@
 <meta name="description" content="フロッグウェルへの転職を考える方へ。Salesforceコンサルタントの仕事、年収の目安、面接2〜3回の選考の流れ、募集中のポジションを、エージェントベストがまとめました。リモート勤務の情報もあります。">
 <link rel="canonical" href="https://jobs.agent-best.net/pickup/company/frogwell/">
 <meta property="og:type" content="website"><meta property="og:title" content="フロッグウェルへの転職｜Salesforceコンサルタントの年収・選考・求人｜エージェントベスト"><meta property="og:description" content="フロッグウェルへの転職を考える方へ。Salesforceコンサルタントの仕事、年収の目安、面接2〜3回の選考の流れ、募集中のポジションを、エージェントベストがまとめました。リモート勤務の情報もあります。"><meta property="og:url" content="https://jobs.agent-best.net/pickup/company/frogwell/">
-<meta property="og:image" content="https://images.unsplash.com/photo-1758095520684-99d5a1cc2768?w=1200&q=75"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jobs.agent-best.net/assets/pickup-visuals/consulting-1200.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="image" href="/assets/pickup-visuals/consulting-1536.webp" fetchpriority="high">
 <link rel="icon" href="/favicon.ico">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1XXMP8Y1B4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-1XXMP8Y1B4');</script>
@@ -187,23 +187,81 @@ footer dt{font-weight:700}footer dd{margin:0}
 .deck__meta span{color:var(--ink-faint)}
 .deck__meta a{margin-left:auto;color:var(--navy)}
 @media (max-width:760px){.gr-hl{grid-template-columns:1fr 1fr}.gr-st,.decks,.gr-mk{grid-template-columns:1fr}}
+/* 2026-12: 全特集共通のオリジナルビジュアルとエディトリアル仕上げ */
+.top .wrap{height:88px;border-bottom:1px solid rgba(225,230,240,.16)}
+.hero{min-height:850px;min-height:clamp(740px,92svh,1000px);padding-top:120px;background-position:center;background-color:#0b1729;isolation:isolate}
+.hero::before{z-index:-1;background:linear-gradient(90deg,rgba(7,17,33,.85) 0%,rgba(7,17,33,.65) 38%,rgba(7,17,33,.12) 75%),linear-gradient(0deg,rgba(7,17,33,.85),transparent 46%)}
+.hero .wrap{padding-bottom:56px}
+.hero--index{min-height:670px;min-height:clamp(620px,80svh,820px)}
+.hero--feature{min-height:760px}
+.hero h1{font-size:clamp(32px,4.8vw,60px);max-width:960px;line-height:1.42;letter-spacing:.025em;text-shadow:0 2px 24px rgba(3,12,24,.15)}
+.hero .label{display:flex;align-items:center;gap:16px;color:#e8cb92;font-size:11px;letter-spacing:.22em;margin-bottom:24px}
+.hero .label::before{content:"";display:block;width:32px;height:1px;background:#d5b77b}
+.hero p{max-width:620px;color:#e0e6ef;line-height:2}
+.hero .cap{font-size:11px;color:#b2bece;margin-bottom:0;max-width:880px}
+.strip{max-width:880px;margin-top:36px;border-color:rgba(213,183,123,.4)}
+.strip div{padding:22px 20px 10px 0}
+.strip b{color:#f2dfb9}
+.btn{background:#b99a5d;color:#091629;box-shadow:0 6px 20px rgba(0,0,0,.12);border-radius:4px;padding:15px 28px;transition:background .2s,transform .2s}
+.btn:hover{background:#dbc18f;color:#091629;transform:translateY(-1px)}
+.btn--line{background:rgba(8,23,42,.22);border-color:rgba(238,242,247,.65);color:#fff;box-shadow:none}
+.btn--line:hover{background:rgba(255,255,255,.12);color:#fff}
+.top .btn{padding:10px 20px}
+.ph{border-radius:2px;background:#0b1729;box-shadow:0 22px 54px rgba(8,20,39,.12);isolation:isolate}
+.ph img{object-position:72% center;transition:transform .6s}
+.ph::after{content:"";position:absolute;inset:12px;border:1px solid rgba(232,203,146,.3);pointer-events:none}
+.night{background-position:center 62%}
+.night::before{background:linear-gradient(100deg,rgba(5,15,30,.94),rgba(5,15,30,.72))}
+.closing{background-position:center 50%;padding:112px 0}
+.closing::before{background:linear-gradient(100deg,rgba(5,15,30,.86),rgba(5,15,30,.58))}
+.pklist .pk{border-radius:2px;border-color:var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
+.pklist .pk:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(7,17,33,.12);border-color:#b99a5d}
+.pklist .pk__img{position:relative;overflow:hidden;background:#0b1729;aspect-ratio:16/10;border-bottom:1px solid rgba(185,154,93,.45)}
+.pk__img img{width:100%;height:100%;object-fit:cover;object-position:68% center;transition:transform .6s}
+.pk:hover .pk__img img{transform:scale(1.045)}
+.pk__img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,13,27,.5),transparent 60%);pointer-events:none}
+.pk__view{position:absolute;bottom:16px;right:16px;z-index:1;font:10px var(--mono);letter-spacing:.14em;color:#ead2a4}
+.pklist .pk__body{padding:22px 22px 26px;gap:9px;flex:1}
+.pklist .pk__body small{font-size:10px;line-height:1.7;letter-spacing:.1em;color:var(--gold)}
+.pklist .pk__body b{font-size:18px}
+.pklist .pk__body em{padding-top:12px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b99a5d;outline-offset:5px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#b9cce9}}
+:root[data-theme="dark"]{--navy:#b9cce9}
+.stairs .stair,.gr-mk{background:#10233e}
+@media(max-width:760px){
+  .top .wrap{height:76px}.top .brand{font-size:14px}.top .brand small{display:block;margin:0;font-size:10px}
+  .top .btn{font-size:12px;padding:9px 12px;white-space:nowrap}
+  .hero,.hero--feature,.hero--index{min-height:0;padding-top:142px;background-position:65% center}
+  .hero::before{background:linear-gradient(90deg,rgba(7,17,33,.83),rgba(7,17,33,.44)),linear-gradient(0deg,rgba(7,17,33,.95),transparent 80%)}
+  .hero .wrap{padding-bottom:38px}.hero h1{font-size:clamp(26px,6.4vw,40px);line-height:1.5;margin-bottom:24px}
+  .hero .label{font-size:10px;letter-spacing:.12em;margin-bottom:20px;gap:10px}.hero .label::before{width:22px;flex-shrink:0}
+  .hero p{font-size:14px;line-height:1.95}.hero .ctas{gap:10px}.hero .ctas .btn{font-size:13px;padding:12px 16px}
+  .strip{margin-top:30px;gap:18px 12px}.strip div{padding:16px 0 0}.strip b{font-size:29px}.strip span{font-size:11px}
+  .strip.strip--3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.strip.strip--3 b{font-size:25px}
+  .sec{padding:64px 0}.ph{aspect-ratio:5/4}.ph--wide{aspect-ratio:16/10}
+  .closing{padding:80px 0}.closing .btn{font-size:14px;padding:14px 18px}
+  .pklist .pk__img{aspect-ratio:16/9}.pklist .pk__body{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
+
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/">エージェントベスト<small>おすすめ企業特集</small></a>
   <a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=frogwell" target="_blank" rel="noopener" data-consult="pickup-frogwell">無料で相談する</a>
 </div></header>
-<section class="hero" style="background-image:url('https://images.unsplash.com/photo-1758095520684-99d5a1cc2768?w=2000&q=75')"><div class="wrap">
+<section class="hero" style="background-image:url('/assets/pickup-visuals/consulting-1536.webp')"><div class="wrap">
   <p class="label">FROGWELL ／ CAREER GUIDE</p>
   <h1>Salesforceで、仕事の流れを<br>つくり直すコンサルタントへ。</h1>
   <p>フロッグウェルへの転職を考えている方へ。Salesforceコンサルタントの仕事、年収、選考の流れ、働き方まで、エージェントベストがまとめました。</p>
   <div class="ctas"><a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=frogwell" target="_blank" rel="noopener" data-consult="pickup-frogwell">フロッグウェルへの転職を相談する（無料）</a><a class="btn btn--line" href="#jobs">募集中のポジション</a></div>
   <div class="strip"><div><b>400〜700<small>万円</small></b><span>Salesforceコンサルタント（経験者枠）の想定年収</span></div><div><b>10〜20<small>時間</small></b><span>月の残業時間の目安（同社の採用ページの求人）</span></div><div><b>125<small>日</small></b><span>年間休日（経験者枠の求人票）</span></div><div><b>80<small>％</small></b><span>男性の育児休業取得率（同社の採用ページ）</span></div></div>
-  <p class="cap">出典：同社の求人票・採用ページ（2026年11月時点）／写真はイメージです</p>
+  <p class="cap">出典：同社の求人票・採用ページ（2026年11月時点）／写真はイメージです<br>画像はAI生成のイメージです</p>
 </div></section>
 <section class="sec"><div class="wrap split">
-  <div class="ph"><img src="https://images.unsplash.com/photo-1681489933902-bb3644b91d65?w=1000&q=75" alt="オフィスビルの外観（イメージ）" loading="lazy"></div>
+  <div class="ph"><img src="/assets/pickup-visuals/architecture-1536.webp" alt="ガラス建築と朝の光（AI生成のイメージ・実際の企業施設ではありません）" loading="lazy"></div>
   <div><div class="chapter"><i>01</i><span>COMPANY</span></div><h2>どんな会社か</h2>
   <p class="lead" style="margin-bottom:24px">Salesforceを中心に、BIツールの導入やデータ提供まで手がけるITコンサルティング会社です。2010年5月に設立し、医薬・医療業界に強みがあります。</p><ul class="points"><li><b>Salesforceパートナーとしての実績</b><p>2023年に、Salesforce Japan Partner Awardの Growth部門 Industry of the Year（Healthcare &amp; Life Science）を受賞しました。</p></li><li><b>3つの事業</b><p>Salesforceを使ったプロセスコンサルティング、BIツールを使ったデータコンサルティング、医療関連のデータサービスです。</p></li><li><b>フルリモートを前提にした働き方</b><p>メンバー全員が中途入社で、年齢やキャリアに関係なくフラットに意見を出せる文化だと、同社は紹介しています。</p></li></ul><p class="cap">設立2010年5月／資本金2,000万円／社員数51名（契約社員を含む）。出典：同社コーポレートサイト（会社概要）</p></div>
 </div></section>
@@ -218,7 +276,7 @@ footer dt{font-weight:700}footer dd{margin:0}
   <p class="cap">出典：同社コーポレートサイト（会社概要・お知らせ・導入事例、2026年11月時点）、IDC Japan『国内CX関連ソフトウェア／CRMアプリケーション市場予測』（2024年6月）</p>
 </div></section>
 <section class="sec sec--alt"><div class="wrap">
-  <div class="split split--rev"><div class="ph ph--wide"><img src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?w=1200&q=75" alt="チームで打ち合わせをする様子（イメージ）" loading="lazy"></div>
+  <div class="split split--rev"><div class="ph ph--wide"><img src="/assets/pickup-visuals/consulting-1536.webp" alt="都市を望むボードルーム（AI生成のイメージ・実際の企業施設ではありません）" loading="lazy"></div>
   <div><div class="chapter"><i>03</i><span>WORK</span></div><h2>フロッグウェルのコンサルタントの仕事</h2><p class="lead" style="margin:0">Salesforceを使って、クライアントの営業活動や顧客管理の課題を解決します。ヒアリングから分析、企画、構築、導入後の支援まで、一貫して担当します。</p></div></div>
   <div class="process" style="margin-top:48px"><div><span class="n">STEP 1</span><b>課題を見つける</b><p>営業活動や顧客管理、経営に関するクライアントの課題を明らかにします。</p></div><div><span class="n">STEP 2</span><b>業務を整理する</b><p>SFAを入れる目的と、業務効率化のフローを整理します。</p></div><div><span class="n">STEP 3</span><b>Salesforceを構築する</b><p>必要なカスタマイズの要件を決め、要件定義とプロセス管理を進めます。</p></div><div><span class="n">STEP 4</span><b>導入と、その後の支援</b><p>導入したあとも、使い方の定着を支援します。</p></div></div><p class="oneperson">医療・介護業界を中心に、さまざまな業界を担当します。同時に担当する案件は平均2〜3件です（同社の採用ページより）。</p>
 </div></section>
@@ -228,7 +286,7 @@ footer dt{font-weight:700}footer dd{margin:0}
   <div class="realized"><div><small>Salesforce上級資格の手当</small><b>各10,000円／月</b></div><div><small>在宅勤務手当</small><b>月10,000円</b></div></div>
   <p class="breakdown">経験者枠の月給には、固定残業代（22時間分）を含みます。昇給は年1回（3月）です。有給休暇を80％以上取得すると、5,000円が支給されます。</p><p class="cap">出典：同社の求人票（経験者枠）・採用ページ（2026年11月時点）。年収例は採用ページの掲載時点のものです</p>
 </div></section>
-<section class="sec night" style="background-image:url('https://images.unsplash.com/photo-1634201580620-110223756709?w=2000&q=75')"><div class="wrap">
+<section class="sec night" style="background-image:url('/assets/pickup-visuals/consulting-1536.webp')"><div class="wrap">
   <div class="chapter"><i>05</i><span>SELECTION</span></div><h2>選考は、面接2〜3回。</h2><p class="lead">経験者枠の求人票に書かれている選考の流れです。</p>
   <div class="timeline"><div class="us"><span class="t">BEFORE</span><b>当社と面談</b><p>経歴の棚卸しと、どのポジションで受けるかを一緒に決めます。</p></div><div><span class="t">STEP 1</span><b>書類選考</b><p>職務経歴書をもとに確認されます。</p></div><div><span class="t">STEP 2</span><b>面接（2〜3回）</b><p>面接の回数は、2〜3回です。</p></div><div><span class="t">STEP 3</span><b>適性検査</b><p>適性検査があります。筆記試験はありません。</p></div><div><span class="t">STEP 4</span><b>内定</b><p>条件を確認して、入社の意思を決めます。</p></div></div>
   <p class="cap">出典：同社の求人票（経験者枠・2026年11月時点）。ポジションによって異なることがあります／写真はイメージです</p>
@@ -238,7 +296,7 @@ footer dt{font-weight:700}footer dd{margin:0}
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-g="g0">Salesforceコンサルタント</button><button role="tab" aria-selected="false" data-g="g1">データ・マーケティング</button></div><ul class="joblist" data-g="g0"><li><a href="/job/rec9KxvnWGwAbVp28/?utm_source=pickup&utm_medium=company-lp&utm_campaign=frogwell"><b>Salesforceコンサルタント（経験者枠）<span class="pick">厳選</span></b><span class="sal">400〜700万円</span></a></li><li><a href="/job/recbKu6AY9VFP6aFi/?utm_source=pickup&utm_medium=company-lp&utm_campaign=frogwell"><b>Salesforceコンサルタント（未経験枠）<span class="pick">厳選</span></b><span class="sal"></span></a></li></ul><ul class="joblist" data-g="g1" hidden><li><div class="j"><b>データコンサルタント</b><span class="sal"></span></div></li><li><div class="j"><b>マーケティングコンサルタント（Pardot）</b><span class="sal"></span></div></li></ul>
 </div></section>
 <section class="sec sec--alt"><div class="wrap">
-  <div class="split"><div class="ph ph--wide"><img src="https://images.unsplash.com/photo-1681505531034-8d67054e07f6?w=1200&q=75" alt="書類の上で握手を交わす様子（イメージ）" loading="lazy"></div>
+  <div class="split"><div class="ph ph--wide"><img src="/assets/pickup-visuals/sales-1536.webp" alt="対話のためのビジネスラウンジ（AI生成のイメージ・実際の企業施設ではありません）" loading="lazy"></div>
   <div><div class="chapter"><i>07</i><span>FIT</span></div><h2>応募条件と、合う人</h2><p class="lead" style="margin:0">応募条件は経験者枠の求人票のとおりです。合う人は、同社が採用ページで示している価値観をもとにまとめました。</p></div></div>
   <div class="fit" style="margin-top:40px"><div><h3>応募条件（Salesforceコンサルタント）</h3><ul><li>経験者枠：Salesforceの構築または導入支援の経験が1年以上</li><li>未経験枠：同社の採用ページでは、未経験OK・学歴不問と案内されています</li></ul></div><div><h3>合う人</h3><ul><li>指示を待たず、自分から動いて学びたい人</li><li>メンバーと協力して成果を出したい人</li><li>資格取得で、スキルを高めていきたい人</li><li>ライフステージに合わせて、出退勤の時間を調整しながら働きたい人</li></ul></div></div>
 </div></section>
@@ -257,14 +315,14 @@ footer dt{font-weight:700}footer dd{margin:0}
   <details><summary>未経験でも応募できますか？</summary><p>同社の採用ページには、未経験OKのコンサルタント募集が掲載されています。経験者枠はSalesforceの構築・導入支援の経験が1年以上必要です。</p></details><details><summary>リモートで働けますか？</summary><p>経験者枠の求人票は、リモート勤務可です。同社の採用ページでも、フルリモートを前提とした働き方と紹介されています。場合によっては拠点への出社があります。</p></details><details><summary>残業はどのくらいですか？</summary><p>同社の採用ページでは、残業は月10時間程度（求人によっては10〜20時間ほど）とされています。基本的に定時退社です。</p></details><details><summary>資格取得の支援はありますか？</summary><p>資格手当は毎月の給与に上乗せされます。Salesforceの上級資格は各10,000円、中級資格は各5,000円です。試験は勤務時間内に受験できます。</p></details>
   <details><summary>相談したら必ず応募しないといけませんか？</summary><p>いいえ。話を聞いてから決めていただいて大丈夫です。フロッグウェル以外の選択肢も一緒に検討できます。</p></details>
 </div></section>
-<section class="closing" style="background-image:url('https://images.unsplash.com/photo-1779275859289-9bcf24ee065a?w=2000&q=75')"><div class="wrap">
+<section class="closing" style="background-image:url('/assets/pickup-visuals/architecture-1536.webp')"><div class="wrap">
   <h2>まずは、話を聞いてみませんか。</h2><p>どのポジションが合うか、今の経歴でどう見られるかからお話しします。相談は無料です。</p>
   <a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=frogwell" target="_blank" rel="noopener" data-consult="pickup-frogwell">無料で相談する（オンライン30分）</a>
 </div></section>
 <footer><div class="wrap">
   <dl><dt>運営</dt><dd>株式会社エージェントベスト</dd><dt>許可番号</dt><dd>有料職業紹介事業 13-ユ-316964</dd><dt>所在地</dt><dd>東京都港区六本木4-8-7 嶋田ビル5階</dd></dl>
-  <p>掲載している数字・条件は、フロッグウェルの求人票と採用ページ（2026年11月時点）にもとづきます。最新の条件はご相談時にご確認ください。写真はイメージで、同社とは関係ありません。</p>
-  <p>写真：Unsplash（Dmitrijs Tokyo／Sho Shimada／Christina @ wocintechchat.com／Javier Haro／Amina Atar／Ryusei Machida）</p>
+  <p>掲載している数字・条件は、フロッグウェルの求人票と採用ページ（2026年11月時点）にもとづきます。最新の条件はご相談時にご確認ください。画像はAI生成のイメージで、実際の企業・施設とは関係ありません。</p>
+  <p>ビジュアル：エージェントベスト特集用オリジナル（AI生成）</p>
   <p><a href="/pickup/">厳選特集の一覧</a>｜<a href="https://lp.consultenshoku.com/">コンサルへのキャリアチェンジ（特設サイト）</a>｜<a href="/">求人を探す</a>｜<a href="/company/">企業を探す</a></p>
 </div></footer>
 <a class="btn float" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=frogwell" target="_blank" rel="noopener" data-consult="pickup-frogwell">無料で相談する</a>

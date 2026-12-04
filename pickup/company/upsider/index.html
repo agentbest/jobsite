@@ -7,7 +7,7 @@
 <meta name="description" content="UPSIDERへの転職を考えるエンジニアの方へ。法人カード基盤を開発するバックエンド・フルスタックの仕事、年収の目安、カジュアル面談から面接までの選考の流れ、募集中の4ポジションを、エージェントベストがまとめました。">
 <link rel="canonical" href="https://jobs.agent-best.net/pickup/company/upsider/">
 <meta property="og:type" content="website"><meta property="og:title" content="UPSIDERへの転職｜エンジニアの年収・選考・求人｜エージェントベスト"><meta property="og:description" content="UPSIDERへの転職を考えるエンジニアの方へ。法人カード基盤を開発するバックエンド・フルスタックの仕事、年収の目安、カジュアル面談から面接までの選考の流れ、募集中の4ポジションを、エージェントベストがまとめました。"><meta property="og:url" content="https://jobs.agent-best.net/pickup/company/upsider/">
-<meta property="og:image" content="https://images.unsplash.com/photo-1779275859289-9bcf24ee065a?w=1200&q=75"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jobs.agent-best.net/assets/pickup-visuals/technology-1200.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="image" href="/assets/pickup-visuals/technology-1536.webp" fetchpriority="high">
 <link rel="icon" href="/favicon.ico">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1XXMP8Y1B4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-1XXMP8Y1B4');</script>
@@ -187,23 +187,81 @@ footer dt{font-weight:700}footer dd{margin:0}
 .deck__meta span{color:var(--ink-faint)}
 .deck__meta a{margin-left:auto;color:var(--navy)}
 @media (max-width:760px){.gr-hl{grid-template-columns:1fr 1fr}.gr-st,.decks,.gr-mk{grid-template-columns:1fr}}
+/* 2026-12: 全特集共通のオリジナルビジュアルとエディトリアル仕上げ */
+.top .wrap{height:88px;border-bottom:1px solid rgba(225,230,240,.16)}
+.hero{min-height:850px;min-height:clamp(740px,92svh,1000px);padding-top:120px;background-position:center;background-color:#0b1729;isolation:isolate}
+.hero::before{z-index:-1;background:linear-gradient(90deg,rgba(7,17,33,.85) 0%,rgba(7,17,33,.65) 38%,rgba(7,17,33,.12) 75%),linear-gradient(0deg,rgba(7,17,33,.85),transparent 46%)}
+.hero .wrap{padding-bottom:56px}
+.hero--index{min-height:670px;min-height:clamp(620px,80svh,820px)}
+.hero--feature{min-height:760px}
+.hero h1{font-size:clamp(32px,4.8vw,60px);max-width:960px;line-height:1.42;letter-spacing:.025em;text-shadow:0 2px 24px rgba(3,12,24,.15)}
+.hero .label{display:flex;align-items:center;gap:16px;color:#e8cb92;font-size:11px;letter-spacing:.22em;margin-bottom:24px}
+.hero .label::before{content:"";display:block;width:32px;height:1px;background:#d5b77b}
+.hero p{max-width:620px;color:#e0e6ef;line-height:2}
+.hero .cap{font-size:11px;color:#b2bece;margin-bottom:0;max-width:880px}
+.strip{max-width:880px;margin-top:36px;border-color:rgba(213,183,123,.4)}
+.strip div{padding:22px 20px 10px 0}
+.strip b{color:#f2dfb9}
+.btn{background:#b99a5d;color:#091629;box-shadow:0 6px 20px rgba(0,0,0,.12);border-radius:4px;padding:15px 28px;transition:background .2s,transform .2s}
+.btn:hover{background:#dbc18f;color:#091629;transform:translateY(-1px)}
+.btn--line{background:rgba(8,23,42,.22);border-color:rgba(238,242,247,.65);color:#fff;box-shadow:none}
+.btn--line:hover{background:rgba(255,255,255,.12);color:#fff}
+.top .btn{padding:10px 20px}
+.ph{border-radius:2px;background:#0b1729;box-shadow:0 22px 54px rgba(8,20,39,.12);isolation:isolate}
+.ph img{object-position:72% center;transition:transform .6s}
+.ph::after{content:"";position:absolute;inset:12px;border:1px solid rgba(232,203,146,.3);pointer-events:none}
+.night{background-position:center 62%}
+.night::before{background:linear-gradient(100deg,rgba(5,15,30,.94),rgba(5,15,30,.72))}
+.closing{background-position:center 50%;padding:112px 0}
+.closing::before{background:linear-gradient(100deg,rgba(5,15,30,.86),rgba(5,15,30,.58))}
+.pklist .pk{border-radius:2px;border-color:var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
+.pklist .pk:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(7,17,33,.12);border-color:#b99a5d}
+.pklist .pk__img{position:relative;overflow:hidden;background:#0b1729;aspect-ratio:16/10;border-bottom:1px solid rgba(185,154,93,.45)}
+.pk__img img{width:100%;height:100%;object-fit:cover;object-position:68% center;transition:transform .6s}
+.pk:hover .pk__img img{transform:scale(1.045)}
+.pk__img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,13,27,.5),transparent 60%);pointer-events:none}
+.pk__view{position:absolute;bottom:16px;right:16px;z-index:1;font:10px var(--mono);letter-spacing:.14em;color:#ead2a4}
+.pklist .pk__body{padding:22px 22px 26px;gap:9px;flex:1}
+.pklist .pk__body small{font-size:10px;line-height:1.7;letter-spacing:.1em;color:var(--gold)}
+.pklist .pk__body b{font-size:18px}
+.pklist .pk__body em{padding-top:12px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b99a5d;outline-offset:5px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#b9cce9}}
+:root[data-theme="dark"]{--navy:#b9cce9}
+.stairs .stair,.gr-mk{background:#10233e}
+@media(max-width:760px){
+  .top .wrap{height:76px}.top .brand{font-size:14px}.top .brand small{display:block;margin:0;font-size:10px}
+  .top .btn{font-size:12px;padding:9px 12px;white-space:nowrap}
+  .hero,.hero--feature,.hero--index{min-height:0;padding-top:142px;background-position:65% center}
+  .hero::before{background:linear-gradient(90deg,rgba(7,17,33,.83),rgba(7,17,33,.44)),linear-gradient(0deg,rgba(7,17,33,.95),transparent 80%)}
+  .hero .wrap{padding-bottom:38px}.hero h1{font-size:clamp(26px,6.4vw,40px);line-height:1.5;margin-bottom:24px}
+  .hero .label{font-size:10px;letter-spacing:.12em;margin-bottom:20px;gap:10px}.hero .label::before{width:22px;flex-shrink:0}
+  .hero p{font-size:14px;line-height:1.95}.hero .ctas{gap:10px}.hero .ctas .btn{font-size:13px;padding:12px 16px}
+  .strip{margin-top:30px;gap:18px 12px}.strip div{padding:16px 0 0}.strip b{font-size:29px}.strip span{font-size:11px}
+  .strip.strip--3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.strip.strip--3 b{font-size:25px}
+  .sec{padding:64px 0}.ph{aspect-ratio:5/4}.ph--wide{aspect-ratio:16/10}
+  .closing{padding:80px 0}.closing .btn{font-size:14px;padding:14px 18px}
+  .pklist .pk__img{aspect-ratio:16/9}.pklist .pk__body{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
+
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/">エージェントベスト<small>おすすめ企業特集</small></a>
   <a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=upsider" target="_blank" rel="noopener" data-consult="pickup-upsider">無料で相談する</a>
 </div></header>
-<section class="hero" style="background-image:url('https://images.unsplash.com/photo-1779275859289-9bcf24ee065a?w=2000&q=75')"><div class="wrap">
+<section class="hero" style="background-image:url('/assets/pickup-visuals/technology-1536.webp')"><div class="wrap">
   <p class="label">UPSIDER ／ CAREER GUIDE</p>
   <h1>法人カードの基盤を、<br>エンジニアとして築く。</h1>
   <p>UPSIDERのエンジニア職への転職を考えている方へ。カード管理・請求・法人審査・お客様向け管理画面の開発、年収、選考の流れ、募集中のポジションまで、エージェントベストがまとめました。</p>
   <div class="ctas"><a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=upsider" target="_blank" rel="noopener" data-consult="pickup-upsider">UPSIDERへの転職を相談する（無料）</a><a class="btn btn--line" href="#jobs">募集中のポジション</a></div>
   <div class="strip"><div><b>810〜1,200<small>万円</small></b><span>エンジニア4ポジションの年収レンジ</span></div><div><b>12<small>万社超</small></b><span>累計の導入企業数（2026年9月時点）</span></div><div><b>1.5<small>兆円超</small></b><span>累計の決済額（2026年9月時点）</span></div><div><b>2〜3<small>回</small></b><span>面接の回数（技術課題の提出を含む）</span></div></div>
-  <p class="cap">出典：同社の公開求人票（2026年11月時点）／写真はイメージです</p>
+  <p class="cap">出典：同社の公開求人票（2026年11月時点）／写真はイメージです<br>画像はAI生成のイメージです</p>
 </div></section>
 <section class="sec"><div class="wrap split">
-  <div class="ph"><img src="https://images.unsplash.com/photo-1681489933902-bb3644b91d65?w=1000&q=75" alt="オフィスビルの外観（イメージ）" loading="lazy"></div>
+  <div class="ph"><img src="/assets/pickup-visuals/architecture-1536.webp" alt="ガラス建築と朝の光（AI生成のイメージ・実際の企業施設ではありません）" loading="lazy"></div>
   <div><div class="chapter"><i>01</i><span>COMPANY</span></div><h2>どんな会社か</h2>
   <p class="lead" style="margin-bottom:24px">「挑戦者を支える世界的な金融プラットフォームを創る」をミッションに、法人カード「UPSIDER」などの法人向け金融サービスを展開する、東京・目黒の会社です。2018年に創業しました。</p><ul class="points"><li><b>法人カードの基盤を、外部にも提供</b><p>AI与信モデルやカード発行、債権管理・回収の仕組みをパッケージ化し、2025年7月に法人カード基盤の外部提供を新規事業として始めると発表しました。</p></li><li><b>みずほフィナンシャルグループとの連携</b><p>2025年7月に、みずほ銀行が同社株式の約70%を取得すると発表されました。2026年6月には、みずほ銀行が「UPSIDER BANK by MIZUHO」の提供を始めています。</p></li><li><b>開発チームが主体で進める</b><p>設計・開発・テスト・運用まで、開発チームが主体になって進めます。毎週のリリースを軸に、小さな変更を積み重ねる開発です。</p></li></ul><p class="cap">設立2018年5月／従業員 170名（求人票の表記）。出典：同社の公開求人票（2026年11月時点）</p></div>
 </div></section>
@@ -218,7 +276,7 @@ footer dt{font-weight:700}footer dd{margin:0}
   <p class="cap">出典：同社プレスリリース（2026年8月）、同社「事業戦略発表会資料」（2025年7月）、日本クレジット協会「クレジットカード発行枚数調査結果」（2026年11月13日公表）</p>
 </div></section>
 <section class="sec sec--alt"><div class="wrap">
-  <div class="split split--rev"><div class="ph ph--wide"><img src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?w=1200&q=75" alt="チームで打ち合わせをする様子（イメージ）" loading="lazy"></div>
+  <div class="split split--rev"><div class="ph ph--wide"><img src="/assets/pickup-visuals/technology-1536.webp" alt="精密に並ぶサーバーラック（AI生成のイメージ・実際の企業施設ではありません）" loading="lazy"></div>
   <div><div class="chapter"><i>03</i><span>WORK</span></div><h2>UPSIDERのエンジニアの仕事</h2><p class="lead" style="margin:0">募集しているのは、カード管理基盤、請求基盤、法人審査基盤、お客様向け管理画面の4つの領域です。どれも、設計から運用まで一貫して担います。</p></div></div>
   <div class="process" style="margin-top:48px"><div><span class="n">POINT 1</span><b>カード管理基盤（Go）</b><p>パートナー企業が法人カード事業を始めるための共通基盤を、公開APIやマルチテナントも考えながら設計・開発します。</p></div><div><span class="n">POINT 2</span><b>請求基盤（Go）</b><p>請求、入金、債権消込のワークフローをTemporalとGoで設計・実装します。正確さが強く求められる領域です。</p></div><div><span class="n">POINT 3</span><b>法人審査基盤（TypeScript）</b><p>お客様向けの審査情報の入力画面、社内の審査チーム向けの管理画面、他サービスとつなぐ共通APIを、4名のチームで開発します。</p></div><div><span class="n">POINT 4</span><b>お客様向け管理画面（TypeScript）</b><p>提携先が独自ブランドで法人カードを展開するための管理画面を、フロントエンドとバックエンドの両方で開発します。</p></div></div><p class="oneperson">いずれのポジションも、Claude CodeやCodex、Devinなどを使ったAIエージェント型のコーディングの実務経験が必須条件に書かれています（同社求人票より）。</p>
 </div></section>
@@ -228,7 +286,7 @@ footer dt{font-weight:700}footer dd{margin:0}
   <div class="realized"><div><small>賞与</small><b>半期に一回</b></div><div><small>働き方</small><b>フルリモート・フルフレックス</b></div></div>
   <p class="breakdown">賞与は、グレードや実績によって支給されます。コアタイムのないフルフレックス制で、勤務地はリモートワークです。出社する場合は東京の目黒オフィスです。試用期間は6か月です。</p><p class="cap">出典：同社の公開求人票（2026年11月時点）</p>
 </div></section>
-<section class="sec night" style="background-image:url('https://images.unsplash.com/photo-1634201580620-110223756709?w=2000&q=75')"><div class="wrap">
+<section class="sec night" style="background-image:url('/assets/pickup-visuals/consulting-1536.webp')"><div class="wrap">
   <div class="chapter"><i>05</i><span>SELECTION</span></div><h2>選考は、面談・書類・面接2〜3回。</h2><p class="lead">エンジニア職の選考の流れです。面接では技術課題の提出もあります。</p>
   <div class="timeline"><div class="us"><span class="t">BEFORE</span><b>当社と面談</b><p>経歴の棚卸しと、どのポジションで受けるかを一緒に決めます。</p></div><div><span class="t">STEP 1</span><b>エントリー・カジュアル面談</b><p>応募のあと、まずカジュアル面談があります。</p></div><div><span class="t">STEP 2</span><b>書類選考</b><p>履歴書・職務経歴書で選考します。</p></div><div><span class="t">STEP 3</span><b>面接（2〜3回）</b><p>技術課題の提出を含みます。</p></div><div><span class="t">STEP 4</span><b>オファー</b><p>選考を通過すると、オファーです。</p></div></div>
   <p class="cap">出典：同社の公開求人票の選考フロー（2026年11月時点）。書類選考やカジュアル面談の結果によっては、面談や面接を見送ることがあると書かれています／写真はイメージです</p>
@@ -238,7 +296,7 @@ footer dt{font-weight:700}footer dd{margin:0}
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-g="g0">バックエンド（Go）</button><button role="tab" aria-selected="false" data-g="g1">フルスタック（TypeScript）</button></div><ul class="joblist" data-g="g0"><li><a href="/job/recCKPsEOX3kpAcnI/?utm_source=pickup&utm_medium=company-lp&utm_campaign=upsider"><b>Backend Engineer｜カード管理基盤<span class="pick">厳選</span></b><span class="sal">810〜1,200万円</span></a></li><li><a href="/job/recyPi0H833l1Y05w/?utm_source=pickup&utm_medium=company-lp&utm_campaign=upsider"><b>Backend Engineer｜請求基盤（Credit Collections）</b><span class="sal">810〜1,200万円</span></a></li></ul><ul class="joblist" data-g="g1" hidden><li><a href="/job/rec3f3QeiEUNJ9QSK/?utm_source=pickup&utm_medium=company-lp&utm_campaign=upsider"><b>FullStack Engineer｜法人審査基盤（Credit Onboarding）<span class="pick">厳選</span></b><span class="sal">810〜1,200万円</span></a></li><li><a href="/job/recvK9Ni3RoiwmXCg/?utm_source=pickup&utm_medium=company-lp&utm_campaign=upsider"><b>FullStack Engineer｜お客様向け管理画面</b><span class="sal">810〜1,200万円</span></a></li></ul>
 </div></section>
 <section class="sec sec--alt"><div class="wrap">
-  <div class="split"><div class="ph ph--wide"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1200&q=75" alt="打ち合わせの様子（イメージ）" loading="lazy"></div>
+  <div class="split"><div class="ph ph--wide"><img src="/assets/pickup-visuals/sales-1536.webp" alt="対話のためのビジネスラウンジ（AI生成のイメージ・実際の企業施設ではありません）" loading="lazy"></div>
   <div><div class="chapter"><i>07</i><span>FIT</span></div><h2>応募条件と、合う人</h2><p class="lead" style="margin:0">応募条件は、各ポジションの求人票のとおりです。合う人は、同社が求人票で示している人物像をもとにまとめました。</p></div></div>
   <div class="fit" style="margin-top:40px"><div><h3>応募条件（4ポジション共通の主なもの）</h3><ul><li>WebアプリケーションまたはAPIの設計・開発・運用の経験（Backend Engineerは目安3年以上）</li><li>仕様策定や要件定義、設計の経験、レビューの実務経験</li><li>Claude CodeやCodex／Devinなどを使ったAIエージェント型のコーディングの実務経験</li><li>ポジションにより：gRPC／REST APIとRDBでの開発経験、分散システムの設計・実装経験（請求基盤）、静的型付け言語でのバックエンド開発とReactまたはNext.jsの経験（法人審査基盤）</li></ul></div><div><h3>合う人</h3><ul><li>決済・与信・請求といった金融の中核の仕組みを、設計から運用まで担いたい人</li><li>不確実な環境でも、楽しみながら仕事を進められる人</li><li>仕様の変更や設計の改善を、自分から提案できる人</li><li>部署やチームを超えて、PdMやビジネス側と協力して進めたい人</li></ul></div></div>
 </div></section>
@@ -257,14 +315,14 @@ footer dt{font-weight:700}footer dd{margin:0}
   <details><summary>金融系の開発経験がなくても応募できますか？</summary><p>決済・カード発行・金融系システムの経験は、求人票では歓迎条件です。必須条件はWebアプリケーションやAPIの開発経験などです。</p></details><details><summary>完全にリモートで働けますか？</summary><p>勤務地はリモートワークで、コアタイムのないフルフレックス制です。出社する場合は東京の目黒オフィスです。</p></details><details><summary>選考にはどのくらいかかりますか？</summary><p>エントリー、カジュアル面談、書類選考のあと、面接が2〜3回です。面接では技術課題の提出も含まれます。</p></details><details><summary>使う技術は何ですか？</summary><p>バックエンドのポジションはGo、フルスタックのポジションはTypeScriptが中心です。ポジションごとの詳しい技術スタックは、相談のときにお伝えします。</p></details>
   <details><summary>相談したら必ず応募しないといけませんか？</summary><p>いいえ。話を聞いてから決めていただいて大丈夫です。UPSIDER以外の選択肢も一緒に検討できます。</p></details>
 </div></section>
-<section class="closing" style="background-image:url('https://images.unsplash.com/photo-1606044466411-207a9a49711f?w=2000&q=75')"><div class="wrap">
+<section class="closing" style="background-image:url('/assets/pickup-visuals/architecture-1536.webp')"><div class="wrap">
   <h2>まずは、話を聞いてみませんか。</h2><p>どのポジションが合うか、今の経歴でどう見られるかからお話しします。相談は無料です。</p>
   <a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=upsider" target="_blank" rel="noopener" data-consult="pickup-upsider">無料で相談する（オンライン30分）</a>
 </div></section>
 <footer><div class="wrap">
   <dl><dt>運営</dt><dd>株式会社エージェントベスト</dd><dt>許可番号</dt><dd>有料職業紹介事業 13-ユ-316964</dd><dt>所在地</dt><dd>東京都港区六本木4-8-7 嶋田ビル5階</dd></dl>
-  <p>掲載している数字・条件は、UPSIDERの公開求人票（2026年11月時点）にもとづきます。最新の条件はご相談時にご確認ください。写真はイメージで、同社とは関係ありません。</p>
-  <p>写真：Unsplash（Ryusei Machida／Sho Shimada／Christina @ wocintechchat.com／Javier Haro／Dylan Gillis／Marek Okon）</p>
+  <p>掲載している数字・条件は、UPSIDERの公開求人票（2026年11月時点）にもとづきます。最新の条件はご相談時にご確認ください。画像はAI生成のイメージで、実際の企業・施設とは関係ありません。</p>
+  <p>ビジュアル：エージェントベスト特集用オリジナル（AI生成）</p>
   <p><a href="/pickup/">厳選特集の一覧</a>｜<a href="/">求人を探す</a>｜<a href="/company/">企業を探す</a></p>
 </div></footer>
 <a class="btn float" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=upsider" target="_blank" rel="noopener" data-consult="pickup-upsider">無料で相談する</a>

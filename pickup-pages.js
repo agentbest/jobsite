@@ -11,13 +11,16 @@
    - 確かめられない数字・「No.1」は書かない。数字は出典を cap に書く。出典に ATS 名（HRMOS・HERP・Lever）や媒体名は書かない（「同社の公開求人票」）。
    - 企業の採用ページ・応募ページへのリンクを置かない（直接応募の導線になる）。直接応募だけが対象の特典（入社祝い金など）も書かない。
    - 求人リンクは掲載中の求人だけ。掲載が終わった求人はここで自動的にリンクを外す（行は残す）。
-   - 写真は Unsplash の確認済みの8枚だけ（pickup-src/_style.html の上のコメント・focus-lp\tools\SCHEMA.md）。人物写真を当社や同社の社員と書かない。
+   - 画像は pickup-src/_visuals.js のテーマ別オリジナルに統一（2026-12-04・全ページ画像刷新依頼）。AI生成の架空の空間であることを明記し、実際の企業施設や社員と書かない。
    - 「相談する理由」は pickup-src/_why.html（全LP共通の正本の写し）を差し込む。
    元データと下書きの道具は手元の C:\Users\user\focus-lp\（data/・tools/SCHEMA.md・tools/build.py）。社内メモ（_todo）・出典URL（_sources）はこのリポジトリには入れない。 */
 const fs = require('fs'), path = require('path');
+const { applyVisuals } = require('./pickup-src/_visuals');
 
 const SITE = 'https://jobs.agent-best.net';
-const IMG = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?w=${w}&q=75`;
+const IMG = (id, w = 1200) => String(id).startsWith('visual:')
+  ? `/assets/pickup-visuals/${id.slice(7)}-${w <= 800 ? 640 : 1536}.webp`
+  : `https://images.unsplash.com/photo-${id}?w=${w}&q=75`;
 const DEFAULT_AREA = 'IT・スタートアップ・M&A・コンサル';
 const GA = 'G-1XXMP8Y1B4';
 
@@ -26,6 +29,7 @@ const e = s => esc(s).replace(/&lt;br&gt;/g, '<br>');   // 本文中の <br> だ
 const plain = s => String(s ?? '').replace(/<br>/g, '');
 
 function head(title, desc, canonical, style, ogImg) {
+  const shareImg = ogImg && ogImg.startsWith('/') ? SITE + ogImg.replace('-1536.webp', '-1200.jpg') : ogImg;
   return `<!doctype html>
 <html lang="ja">
 <head>
@@ -35,7 +39,7 @@ function head(title, desc, canonical, style, ogImg) {
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}">
-${ogImg ? `<meta property="og:image" content="${ogImg}"><meta name="twitter:card" content="summary_large_image">` : ''}
+${ogImg ? `<meta property="og:image" content="${shareImg}"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="image" href="${ogImg}" fetchpriority="high">` : ''}
 <link rel="icon" href="/favicon.ico">
 <script async src="https://www.googletagmanager.com/gtag/js?id=${GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA}');</script>
@@ -91,7 +95,7 @@ function companyPage(d, style, why, live) {
   <p>${e(h.lead)}</p>
   <div class="ctas">${cta(h.cta || d.companyShort + 'への転職を相談する（無料）')}<a class="btn btn--line" href="#jobs">募集中のポジション</a></div>
   <div class="strip">${h.strip.map(s => `<div><b>${e(s.v)}<small>${e(s.unit || '')}</small></b><span>${e(s.label)}</span></div>`).join('')}</div>
-  <p class="cap">${e(h.cap)}</p>
+  <p class="cap">${e(h.cap)}<br>画像はAI生成のイメージです</p>
 </div></section>
 <section class="sec"><div class="wrap split">
   <div class="ph"><img src="${IMG(a.img, 1000)}" alt="${e(a.alt || 'イメージ')}" loading="lazy"></div>
@@ -165,10 +169,11 @@ document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-consult
 }
 
 function footer(note, credits, related, base = '') {
+  note = note.replace(/写真はイメージ[^。]*。/g, '画像はAI生成のイメージで、実際の企業・施設とは関係ありません。');
   return `<footer><div class="wrap">
   <dl><dt>運営</dt><dd>株式会社エージェントベスト</dd><dt>許可番号</dt><dd>有料職業紹介事業 13-ユ-316964</dd><dt>所在地</dt><dd>東京都港区六本木4-8-7 嶋田ビル5階</dd></dl>
   <p>${note}</p>
-  ${credits ? `<p>写真：Unsplash（${e(credits)}）</p>` : ''}
+  <p>ビジュアル：エージェントベスト特集用オリジナル（AI生成）</p>
   <p><a href="${base}/pickup/">厳選特集の一覧</a>${related ? `｜<a href="${esc(related.href)}">${e(related.label)}</a>` : ''}｜<a href="${base}/">求人を探す</a>｜<a href="${base}/company/">企業を探す</a></p>
 </div></footer>`;
 }
@@ -180,7 +185,7 @@ function footer(note, credits, related, base = '') {
    - 求人は企業LP（pickup-src/<slug>.json）の求人リストから拾う。掲載中ならリンク、掲載終了なら外す、当サイトに無い求人は文字だけ（企業LPと同じ）。
    - canonical はこの jobs 側。特化サイト（lp.〇〇tenshoku.com 等）には tools/pickup-mirror.js で同じ中身の入口ページを書き出す
      （canonical は jobs を指し、求人リストは pickup/<theme>/jobs.json を読んで毎回差し替える＝掲載終了は向こうでも自動で外れる）。
-   - 1社ごとの写真は使わない（写真は8枚しかなく、同じページで同じ写真を2回使わないため）。
+   - テーマごとのオリジナル画像を使う。企業カードは実際の会社施設の写真と誤解させない。
    - 載せてよいのは直接取引の会社（企業LPがある会社）だけ。理由（reason）も公開情報だけで書く。年齢・性別・学歴を理由に書かない。 */
 const PHOTOGRAPHER = {
   '1758095520684-99d5a1cc2768': 'Dmitrijs Tokyo', '1779275859289-9bcf24ee065a': 'Ryusei Machida', '1606044466411-207a9a49711f': 'Marek Okon',
@@ -221,6 +226,7 @@ function featureJobsHtml(slug, coSlug, jobs, base) {
 
 /* opt.mirror＝特化サイトに置く入口ページとして書き出す（リンクを jobs の絶対URLにし、求人は jobs.json で差し替える） */
 function featurePage(f, items, style, why, opt = {}) {
+  f = applyVisuals(f, 'feature');
   const m = !!opt.mirror, base = m ? SITE : '';
   const canonical = `${SITE}/pickup/${f.slug}/`;
   const src = opt.src || (m ? `lp-${f.slug}` : 'pickup');
@@ -254,17 +260,17 @@ const more=j.length>N?'<li class="more"><a href="'+B+'/pickup/company/'+c+'/#job
 u.innerHTML=j.length?li+more:'<li class="none"><a href="'+B+'/pickup/company/'+c+'/#jobs">募集中のポジションは企業の特集ページでご覧ください</a></li>';});
 }).catch(()=>{});
 </script>` : '';
-  return head(f.title, f.description, canonical, style, IMG(h.img, 1200)) + `<header class="top"><div class="wrap">
+  const html = head(f.title, f.description, canonical, style, IMG(h.img, 1200)) + `<header class="top"><div class="wrap">
   ${brand}
   ${cta('無料で相談する')}
 </div></header>
-<section class="hero" style="min-height:78vh;background-image:url('${IMG(h.img, 2000)}')"><div class="wrap">
+<section class="hero hero--feature" style="background-image:url('${IMG(h.img, 2000)}')"><div class="wrap">
   <p class="label">${e(h.label)}</p>
   <h1>${e(h.h1)}</h1>
   <p>${e(h.lead)}</p>
   <div class="ctas">${cta(h.cta || '無料で相談する')}<a class="btn btn--line" href="#companies">掲載企業を見る</a></div>
   <div class="strip strip--3"><div><b>${nJobs}<small>件</small></b><span>テーマに合うポジション</span></div><div><b>${e((f.strip3 || {}).b || "成長中")}</b><span>${e((f.strip3 || {}).span || "の会社を中心に")}</span></div><div><b>無料</b><span>ご相談</span></div></div>
-  <p class="cap">写真はイメージです</p>
+  <p class="cap">画像はAI生成のイメージです</p>
 </div></section>
 <section class="sec"><div class="wrap split">
   <div class="ph"><img src="${IMG(aboutImg, 1000)}" alt="${e(ab.alt || 'イメージ')}" loading="lazy"></div>
@@ -309,17 +315,18 @@ ${refresh}
 </body>
 </html>
 `;
+  return m ? html.replaceAll('"/assets/pickup-visuals/', `"${SITE}/assets/pickup-visuals/`).replaceAll("'/assets/pickup-visuals/", `'${SITE}/assets/pickup-visuals/`) : html;
 }
 
 function readFeatures(root) {
   const dir = path.join(root, 'pickup-src', '_features');
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))
-    .sort((a, b) => (a.order || 99) - (b.order || 99));
+    .sort((a, b) => (a.order || 99) - (b.order || 99)).map(d => applyVisuals(d, 'feature'));
 }
 function readCompanies(root) {
   const src = path.join(root, 'pickup-src'), cos = {};
-  for (const f of fs.readdirSync(src).filter(f => f.endsWith('.json') && !f.startsWith('_'))) { const d = JSON.parse(fs.readFileSync(path.join(src, f), 'utf8')); cos[d.slug] = d; }
+  for (const f of fs.readdirSync(src).filter(f => f.endsWith('.json') && !f.startsWith('_'))) { const d = applyVisuals(JSON.parse(fs.readFileSync(path.join(src, f), 'utf8')), 'company'); cos[d.slug] = d; }
   return cos;
 }
 function readParts(root) {
@@ -334,27 +341,26 @@ function indexPage(list, style, feats = []) {
   const canonical = `${SITE}/pickup/`;
   const title = 'おすすめ企業特集｜業績好調・成長中の企業を1社ずつ紹介｜エージェントベストジョブ転職';
   const desc = '業績好調・事業成長中の企業を中心に、エージェントベストがいまおすすめする会社を1社ずつ紹介します。仕事の中身・年収・選考の流れ・募集中のポジションを、公開情報をもとにまとめました。';
-  /* 一覧のカードは写真を順番に変える（各社のヒーローは東京駅が多く、並べると同じ絵が続くため） */
-  const POOL = ['1758095520684-99d5a1cc2768', '1779275859289-9bcf24ee065a', '1681489933902-bb3644b91d65', '1573164574572-cb89e39749b4', '1681505531034-8d67054e07f6', '1517048676732-d65bc937f952', '1606044466411-207a9a49711f'];
+  /* 一覧と詳細で同じビジュアルを使い、選んだテーマ・企業が視覚的につながるようにする。 */
   const cards = list.map((x, i) => `<li><a class="pk" href="/pickup/company/${x.slug}/">
-    <span class="pk__img" style="background-image:url('${IMG(POOL[i % POOL.length], 800)}')"></span>
+    <span class="pk__img"><img src="${IMG(x.img, 640)}" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>${e(x.label)}</small><b>${e(x.company)}</b><span>${e(plain(x.h1))}</span><em>募集中のポジション ${x.jobs}件</em></span>
   </a></li>`).join('');
-  return head(title, desc, canonical, style, IMG('1758095520684-99d5a1cc2768', 1200)) + `<header class="top"><div class="wrap">
+  return head(title, desc, canonical, style, IMG('visual:architecture', 1200)) + `<header class="top"><div class="wrap">
   <a class="brand" href="/">エージェントベスト<small>おすすめ企業特集</small></a>
   <a class="btn" href="https://calendly.com/r_matsuoka?utm_source=pickup&utm_campaign=index" target="_blank" rel="noopener" data-consult="pickup-index">無料で相談する</a>
 </div></header>
-<section class="hero" style="min-height:62vh;background-image:url('${IMG('1758095520684-99d5a1cc2768', 2000)}')"><div class="wrap">
+<section class="hero hero--index" style="background-image:url('${IMG('visual:architecture', 2000)}')"><div class="wrap">
   <p class="label">AGENT BEST ／ PICKUP</p>
   <h1>業績好調・成長中の、<br>おすすめ企業特集。</h1>
   <p>業績が好調な会社や、事業を伸ばしている会社を中心に、エージェントベストがいまおすすめしたい企業を1社ずつまとめました。仕事の中身、年収の仕組み、選考の流れ、募集中のポジションまで、公開情報をもとに紹介しています。</p>
-  <p class="cap">写真はイメージです</p>
+  <p class="cap">画像はAI生成のイメージです</p>
 </div></section>
 ${feats.length ? `<section class="sec"><div class="wrap">
   <div class="chapter"><i>01</i><span>THEMES</span></div><h2>テーマ別のおすすめ企業特集</h2>
   <p class="lead">職種やキャリアの方向ごとに、合う会社だけを集めました。</p>
   <ul class="pklist">${feats.map((f, i) => `<li><a class="pk" href="/pickup/${f.slug}/">
-    <span class="pk__img" style="background-image:url('${IMG(f.hero.img, 800)}')"></span>
+    <span class="pk__img"><img src="${IMG(f.hero.img, 640)}" alt="" width="640" height="427" loading="lazy" decoding="async"><span class="pk__view" aria-hidden="true">EXPLORE ↗</span></span>
     <span class="pk__body"><small>${e(f.hero.label)}</small><b>${e(f.name)}</b><span>${e(plain(f.hero.h1))}</span></span>
   </a></li>`).join('')}</ul>
 </div></section>
@@ -391,7 +397,7 @@ function build(root, live) {
   const list = [], keep = new Set();
   let unlinked = 0;
   for (const f of files) {
-    const d = JSON.parse(fs.readFileSync(path.join(src, f), 'utf8'));
+    const d = applyVisuals(JSON.parse(fs.readFileSync(path.join(src, f), 'utf8')), 'company');
     const { html, jobs } = companyPage(d, style, why, live);
     unlinked += (html.match(/<div class="j">/g) || []).length;
     const dir = path.join(root, 'pickup', 'company', d.slug);
