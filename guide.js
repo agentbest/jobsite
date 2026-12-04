@@ -16,6 +16,37 @@
    差別化は掲載データ：職種のハブに属する記事には、その職種の掲載求人の件数・提示年収の中央値・募集中の企業・
    新着の求人を毎朝のビルドで差し込む（本文には数字を書かせず、ここで出す＝古くならない）。 */
 const fs = require('fs'), path = require('path');
+const { createHash } = require('crypto');
+
+const ART_DIR = '/assets/guide-art/';
+const MOTIF_BY_GROUP = {
+  '営業・カスタマーサクセス': 1,
+  'ITエンジニア': 2,
+  'PM・ITコンサル・プロダクト': 3,
+  'コンサルタント': 4,
+  '企画・マーケティング': 3,
+  'クリエイティブ・デザイン': 5,
+  '管理部門・経営': 6,
+  'ものづくり・技術': 7
+};
+const MOTIF_BY_TITLE = [
+  [/面接|面談/, 1], [/年収|給与|報酬/, 4], [/ポートフォリオ/, 5],
+  [/内定|応募書類|履歴書|職務経歴書/, 6], [/リモート|働き方|職場|休日/, 9],
+  [/キャリアパス|入社後|キャリアチェンジ/, 8]
+];
+
+function articleImages(article, group){
+  const hash = createHash('sha256').update(article.slug).digest();
+  const groupMotif = MOTIF_BY_GROUP[group] ?? 0;
+  const topicMotif = MOTIF_BY_TITLE.find(([pattern]) => pattern.test(article.title))?.[1];
+  const coverMotif = topicMotif ?? groupMotif;
+  const detailMotif = coverMotif !== groupMotif ? groupMotif :
+    [6, 8, 3, 4, 8, 3, 0, 2, 9, 6][coverMotif];
+  return [coverMotif * 10 + hash[0] % 10 + 1, detailMotif * 10 + hash[1] % 10 + 1];
+}
+
+const artSrc = id => ART_DIR + String(id).padStart(3, '0') + '.webp';
+const articleImage = (id, position) => `<img class="gd-image gd-image--${position}" src="${artSrc(id)}" alt="" width="960" height="540" decoding="async"${position === 'cover' ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 
 const PER_PAGE = 30;
 const CARDS = 4;        // 記事の下に出す求人カードの数
@@ -163,13 +194,20 @@ function build(root, ctx, full, h){
       ...(byHub[a.hub] || []).filter(x => x.slug !== a.slug)
     ].filter((x, i, arr) => x.slug !== a.slug && arr.indexOf(x) === i).slice(0, 6);
     const hub = HUB[a.hub];
+    const [cover, detail] = articleImages(a, hub.group);
+    const section = toc[Math.floor(toc.length / 2)];
+    const detailImage = articleImage(detail, 'detail');
+    const illustratedBody = section
+      ? body.replace(`<h2 id="${section[0]}">`, heading => detailImage + '\n' + heading)
+      : body + '\n' + detailImage;
     const ld = [{
       '@context': 'https://schema.org', '@type': 'Article',
       headline: a.title, description: a.description,
       datePublished: a.pubDate, dateModified: a.updated || a.pubDate,
       author: { '@type': 'Organization', name: '株式会社エージェントベスト', url: 'https://www.agent-best.net/' },
       publisher: { '@type': 'Organization', name: '株式会社エージェントベスト', url: 'https://www.agent-best.net/' },
-      mainEntityOfPage: SITE + artUrl(a)
+      mainEntityOfPage: SITE + artUrl(a),
+      image: [SITE + artSrc(cover), SITE + artSrc(detail)]
     }, {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [
@@ -188,9 +226,10 @@ function build(root, ctx, full, h){
     <a class="gd-hub" href="${hubUrl(a.hub)}">${esc(hub.label)}</a>
     <h1>${esc(a.title)}</h1>
     <p class="gd-meta">公開 ${esc(a.pubDate)}${a.updated && a.updated !== a.pubDate ? `／更新 ${esc(a.updated)}` : ''}　監修：株式会社エージェントベスト（有料職業紹介 13-ユ-316964）</p>
+    ${articleImage(cover, 'cover')}
     ${toc.length > 2 ? `<nav class="gd-toc" aria-label="目次"><strong>目次</strong><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>` : ''}
     <div class="gd-body">
-${body}
+${illustratedBody}
     </div>
     ${a.sources && a.sources.length ? `<section class="gd-sources"><h2>参考にした公的情報・資料</h2><ul>${a.sources.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener nofollow">${esc(s.t)}</a></li>`).join('')}</ul><p>記事の内容は公開日時点の情報にもとづきます。制度は変わることがあるため、手続きの前に各機関の最新情報をご確認ください。</p></section>` : ''}
   </article>
@@ -205,7 +244,7 @@ ${body}
   }
 
   /* ---------- 検索（noindex） ---------- */
-  fs.writeFileSync(path.join(out, 'search.json'), JSON.stringify(arts.map(a => ({ u: artUrl(a), t: a.title, d: a.description, h: HUB[a.hub].label, k: (a.tags || []).join(' ') }))), 'utf8');
+  fs.writeFileSync(path.join(out, 'search.json'), JSON.stringify(arts.map(a => ({ u: artUrl(a), t: a.title, d: a.description, h: HUB[a.hub].label, k: (a.tags || []).join(' '), i: artSrc(articleImages(a, HUB[a.hub].group)[0]) }))), 'utf8');
   writePage(root, 'guide/search', page({
     title: '転職ガイドの記事を検索', desc: '転職ガイドの記事を検索できます。', canon: '/guide/search/', robots: 'noindex,follow',
     crumb: [['転職ガイド', '/guide/'], ['検索', '/guide/search/']],
@@ -216,7 +255,7 @@ var q=new URLSearchParams(location.search).get('q')||'';document.querySelector('
 fetch('/guide/search.json').then(function(r){return r.json();}).then(function(all){var w=q.toLowerCase().split(/\\s+/).filter(Boolean);
 var hit=w.length?all.filter(function(a){var s=(a.t+' '+a.d+' '+a.h+' '+a.k).toLowerCase();return w.every(function(x){return s.indexOf(x)>=0;});}):[];
 document.getElementById('gd-count').textContent=w.length?'「'+q+'」の記事 '+hit.length+'本':'キーワードを入れて検索してください';
-document.getElementById('gd-list').innerHTML=hit.slice(0,100).map(function(a){return '<a class="gd-card" href="'+a.u+'"><span class="gd-hub">'+esc(a.h)+'</span><h3>'+esc(a.t)+'</h3><p>'+esc(a.d)+'</p></a>';}).join('');});})();
+document.getElementById('gd-list').innerHTML=hit.slice(0,100).map(function(a){var image=/^\\/assets\\/guide-art\\/\\d{3}\\.webp$/.test(a.i)?'<img class="gd-card__thumb" src="'+a.i+'" alt="" width="960" height="540" loading="lazy" decoding="async">':'';return '<a class="gd-card" href="'+a.u+'">'+image+'<span class="gd-hub">'+esc(a.h)+'</span><h3>'+esc(a.t)+'</h3><p>'+esc(a.d)+'</p></a>';}).join('');});})();
 </script>`
   }));
 
@@ -231,6 +270,9 @@ const GUIDE_CSS = `<style>
   .gd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0}
   .gd-card{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-card,12px);background:var(--surface);color:var(--ink);text-decoration:none}
   .gd-card:hover{border-color:var(--accent)}.gd-card h3{font-size:15px;line-height:1.5;margin:4px 0 6px}.gd-card p{margin:0;font-size:13px;color:var(--ink-3);line-height:1.6}
+  .gd-card__thumb{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:0 0 10px;background:var(--surface-2)}
+  .gd-image{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-card,12px);background:var(--surface-2)}
+  .gd-image--cover{margin:0 0 24px}.gd-image--detail{margin:28px 0}
   .gd-hub{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);text-decoration:none}
   .gd-pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:18px 0}.gd-pager a,.gd-pager span{min-width:36px;padding:6px 10px;text-align:center;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink-2)}.gd-pager span{background:var(--accent);color:#fff;border-color:var(--accent)}
   .gd-art{max-width:760px}.gd-art h1{font-size:clamp(21px,3.4vw,28px);line-height:1.45;margin:6px 0 8px}
