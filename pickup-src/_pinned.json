@@ -1,7 +1,10 @@
 {
-  "_note": "求人検索で上位に固定する注目企業（2026-11-26 ハチワレさん「データXとNINAEを上位固定して強化」）。並び替えが「新着順」「おすすめ順」のとき、絞り込みに合う求人の中でこの会社の求人を先頭に出す（会社を交互に）。年収順・企業名順は触らない。slug は pickup-src/<slug>.json（企業LP）。limit＝1社あたり上に出す件数（11/26 ハチワレさん「2件ずつでいい」で2。残りは通常の位置）。外すときは配列から消して rebuild。",
+  "_note": "求人検索で上位に固定する注目企業（2026-11-26 開始。2026-12-05 ハチワレさん指定で Finatext・M&Aキャピタルパートナーズ・estie・グローバルウェイ・エル・ティー・エス の5社に入れ替え（データX・NINAEは外した））。並び替えが「新着順」「おすすめ順」のとき、絞り込みに合う求人の中でこの会社の求人を先頭に出す（会社を交互に）。年収順・企業名順は触らない。slug は pickup-src/<slug>.json（企業LP）。トップ中盤の「注目企業 特設ページ」の帯もこの並びで出る。limit＝1社あたり上に出す件数（11/26 ハチワレさん「2件ずつでいい」で2。残りは通常の位置）。外すときは配列から消して rebuild。",
   "companies": [
-    { "companyId": "recSwXlz9SKpRhtww", "company": "株式会社データX", "short": "データX", "slug": "datax", "limit": 2 },
-    { "companyId": "recv10BCcbq6pmwyk", "company": "株式会社NINAE", "short": "NINAE", "slug": "ninae", "limit": 2 }
+    { "companyId": "recs5DPHMXUGtpc78", "company": "株式会社Finatextホールディングス", "short": "Finatext", "slug": "finatext", "limit": 2 },
+    { "companyId": "recLhv9uSE29J4o6N", "company": "M&Aキャピタルパートナーズグループ", "short": "M&Aキャピタルパートナーズ", "slug": "macp", "limit": 2 },
+    { "companyId": "recnDrhKac1MH3rME", "company": "株式会社estie", "short": "estie", "slug": "estie", "limit": 2 },
+    { "companyId": "recxUmw70wLPP6ft4", "company": "株式会社グローバルウェイ", "short": "グローバルウェイ", "slug": "globalway", "limit": 2 },
+    { "companyId": "recmFR23dwE096C4G", "company": "株式会社エル・ティー・エス", "short": "エル・ティー・エス", "slug": "lts", "limit": 2 }
   ]
 }
