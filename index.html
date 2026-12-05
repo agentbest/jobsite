@@ -1996,13 +1996,15 @@ const remoteCount=GLOBAL_CNT.remote.get("リモート可")||0;
 const SAL_CAP=2000;
 const SAL_MIN_OPTS=[300,400,500,600,700,800,900,1000,1200,1500,SAL_CAP];
 const SAL_MAX_OPTS=[400,500,600,700,800,900,1000,1200,1500,SAL_CAP];
+const SAL_EXCLUSIVE_MAX_OPTS=[400,600,800,1000];
 const salFmt=v=>v.toLocaleString("ja-JP")+"万円";
 /* プロフィールの希望年収など、刻みに無い値が来ても近い段に寄せる */
 function salSnap(v){ v=+v||0; if(v<=0) return 0; if(v>=SAL_CAP) return SAL_CAP; return SAL_MIN_OPTS.filter(x=>x<=v).pop()||0; }
 function salLabel(){
   const lo=state.salaryMin, hi=state.salaryMax;
   let s="";
-  if(lo>0&&hi>0) s=lo===hi?salFmt(lo):lo.toLocaleString("ja-JP")+"〜"+salFmt(hi);
+  if(hi>0&&state.salaryMaxExclusive) s=(lo>0?lo.toLocaleString("ja-JP")+"〜":"")+salFmt(hi)+"未満";
+  else if(lo>0&&hi>0) s=lo===hi?salFmt(lo):lo.toLocaleString("ja-JP")+"〜"+salFmt(hi);
   else if(lo>0) s=salFmt(lo)+"以上";
   else if(hi>0) s=salFmt(hi)+"以下";
   return s&&state.salaryAny?s+"（年収未記載も含む）":s;
@@ -2010,7 +2012,7 @@ function salLabel(){
 function syncSalaryUI(){
   const a=$("#salMin"), b=$("#salMax");
   if(a){ a.value=String(state.salaryMin||0); a.classList.toggle("is-set", state.salaryMin>0); }
-  if(b){ b.value=String(state.salaryMax||0); b.classList.toggle("is-set", state.salaryMax>0); }
+  if(b){ b.value=state.salaryMax>0&&state.salaryMaxExclusive?"lt:"+state.salaryMax:String(state.salaryMax||0); b.classList.toggle("is-set", state.salaryMax>0); }
   const c=$("#salAny"); if(c) c.checked=!!state.salaryAny;
 }
 
@@ -2024,7 +2026,7 @@ function baseMatch(j){
     const lo=(j.salaryMin!=null?j.salaryMin:j.salaryMax), hi=(j.salaryMax!=null?j.salaryMax:j.salaryMin);
     if(lo==null||hi==null) return state.salaryAny;
     if(state.salaryMin>0 && hi<state.salaryMin) return false;
-    if(state.salaryMax>0 && lo>state.salaryMax) return false;
+    if(state.salaryMax>0 && (state.salaryMaxExclusive ? lo>=state.salaryMax : lo>state.salaryMax)) return false;
   }
   return true;
 }
@@ -2127,6 +2129,7 @@ function buildFilters(){
         <select id="salMax" aria-label="年収の上限">
           <option value="0">上限なし</option>
           ${SAL_MAX_OPTS.map(v=>`<option value="${v}">${salFmt(v)}</option>`).join("")}
+          ${SAL_EXCLUSIVE_MAX_OPTS.map(v=>`<option value="lt:${v}">${salFmt(v)}未満</option>`).join("")}
         </select>
       </div>
       <label class="salany" title="月給のみ・応相談など、年収の金額が書かれていない求人。年収で絞ると通常は出ません"><input type="checkbox" id="salAny"><span>年収未記載の求人も含める <span class="cnt mono">${SAL_NONE_COUNT.toLocaleString("ja-JP")}</span></span></label>
@@ -2235,12 +2238,15 @@ function buildFilters(){
   });
   /* 下限と上限が食い違ったら、いま動かしたほうを正としてもう一方を寄せる */
   const onSal=e=>{
-    let lo=+$("#salMin").value||0, hi=+$("#salMax").value||0;
-    if(lo>0&&hi>0&&lo>hi){
-      if(e.target.id==="salMin"){ hi=SAL_MAX_OPTS.find(v=>v>=lo)||0; }
-      else { lo=SAL_MIN_OPTS.filter(v=>v<=hi).pop()||0; }
+    let lo=+$("#salMin").value||0;
+    const upper=$("#salMax").value;
+    let exclusive=upper.startsWith("lt:");
+    let hi=Number(exclusive?upper.slice(3):upper)||0;
+    if(lo>0&&hi>0&&(exclusive?lo>=hi:lo>hi)){
+      if(e.target.id==="salMin"){ hi=SAL_MAX_OPTS.find(v=>v>=lo)||0; exclusive=false; }
+      else { lo=SAL_MIN_OPTS.filter(v=>exclusive?v<hi:v<=hi).pop()||0; }
     }
-    state.salaryMin=lo; state.salaryMax=hi;
+    state.salaryMin=lo; state.salaryMax=hi; state.salaryMaxExclusive=exclusive;
     syncSalaryUI(); apply();
     track("filter_use",{filter:"salary", value:salLabel()||"none"});
   };
@@ -2827,8 +2833,15 @@ function pickValue(key,val){
 }
 function applyFilterParams(p){
   const cat=p.get("cat"), area=p.get("area"), city=p.get("city"), q=(p.get("q")||"").trim();
-  if(!cat && !area && !city && !q) return false;
+  const salaryMin=Number(p.get("salaryMin")), salaryMaxLt=Number(p.get("salaryMaxLt"));
+  const lo=SAL_MIN_OPTS.includes(salaryMin)?salaryMin:0;
+  const hi=SAL_EXCLUSIVE_MAX_OPTS.includes(salaryMaxLt)?salaryMaxLt:0;
   let n=0;
+  if((lo||hi) && (!hi||lo<hi)){
+    state.salaryMin=lo; state.salaryMax=hi; state.salaryMaxExclusive=hi>0; state.salaryAny=false;
+    syncSalaryUI();
+    n++;
+  }
   if(cat){ clearFacetSilent("jobCategory"); if(pickValue("jobCategory",cat)) n++; }
   if(area){ clearFacetSilent("areas"); if(pickValue("areas",area)) n++; }
   /* ?city=東京都港区（市区町村の一覧ページの「すべて見る」から。2026-11-24） */
