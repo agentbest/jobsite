@@ -841,10 +841,11 @@ function readArray(tpl, name){
   if(!m) throw new Error(`template.html に const ${name} が見つかりません`);
   return new Function(`return [${m[1]}]`)();
 }
-/* Google に載せる（index・sitemap・JobPosting）求人の基準（2026-11-15 ハチワレさん決定「jobs は絞ろう」）
-   直接取引の企業（pickup-src/*.json の求人リストに載っている求人）＋ 年収下限600万円以上。それ以外はページを出したまま noindex,follow。
-   理由：10/17 に jobs を中途全件（2,504→約1.5万件）にした後、しごと検索の有効求人が約450→1件に落ち、
-   求人ページの大半が「クロール済み・インデックス未登録」になった（他媒体と同文のシェア求人が一気に増えたため）。 */
+/* Google に載せる（index・sitemap・JobPosting）求人の基準
+   2026-11-15〜12-08 は「直接取引＋年収下限600万円以上」だけ index にし、それ以外を noindex にしていた。
+   12/8 に Search Console で確認したら、しごと検索の有効求人は 1件（11/15）→ 7件（12/6）で回復せず効果なし
+   → ハチワレさん「noindex はやめよう」で全件 index・JobPosting・sitemap に戻した（ctx.indexable は常に true）。
+   DIRECT と INDEX_SALARY_MIN はビルドログの件数表示のために残している。 */
 const INDEX_SALARY_MIN = 600;
 function directJobIds(root){
   const dir = path.join(root, 'pickup-src'), ids = new Set();
@@ -885,7 +886,7 @@ function build(root, full){
     lpExists: rel => lpSet.has(rel),
   };
   const DIRECT = directJobIds(root);
-  ctx.indexable = j => DIRECT.has(j.id) || (j.salaryMin || 0) >= INDEX_SALARY_MIN;
+  ctx.indexable = () => true;   /* 2026-12-08 絞り込みをやめた（上のコメント） */
   /* 当社だけの一次情報（insights/<slug>.json・approved のものだけ。insights.js の先頭） */
   const INS = require('./insights').load(root);
   ctx.insightOf = j => INS.byJob.get(j.id) || null;
