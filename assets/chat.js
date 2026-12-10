@@ -3,6 +3,27 @@
    中身は相談フォームと同じ Apps Script 直送（kind: consultation_form → receiveConsultationForm_）。
    リアルタイムのやり取りはしない。返信は担当者が Gmail から本人のメールアドレスへ送る。
    読み込み：<script src="/assets/chat.js" defer></script>（apply.html には入れない） */
+/* 特化求人サイト（営業・コンサル・PM・組み込み・M&A）で開かれたときだけ、ヘッダー「記事」を各サイトの /career-media/ へ向ける。
+   トップは jobs-front（lib/career-media-nav.js）が差し替え済み。トップ以外は GitHub Pages 直配信なのでここで替える（2026-12-10・未インデックス対策）。
+   表示名は jobs-front の CAREER_MEDIA_NAV と揃える。 */
+(function () {
+  var NAV = { 'eigyotenshoku.com': '営業の転職ガイド', 'consultenshoku.com': 'コンサルの転職ガイド', 'pmtenshoku.com': 'PMの転職ガイド',
+    'kumikomitenshoku.com': '組み込みの転職ガイド', 'matenshoku.com': 'M&Aの転職ガイド' };
+  var label = NAV[location.hostname.replace(/^www\./, '')];
+  if (!label) return;
+  function swap() {
+    var links = document.querySelectorAll('nav.gnav a');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (a.textContent.trim() === '記事' && /(^|\/)guide\/$/.test(a.getAttribute('href') || '')) {
+        a.setAttribute('href', '/career-media/');
+        a.textContent = label;
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swap); else swap();
+})();
+
 (function () {
   if (document.getElementById('abchat')) return;
   var NOTIFY_URL = "https://script.google.com/macros/s/AKfycbwSPDbvJuwN8zgP4tRW-VDP9WRbJ2mybZo43BxYdobpc6rts8t0WMh-sQ2Ivgq0mqYK/exec";
