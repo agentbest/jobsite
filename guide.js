@@ -85,6 +85,17 @@ function build(root, ctx, full, h){
     const cs = x.m.c ? new Set(x.m.c) : null, gs = x.m.g ? new Set(x.m.g) : null;
     hubJobs[slug] = full.filter(j => (!cs || cs.has(subOf(j))) && (!gs || gs.has(jobGroupOf(j.jobCategory))));
   }
+  /* ハブの「すべて見る」の行き先（taxonomy の m.url・m.urlLabel）。検索画面の入口 /?q=・/?cat= が0件になるなら使わず従来どおり（ログに出す） */
+  const hubLink = {};
+  for(const [slug, x] of Object.entries(HUB)){
+    if(!x.m || !x.m.url) continue;
+    const u = new URL(x.m.url, SITE);
+    const cat = u.searchParams.get('cat'), q = (u.searchParams.get('q') || '').toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = (cat || q.length) ? full.filter(j => (!cat || j.jobCategory === cat || jobGroupOf(j.jobCategory) === cat)
+      && (!q.length || q.every(t => [j.company, j.position, j.title, j.jobCategory, (j.industry || []).join(' '), j.lead].filter(Boolean).join(' ').toLowerCase().includes(t)))).length : 1;
+    if(hits) hubLink[slug] = { url: x.m.url, label: x.m.urlLabel || x.label };
+    else console.log(`⚠ 転職ガイド: ハブ ${slug} の url（${x.m.url}）が0件なので、最多の大分類の一覧へリンクします（_guide/taxonomy.json）`);
+  }
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const med = arr => { const a = arr.filter(v => v != null && v > 0).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : null; };
 
@@ -121,6 +132,12 @@ function build(root, ctx, full, h){
     const gcount = new Map(); jobs.forEach(j => { const g = jobGroupOf(j.jobCategory); gcount.set(g, (gcount.get(g) || 0) + 1); });
     const mainG = [...gcount.entries()].sort((a, b) => b[1] - a[1])[0][0];
     const gslug = GROUP_SLUG[mainG];
+    /* 「すべて見る」の行き先。taxonomy のハブに url があればそれ（例 デザイナー → /?q=デザイナー）、無ければ最多の大分類の一覧。
+       最多の大分類が職種とずれるハブ（デザイナー→インターネットサービス、CA→営業 など）のため（2026-12-11） */
+    const own = hubLink[hb];
+    const allLink = own
+      ? `<div class="lp__all"><a href="${esc(own.url)}">${esc(own.label)}の求人をすべて見る →</a></div>`
+      : gslug ? `<div class="lp__all"><a href="/jobs/${esc(gslug)}/">${esc(mainG)}の求人をすべて見る →</a></div>${fs.existsSync(path.join(root, 'jobs', gslug, 'market', 'index.html')) ? `<p class="gd-data__more"><a href="/jobs/${esc(gslug)}/market/">${esc(mainG)}の求人・年収動向（職種別の中央値・勤務地・推移）→</a></p>` : ''}` : '';
     const coMap = new Map();
     jobs.forEach(j => { const c = ctx.coOf && ctx.coOf(j); if(c){ const e = coMap.get(c.id) || [c, 0]; e[1]++; coMap.set(c.id, e); } });
     const topCos = [...coMap.values()].sort((a, b) => b[1] - a[1] || String(a[0].name).localeCompare(String(b[0].name))).slice(0, 6);
@@ -135,9 +152,35 @@ function build(root, ctx, full, h){
       <ul class="lp__stats"><li><b>${jobs.length.toLocaleString()}</b>件</li><li><b>${cos.toLocaleString()}</b>社が募集中</li>${mn ? `<li>提示年収の中央値 下限<b>${mn.toLocaleString()}</b>万円</li>` : ''}${mx ? `<li>上限<b>${mx.toLocaleString()}</b>万円</li>` : ''}<li><b>${remote.toLocaleString()}</b>件がリモート可</li></ul>
       ${topCos.length ? `<nav class="lp__nav" aria-label="募集中の企業"><p>${esc(label)}を募集中の企業</p><div class="lp__pills">${topCos.map(([c, n]) => `<a href="${esc(ctx.coPath(c))}">${esc(c.name)}<b>${n}</b></a>`).join('')}</div></nav>` : ''}
       <div class="joblist">${pick.map(j => cardHtml(ctx, j)).join('')}</div>
-      ${gslug ? `<div class="lp__all"><a href="/jobs/${esc(gslug)}/">${esc(mainG)}の求人をすべて見る →</a></div>${fs.existsSync(path.join(root, 'jobs', gslug, 'market', 'index.html')) ? `<p class="gd-data__more"><a href="/jobs/${esc(gslug)}/market/">${esc(mainG)}の求人・年収動向（職種別の中央値・勤務地・推移）→</a></p>` : ''}` : ''}
+      ${allLink}
     </section>`;
   }
+
+  /* 職種と結びつかないハブ（求人票の読み方・応募〜内定。taxonomy の m が null）の記事の下に出す、職種を問わない求人の入口（2026-12-11）。
+     以前は何も出さず、280本の記事から求人への導線が無かった。新着順の上位から記事ごとにずらして4件＋求人一覧・企業一覧へのリンク。
+     会社の見方（company-check）は企業一覧を先に出す。 */
+  function generalBlock(hb, slugForUtm){
+    if(!full.length) return '';
+    const sorted = sortForList(full);
+    let x = 0; for(const ch of slugForUtm || hb) x = (x * 31 + ch.charCodeAt(0)) >>> 0;
+    const pool = sorted.slice(0, Math.min(sorted.length, 60));
+    const pick = []; for(let k = 0; k < Math.min(CARDS, pool.length); k++) pick.push(pool[(x + k) % pool.length]);
+    const cos = new Set(full.map(j => j.company).filter(Boolean)).size;
+    const coFirst = hb === 'company-check';
+    const links = [
+      `<a href="/">掲載中の求人${full.length.toLocaleString()}件をすべて見る →</a>`,
+      `<a href="/company/">募集中の企業${cos.toLocaleString()}社を企業から探す →</a>`,
+    ];
+    if(coFirst) links.reverse();
+    return `<section class="gd-data" aria-label="募集中の求人">
+      <h2>${coFirst ? '募集中の企業と求人を見る' : 'いま募集中の求人を見る'}</h2>
+      <p class="gd-data__note">${esc(today)}時点でエージェントベストジョブ転職に掲載中の求人から、新着の求人を載せています（毎朝更新）。記事で読んだ見方で、実際の求人票を確かめてみてください。</p>
+      <div class="joblist">${pick.map(j => cardHtml(ctx, j)).join('')}</div>
+      <div class="lp__all">${links[0]}</div>
+      <p class="gd-data__more">${links[1]}</p>
+    </section>`;
+  }
+  const jobsBlock = (hb, slug) => HUB[hb].m ? dataBlock(hb, slug) : generalBlock(hb, slug);
 
   /* ---------- トップ ---------- */
   {
@@ -179,7 +222,7 @@ function build(root, ctx, full, h){
     <p class="lp__lead">${esc(info.group)}／${list.length}本の記事</p>
     <div class="gd-grid">${items.map(card).join('')}</div>
     ${pager}
-    ${p === 1 ? dataBlock(hb, hb) : ''}
+    ${p === 1 ? jobsBlock(hb, hb) : ''}
     ${cta()}`
       }));
       urls.push({ loc: SITE + hubUrl(hb, p), lastmod: items[0].updated || items[0].pubDate, pri: '0.6' });
@@ -233,7 +276,7 @@ ${illustratedBody}
     </div>
     ${a.sources && a.sources.length ? `<section class="gd-sources"><h2>参考にした公的情報・資料</h2><ul>${a.sources.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener nofollow">${esc(s.t)}</a></li>`).join('')}</ul><p>記事の内容は公開日時点の情報にもとづきます。制度は変わることがあるため、手続きの前に各機関の最新情報をご確認ください。</p></section>` : ''}
   </article>
-  ${dataBlock(a.hub, a.slug)}
+  ${jobsBlock(a.hub, a.slug)}
   ${cta()}
   ${related.length ? `<section class="gd-sec"><h2>あわせて読みたい</h2><div class="gd-grid">${related.map(card).join('')}</div></section>` : ''}
   <p class="gd-data__more"><a href="${hubUrl(a.hub)}">${esc(hub.label)}の記事をもっと見る →</a>　<a href="/guide/">転職ガイドのトップへ →</a></p>

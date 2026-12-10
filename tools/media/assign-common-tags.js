@@ -11,8 +11,10 @@
 //   この求人の共通タグ ＝ 自動 ∪ 手動で追加 − 外す   → data/common-tags-jobs.json { 求人ID: [タグID, ...] }（media-jobs.js が読む）
 //
 // 判定（タグの条件は data/media-tags.json の t ＝ tools/media/sync-articles.js が先に書く）
-//   職種キーワード（/区切り OR）が 職種名・職種カテゴリ・業界 のどれかに入っている、または 求人タグ（求人票の「タグ」列）のどれかが付いている
+//   職種キーワード（/区切り OR）が 職種名・職種カテゴリ のどちらかに入っている、または 求人タグ（求人票の「タグ」列）のどれかが付いている
 //   ⚠ 求人タイトルは見ない（「◆AI」「建設特化」などタイトルの飾りで別職種に付くのを避ける）
+//   ⚠ 業界も見ない（2026-12-11〜）。広告業界の会社の経理に「マーケティング・広報」、不動産会社の労務に「不動産・建設」のように、
+//     会社の業界だけで職種の違う求人に付いていたため。業界で付けたい求人は Airtable の「共通タグ（手動で追加）」で足す
 //   英字だけの語は前後が英字でないときだけ一致（AI が MAIL に当たらない）
 // 入力の求人は data/jobs.json（node fetch-jobs.js・募集中の全件）。jobs.json に無い求人の行は触らない。
 const fs = require('fs'), path = require('path');
@@ -53,7 +55,7 @@ function kwRegex(kw){
 
   const auto = new Map();
   for(const j of jobs){
-    const text = `${j.position || ''} ${j.jobCategory || ''} ${(j.industry || []).join(' ')}`;
+    const text = `${j.position || ''} ${j.jobCategory || ''}`;   // 業界は見ない（上の説明）
     const tags = new Set(j.tags || []);
     auto.set(j.id, rules.filter(r => (r.re && r.re.test(text)) || [...r.jt].some(t => tags.has(t))).map(r => r.id).sort());
   }

@@ -66,10 +66,11 @@ function normCase(s){
   const ORDER = ['職務経歴書', '志望動機', '面接対策', '年収相場'];
   Object.values(guides).forEach(a => a.sort((x, y) => ORDER.indexOf(x[2]) - ORDER.indexOf(y[2])));
   fs.writeFileSync(path.join(__dirname, 'data', 'media-guides.json'), JSON.stringify(guides));
-  /* 記事ごとの求人（media-jobs.js）用の記事一覧 [[slug, カテゴリ, ハブslug, 企業名, ハブ名], ...]。
+  /* 記事ごとの求人（media-jobs.js）用の記事一覧 [[slug, カテゴリ, ハブslug, 企業名, ハブ名, タイトル], ...]。
+     タイトルは未経験・第二新卒向け／ハイクラス向けの記事を見分けるのに使う（2026-12-11 追加。末尾に足したので古い読み手は壊れない）。
      ハブslug は search.json の s（h と同じ並び）。s が無い古いインデックスでは null＝企業記事だけ求人が付く */
   const hubSlugs = idx.s || [];
-  const mediaIndex = idx.i.map(r => [r[0], idx.c[r[3]], hubSlugs[r[4]] || null, r[5] || '', idx.h[r[4]] || '']);
+  const mediaIndex = idx.i.map(r => [r[0], idx.c[r[3]], hubSlugs[r[4]] || null, r[5] || '', idx.h[r[4]] || '', r[1] || '']);
   fs.writeFileSync(path.join(__dirname, 'data', 'media-index.json'), JSON.stringify(mediaIndex));
   console.log(`記事一覧: ${mediaIndex.length}本（ハブslugあり ${mediaIndex.filter(r => r[2]).length}本） → data/media-index.json`);
   console.log(`職種ガイド記事: ${Object.keys(guides).length}職種ぶん → data/media-guides.json`);
