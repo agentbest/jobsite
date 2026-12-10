@@ -17,7 +17,7 @@ const path = require('path');
 const { skillOnly } = require('./site-split');
 
 const SPECIALTY = {
-  ma: { label: 'M&A転職', role: /m\s*(?:&|＆|and)\s*a(?![a-z])|事業承継|企業買収|合併買収|(?:^|[^a-z])(?:pmi|fas)(?![a-z])|mergers?\s+(?:&|and)\s+acquisitions?/i },
+  ma: { label: 'M&A転職', role: /m\s*(?:&|＆|and)\s*a(?![a-z])|事業承継|企業買収|合併買収|(?:^|[^a-z])(?:pmi|fas)(?![a-z0-9])|mergers?\s+(?:&|and)\s+acquisitions?/i },
   embedded: { label: '組込み転職', role: /組み?込(?:み)?|ファーム(?:ウェア|ウエア)|embedded|firmware|IoT|車載(?:ソフト|制御)|マイコン|制御ソフト/i },
   pm: { label: 'PM転職', role: /プロ(?:ジェクト|ダクト)[・\s]?(?:マネ[ーイ]?ジャー?|マネジメント|責任者|リーダー?)|プロマネ|(?:^|[^a-z])(?:pjm|pdm|pmo|pm)(?![a-z])|(?:project|product)\s+manag(?:er|ement)/i },
   consult: { label: 'コンサル転職', role: /コンサル|consult(?:ant|ing)|アドバイザリー/i },
