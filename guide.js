@@ -198,6 +198,7 @@ function build(root, ctx, full, h){
       main: `<h1>転職ガイド<small style="font-size:.6em;color:var(--ink-3);font-weight:700;margin-left:8px">${arts.length.toLocaleString()}本</small></h1>
     <p class="lp__lead">求人票のどこを読めばよいか、その職種の求人で実際に求められていること、応募から内定までの進め方をまとめています。記事の下には、その職種でいま募集中の求人と掲載データを毎朝更新して載せています。</p>
     ${searchBox}
+    ${fs.existsSync(path.join(root, '_news', 'published.json')) ? '<p class="gd-data__more"><a href="/news/">転職市場の統計レポート（有効求人倍率・平均賃金など・毎週月曜更新）→</a></p>' : ''}
     <section class="gd-sec"><h2>新着の記事</h2><div class="gd-grid">${latest.map(card).join('')}</div></section>
     ${groupsHtml}
     ${cta()}`,

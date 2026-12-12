@@ -1029,6 +1029,9 @@ function build(root, full){
 
   /* 5c. 転職ガイド（guide/・記事）。記事が0本なら何も作らない。中身は guide.js の先頭 */
   const gd = require('./guide').build(root, ctx, full, { esc, cardHtml, sortForList, writePage, jobGroupOf, GROUP_SLUG, SITE });
+  /* 5d. 転職市場の統計レポート（news/・毎週月曜）。中身は news.js の先頭。記事と同じ sitemap-guide.xml に入れる */
+  const nw = require('./news').build(root, ctx, { esc, writePage, SITE, GROUP_SLUG, PREF_SLUG });
+  gd.urls = gd.urls.concat(nw.urls);
 
   /* 6. sitemap.xml / robots.txt */
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);

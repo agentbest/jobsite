@@ -1,0 +1,169 @@
+{
+ "kind": "chingin",
+ "month": "2026-09",
+ "released": "2026-11-06",
+ "source": {
+  "page": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r08/2609p/2609p.html",
+  "pdf": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r08/2609p/dl/houdou2609p.pdf",
+  "gaikyo": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r08/2609p/dl/pdf2609p.pdf"
+ },
+ "total": {
+  "v": 311409,
+  "pct": 4.6
+ },
+ "kimatte": {
+  "v": 299151,
+  "pct": 3.6
+ },
+ "shoteinai": {
+  "v": 279182,
+  "pct": 3.7
+ },
+ "tokubetsu": {
+  "v": 12258,
+  "pct": 32.6
+ },
+ "ippan": {
+  "v": 401722,
+  "pct": 5
+ },
+ "part": {
+  "v": 1463,
+  "pct": 5.4
+ },
+ "real": {
+  "v": 83.7,
+  "pct": 2.2
+ },
+ "cpi": 2.4,
+ "industries": [
+  {
+   "name": "鉱業,採石業等",
+   "total": 378885,
+   "pct": 4.7,
+   "kimatte": 376096,
+   "shoteinai": 352049,
+   "tokubetsu": 2789
+  },
+  {
+   "name": "建設業",
+   "total": 403539,
+   "pct": 3.5,
+   "kimatte": 381187,
+   "shoteinai": 356242,
+   "tokubetsu": 22352
+  },
+  {
+   "name": "製造業",
+   "total": 366576,
+   "pct": 6,
+   "kimatte": 351461,
+   "shoteinai": 317811,
+   "tokubetsu": 15115
+  },
+  {
+   "name": "電気・ガス業",
+   "total": 525114,
+   "pct": 6.5,
+   "kimatte": 514939,
+   "shoteinai": 450238,
+   "tokubetsu": 10175
+  },
+  {
+   "name": "情報通信業",
+   "total": 478139,
+   "pct": 6.8,
+   "kimatte": 449824,
+   "shoteinai": 414653,
+   "tokubetsu": 28315
+  },
+  {
+   "name": "運輸業,郵便業",
+   "total": 341158,
+   "pct": 4.9,
+   "kimatte": 334957,
+   "shoteinai": 292610,
+   "tokubetsu": 6201
+  },
+  {
+   "name": "卸売業,小売業",
+   "total": 276764,
+   "pct": 3.9,
+   "kimatte": 263873,
+   "shoteinai": 251344,
+   "tokubetsu": 12891
+  },
+  {
+   "name": "金融業,保険業",
+   "total": 486998,
+   "pct": 12.5,
+   "kimatte": 464300,
+   "shoteinai": 436370,
+   "tokubetsu": 22698
+  },
+  {
+   "name": "不動産・物品賃貸業",
+   "total": 359187,
+   "pct": 3.5,
+   "kimatte": 343265,
+   "shoteinai": 322275,
+   "tokubetsu": 15922
+  },
+  {
+   "name": "学術研究等",
+   "total": 490206,
+   "pct": 8.5,
+   "kimatte": 425917,
+   "shoteinai": 399285,
+   "tokubetsu": 64289
+  },
+  {
+   "name": "飲食サービス業等",
+   "total": 137343,
+   "pct": 3.2,
+   "kimatte": 135505,
+   "shoteinai": 128273,
+   "tokubetsu": 1838
+  },
+  {
+   "name": "生活関連サービス等",
+   "total": 223022,
+   "pct": -1.2,
+   "kimatte": 219773,
+   "shoteinai": 209734,
+   "tokubetsu": 3249
+  },
+  {
+   "name": "教育,学習支援業",
+   "total": 315977,
+   "pct": 2.8,
+   "kimatte": 310187,
+   "shoteinai": 304266,
+   "tokubetsu": 5790
+  },
+  {
+   "name": "医療,福祉",
+   "total": 279919,
+   "pct": 3.7,
+   "kimatte": 276702,
+   "shoteinai": 262396,
+   "tokubetsu": 3217
+  },
+  {
+   "name": "複合サービス事業",
+   "total": 330872,
+   "pct": 6.7,
+   "kimatte": 325354,
+   "shoteinai": 310179,
+   "tokubetsu": 5518
+  },
+  {
+   "name": "その他のサービス業",
+   "total": 269330,
+   "pct": 2.8,
+   "kimatte": 259726,
+   "shoteinai": 241412,
+   "tokubetsu": 9604
+  }
+ ]
+}

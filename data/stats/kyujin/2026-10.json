@@ -1,0 +1,1444 @@
+{
+ "kind": "kyujin",
+ "month": "2026-10",
+ "released": "2026-12-01",
+ "source": {
+  "page": "https://www.mhlw.go.jp/stf/newpage_77601.html",
+  "pdfMain": "https://www.mhlw.go.jp/content/11602000/001771926.pdf",
+  "pdfRef": "https://www.mhlw.go.jp/content/11602000/001771927.pdf"
+ },
+ "yuko": {
+  "v": 1.19,
+  "diff": 0
+ },
+ "shinki": {
+  "v": 2.09,
+  "diff": -0.1
+ },
+ "seishain": {
+  "v": 1.01,
+  "diff": 0
+ },
+ "industry": {
+  "up": [
+   {
+    "name": "情報通信業",
+    "pct": 15.5
+   },
+   {
+    "name": "製造業",
+    "pct": 7.7
+   },
+   {
+    "name": "サービス業(他に分類されないもの)",
+    "pct": 2.8
+   }
+  ],
+  "down": [
+   {
+    "name": "生活関連サービス業,娯楽業",
+    "pct": -9.3
+   },
+   {
+    "name": "学術研究,専門・技術サービス業",
+    "pct": -7
+   },
+   {
+    "name": "教育,学習支援業",
+    "pct": -7
+   }
+  ]
+ },
+ "history": {
+  "yuko": [
+   {
+    "m": "2023-11",
+    "v": 1.28
+   },
+   {
+    "m": "2023-12",
+    "v": 1.27
+   },
+   {
+    "m": "2024-01",
+    "v": 1.26
+   },
+   {
+    "m": "2024-02",
+    "v": 1.26
+   },
+   {
+    "m": "2024-03",
+    "v": 1.26
+   },
+   {
+    "m": "2024-04",
+    "v": 1.25
+   },
+   {
+    "m": "2024-05",
+    "v": 1.24
+   },
+   {
+    "m": "2024-06",
+    "v": 1.24
+   },
+   {
+    "m": "2024-07",
+    "v": 1.24
+   },
+   {
+    "m": "2024-08",
+    "v": 1.24
+   },
+   {
+    "m": "2024-09",
+    "v": 1.25
+   },
+   {
+    "m": "2024-10",
+    "v": 1.26
+   },
+   {
+    "m": "2024-11",
+    "v": 1.26
+   },
+   {
+    "m": "2024-12",
+    "v": 1.25
+   },
+   {
+    "m": "2025-01",
+    "v": 1.25
+   },
+   {
+    "m": "2025-02",
+    "v": 1.25
+   },
+   {
+    "m": "2025-03",
+    "v": 1.25
+   },
+   {
+    "m": "2025-04",
+    "v": 1.25
+   },
+   {
+    "m": "2025-05",
+    "v": 1.23
+   },
+   {
+    "m": "2025-06",
+    "v": 1.22
+   },
+   {
+    "m": "2025-07",
+    "v": 1.22
+   },
+   {
+    "m": "2025-08",
+    "v": 1.21
+   },
+   {
+    "m": "2025-09",
+    "v": 1.2
+   },
+   {
+    "m": "2025-10",
+    "v": 1.19
+   },
+   {
+    "m": "2025-11",
+    "v": 1.19
+   },
+   {
+    "m": "2025-12",
+    "v": 1.2
+   },
+   {
+    "m": "2026-01",
+    "v": 1.18
+   },
+   {
+    "m": "2026-02",
+    "v": 1.19
+   },
+   {
+    "m": "2026-03",
+    "v": 1.18
+   },
+   {
+    "m": "2026-04",
+    "v": 1.18
+   },
+   {
+    "m": "2026-05",
+    "v": 1.17
+   },
+   {
+    "m": "2026-06",
+    "v": 1.18
+   },
+   {
+    "m": "2026-07",
+    "v": 1.18
+   },
+   {
+    "m": "2026-08",
+    "v": 1.18
+   },
+   {
+    "m": "2026-09",
+    "v": 1.19
+   },
+   {
+    "m": "2026-10",
+    "v": 1.19
+   }
+  ],
+  "shinki": [
+   {
+    "m": "2023-11",
+    "v": 2.26
+   },
+   {
+    "m": "2023-12",
+    "v": 2.26
+   },
+   {
+    "m": "2024-01",
+    "v": 2.25
+   },
+   {
+    "m": "2024-02",
+    "v": 2.26
+   },
+   {
+    "m": "2024-03",
+    "v": 2.28
+   },
+   {
+    "m": "2024-04",
+    "v": 2.19
+   },
+   {
+    "m": "2024-05",
+    "v": 2.24
+   },
+   {
+    "m": "2024-06",
+    "v": 2.25
+   },
+   {
+    "m": "2024-07",
+    "v": 2.24
+   },
+   {
+    "m": "2024-08",
+    "v": 2.3
+   },
+   {
+    "m": "2024-09",
+    "v": 2.21
+   },
+   {
+    "m": "2024-10",
+    "v": 2.25
+   },
+   {
+    "m": "2024-11",
+    "v": 2.25
+   },
+   {
+    "m": "2024-12",
+    "v": 2.26
+   },
+   {
+    "m": "2025-01",
+    "v": 2.3
+   },
+   {
+    "m": "2025-02",
+    "v": 2.31
+   },
+   {
+    "m": "2025-03",
+    "v": 2.27
+   },
+   {
+    "m": "2025-04",
+    "v": 2.26
+   },
+   {
+    "m": "2025-05",
+    "v": 2.18
+   },
+   {
+    "m": "2025-06",
+    "v": 2.18
+   },
+   {
+    "m": "2025-07",
+    "v": 2.18
+   },
+   {
+    "m": "2025-08",
+    "v": 2.15
+   },
+   {
+    "m": "2025-09",
+    "v": 2.13
+   },
+   {
+    "m": "2025-10",
+    "v": 2.12
+   },
+   {
+    "m": "2025-11",
+    "v": 2.14
+   },
+   {
+    "m": "2025-12",
+    "v": 2.14
+   },
+   {
+    "m": "2026-01",
+    "v": 2.11
+   },
+   {
+    "m": "2026-02",
+    "v": 2.1
+   },
+   {
+    "m": "2026-03",
+    "v": 2.15
+   },
+   {
+    "m": "2026-04",
+    "v": 2.11
+   },
+   {
+    "m": "2026-05",
+    "v": 2.11
+   },
+   {
+    "m": "2026-06",
+    "v": 2.16
+   },
+   {
+    "m": "2026-07",
+    "v": 2.1
+   },
+   {
+    "m": "2026-08",
+    "v": 2.06
+   },
+   {
+    "m": "2026-09",
+    "v": 2.19
+   },
+   {
+    "m": "2026-10",
+    "v": 2.09
+   }
+  ]
+ },
+ "pref": {
+  "national": {
+   "v": 1.19,
+   "diff": 0
+  },
+  "prefs": [
+   {
+    "name": "北海道",
+    "v": 0.98,
+    "diff": 0,
+    "yoy": -0.04
+   },
+   {
+    "name": "青森県",
+    "v": 1.22,
+    "diff": 0,
+    "yoy": 0.02
+   },
+   {
+    "name": "岩手県",
+    "v": 1.32,
+    "diff": 0.01,
+    "yoy": 0.14
+   },
+   {
+    "name": "宮城県",
+    "v": 1.18,
+    "diff": 0.01,
+    "yoy": 0.02
+   },
+   {
+    "name": "秋田県",
+    "v": 1.32,
+    "diff": 0.02,
+    "yoy": -0.01
+   },
+   {
+    "name": "山形県",
+    "v": 1.49,
+    "diff": -0.04,
+    "yoy": 0.09
+   },
+   {
+    "name": "福島県",
+    "v": 1.38,
+    "diff": -0.02,
+    "yoy": 0.03
+   },
+   {
+    "name": "茨城県",
+    "v": 1.39,
+    "diff": 0.03,
+    "yoy": 0.05
+   },
+   {
+    "name": "栃木県",
+    "v": 1.23,
+    "diff": 0.02,
+    "yoy": -0.05
+   },
+   {
+    "name": "群馬県",
+    "v": 1.46,
+    "diff": -0.01,
+    "yoy": 0.1
+   },
+   {
+    "name": "埼玉県",
+    "v": 1.14,
+    "diff": 0,
+    "yoy": 0.01
+   },
+   {
+    "name": "千葉県",
+    "v": 1.29,
+    "diff": 0,
+    "yoy": 0.06
+   },
+   {
+    "name": "東京都",
+    "v": 1.07,
+    "diff": -0.01,
+    "yoy": -0.01
+   },
+   {
+    "name": "神奈川県",
+    "v": 1.02,
+    "diff": 0,
+    "yoy": -0.01
+   },
+   {
+    "name": "新潟県",
+    "v": 1.44,
+    "diff": 0.01,
+    "yoy": 0.04
+   },
+   {
+    "name": "富山県",
+    "v": 1.68,
+    "diff": -0.01,
+    "yoy": 0.03
+   },
+   {
+    "name": "石川県",
+    "v": 1.49,
+    "diff": 0.03,
+    "yoy": 0
+   },
+   {
+    "name": "福井県",
+    "v": 1.7,
+    "diff": -0.04,
+    "yoy": -0.11
+   },
+   {
+    "name": "山梨県",
+    "v": 1.76,
+    "diff": 0.02,
+    "yoy": 0.23
+   },
+   {
+    "name": "長野県",
+    "v": 1.44,
+    "diff": 0.01,
+    "yoy": 0.06
+   },
+   {
+    "name": "岐阜県",
+    "v": 1.48,
+    "diff": -0.03,
+    "yoy": 0.01
+   },
+   {
+    "name": "静岡県",
+    "v": 1.23,
+    "diff": -0.01,
+    "yoy": 0.04
+   },
+   {
+    "name": "愛知県",
+    "v": 1.21,
+    "diff": 0,
+    "yoy": -0.03
+   },
+   {
+    "name": "三重県",
+    "v": 1.45,
+    "diff": 0.01,
+    "yoy": 0.08
+   },
+   {
+    "name": "滋賀県",
+    "v": 1.37,
+    "diff": 0,
+    "yoy": 0.05
+   },
+   {
+    "name": "京都府",
+    "v": 1.2,
+    "diff": 0,
+    "yoy": -0.05
+   },
+   {
+    "name": "大阪府",
+    "v": 0.96,
+    "diff": 0,
+    "yoy": -0.04
+   },
+   {
+    "name": "兵庫県",
+    "v": 1.06,
+    "diff": 0,
+    "yoy": -0.03
+   },
+   {
+    "name": "奈良県",
+    "v": 1.23,
+    "diff": 0.01,
+    "yoy": -0.05
+   },
+   {
+    "name": "和歌山県",
+    "v": 1.11,
+    "diff": 0.04,
+    "yoy": -0.01
+   },
+   {
+    "name": "鳥取県",
+    "v": 1.41,
+    "diff": 0.01,
+    "yoy": -0.01
+   },
+   {
+    "name": "島根県",
+    "v": 1.62,
+    "diff": -0.01,
+    "yoy": 0.11
+   },
+   {
+    "name": "岡山県",
+    "v": 1.34,
+    "diff": 0.01,
+    "yoy": -0.03
+   },
+   {
+    "name": "広島県",
+    "v": 1.31,
+    "diff": 0.02,
+    "yoy": 0
+   },
+   {
+    "name": "山口県",
+    "v": 1.42,
+    "diff": 0.02,
+    "yoy": -0.09
+   },
+   {
+    "name": "徳島県",
+    "v": 1.29,
+    "diff": -0.02,
+    "yoy": -0.02
+   },
+   {
+    "name": "香川県",
+    "v": 1.58,
+    "diff": 0,
+    "yoy": 0.02
+   },
+   {
+    "name": "愛媛県",
+    "v": 1.45,
+    "diff": 0,
+    "yoy": -0.03
+   },
+   {
+    "name": "高知県",
+    "v": 1.18,
+    "diff": -0.01,
+    "yoy": 0.03
+   },
+   {
+    "name": "福岡県",
+    "v": 1,
+    "diff": 0,
+    "yoy": 0
+   },
+   {
+    "name": "佐賀県",
+    "v": 1.33,
+    "diff": -0.01,
+    "yoy": 0
+   },
+   {
+    "name": "長崎県",
+    "v": 1.15,
+    "diff": -0.01,
+    "yoy": -0.08
+   },
+   {
+    "name": "熊本県",
+    "v": 1.34,
+    "diff": 0.01,
+    "yoy": 0.07
+   },
+   {
+    "name": "大分県",
+    "v": 1.26,
+    "diff": -0.03,
+    "yoy": -0.09
+   },
+   {
+    "name": "宮崎県",
+    "v": 1.23,
+    "diff": 0.01,
+    "yoy": -0.05
+   },
+   {
+    "name": "鹿児島県",
+    "v": 1.09,
+    "diff": 0,
+    "yoy": -0.01
+   },
+   {
+    "name": "沖縄県",
+    "v": 1.09,
+    "diff": 0.03,
+    "yoy": 0.01
+   }
+  ]
+ },
+ "occ": {
+  "total": {
+   "name": "職業計",
+   "sub": false,
+   "newJobs": 774667,
+   "jobs": 2075723,
+   "newSeekers": 370262,
+   "seekers": 1898206,
+   "ratio": 1.09,
+   "newRatio": 2.09,
+   "yoyJobs": -1.7,
+   "ratioDiff": -0.01
+  },
+  "groups": [
+   {
+    "name": "管理的職業従事者",
+    "sub": false,
+    "newJobs": 1978,
+    "jobs": 5313,
+    "newSeekers": 1187,
+    "seekers": 5913,
+    "ratio": 0.9,
+    "newRatio": 1.67,
+    "yoyJobs": -11.3,
+    "ratioDiff": -0.05
+   },
+   {
+    "name": "専門的・技術的職業従事者",
+    "sub": false,
+    "newJobs": 174606,
+    "jobs": 475464,
+    "newSeekers": 51974,
+    "seekers": 263514,
+    "ratio": 1.8,
+    "newRatio": 3.36,
+    "yoyJobs": -1,
+    "ratioDiff": 0
+   },
+   {
+    "name": "製造技術者(開発)",
+    "sub": true,
+    "newJobs": 5511,
+    "jobs": 15285,
+    "newSeekers": 1546,
+    "seekers": 7949,
+    "ratio": 1.92,
+    "newRatio": 3.56,
+    "yoyJobs": 1.4,
+    "ratioDiff": 0.03
+   },
+   {
+    "name": "製造技術者(開発を除く)",
+    "sub": true,
+    "newJobs": 4672,
+    "jobs": 12772,
+    "newSeekers": 3510,
+    "seekers": 16671,
+    "ratio": 0.77,
+    "newRatio": 1.33,
+    "yoyJobs": 2.4,
+    "ratioDiff": 0.01
+   },
+   {
+    "name": "建築・土木・測量技術者",
+    "sub": true,
+    "newJobs": 21917,
+    "jobs": 60413,
+    "newSeekers": 2406,
+    "seekers": 10508,
+    "ratio": 5.75,
+    "newRatio": 9.11,
+    "yoyJobs": 2.1,
+    "ratioDiff": -0.01
+   },
+   {
+    "name": "情報処理・通信技術者",
+    "sub": true,
+    "newJobs": 19034,
+    "jobs": 52590,
+    "newSeekers": 6423,
+    "seekers": 39280,
+    "ratio": 1.34,
+    "newRatio": 2.96,
+    "yoyJobs": 1.1,
+    "ratioDiff": -0.06
+   },
+   {
+    "name": "その他の技術者",
+    "sub": true,
+    "newJobs": 1257,
+    "jobs": 5197,
+    "newSeekers": 418,
+    "seekers": 2092,
+    "ratio": 2.48,
+    "newRatio": 3.01,
+    "yoyJobs": -52.5,
+    "ratioDiff": -2.85
+   },
+   {
+    "name": "医師,歯科医師,獣医師,薬剤師",
+    "sub": true,
+    "newJobs": 3233,
+    "jobs": 8971,
+    "newSeekers": 1137,
+    "seekers": 5085,
+    "ratio": 1.76,
+    "newRatio": 2.84,
+    "yoyJobs": -3.5,
+    "ratioDiff": -0.11
+   },
+   {
+    "name": "保健師,助産師,看護師",
+    "sub": true,
+    "newJobs": 37667,
+    "jobs": 101013,
+    "newSeekers": 11180,
+    "seekers": 47578,
+    "ratio": 2.12,
+    "newRatio": 3.37,
+    "yoyJobs": 1,
+    "ratioDiff": 0.08
+   },
+   {
+    "name": "医療技術者",
+    "sub": true,
+    "newJobs": 16397,
+    "jobs": 44172,
+    "newSeekers": 3008,
+    "seekers": 13056,
+    "ratio": 3.38,
+    "newRatio": 5.45,
+    "yoyJobs": 6.1,
+    "ratioDiff": 0.34
+   },
+   {
+    "name": "その他の保健医療従事者",
+    "sub": true,
+    "newJobs": 7291,
+    "jobs": 19419,
+    "newSeekers": 1896,
+    "seekers": 10506,
+    "ratio": 1.85,
+    "newRatio": 3.85,
+    "yoyJobs": -6.4,
+    "ratioDiff": -0.03
+   },
+   {
+    "name": "社会福祉専門職業従事者",
+    "sub": true,
+    "newJobs": 45085,
+    "jobs": 123009,
+    "newSeekers": 9567,
+    "seekers": 46575,
+    "ratio": 2.64,
+    "newRatio": 4.71,
+    "yoyJobs": -1.1,
+    "ratioDiff": -0.04
+   },
+   {
+    "name": "美術家,デザイナー,写真家,映像撮影者",
+    "sub": true,
+    "newJobs": 1518,
+    "jobs": 3986,
+    "newSeekers": 3409,
+    "seekers": 25828,
+    "ratio": 0.15,
+    "newRatio": 0.45,
+    "yoyJobs": -15.3,
+    "ratioDiff": -0.02
+   },
+   {
+    "name": "その他の専門的職業",
+    "sub": true,
+    "newJobs": 11024,
+    "jobs": 28637,
+    "newSeekers": 7474,
+    "seekers": 38386,
+    "ratio": 0.75,
+    "newRatio": 1.47,
+    "yoyJobs": -4.5,
+    "ratioDiff": -0.02
+   },
+   {
+    "name": "事務従事者",
+    "sub": false,
+    "newJobs": 70434,
+    "jobs": 184280,
+    "newSeekers": 90100,
+    "seekers": 489083,
+    "ratio": 0.38,
+    "newRatio": 0.78,
+    "yoyJobs": -6.2,
+    "ratioDiff": -0.03
+   },
+   {
+    "name": "一般事務従事者",
+    "sub": true,
+    "newJobs": 47177,
+    "jobs": 122582,
+    "newSeekers": 74344,
+    "seekers": 406213,
+    "ratio": 0.3,
+    "newRatio": 0.63,
+    "yoyJobs": -6.3,
+    "ratioDiff": -0.02
+   },
+   {
+    "name": "会計事務従事者",
+    "sub": true,
+    "newJobs": 6849,
+    "jobs": 17922,
+    "newSeekers": 6431,
+    "seekers": 31967,
+    "ratio": 0.56,
+    "newRatio": 1.06,
+    "yoyJobs": -8,
+    "ratioDiff": -0.06
+   },
+   {
+    "name": "生産関連事務従事者",
+    "sub": true,
+    "newJobs": 5792,
+    "jobs": 15037,
+    "newSeekers": 2291,
+    "seekers": 10902,
+    "ratio": 1.38,
+    "newRatio": 2.53,
+    "yoyJobs": 5.1,
+    "ratioDiff": 0.01
+   },
+   {
+    "name": "営業・販売事務従事者",
+    "sub": true,
+    "newJobs": 6095,
+    "jobs": 16593,
+    "newSeekers": 4056,
+    "seekers": 18796,
+    "ratio": 0.88,
+    "newRatio": 1.5,
+    "yoyJobs": -7.5,
+    "ratioDiff": -0.1
+   },
+   {
+    "name": "外勤事務従事者",
+    "sub": true,
+    "newJobs": 298,
+    "jobs": 721,
+    "newSeekers": 72,
+    "seekers": 227,
+    "ratio": 3.18,
+    "newRatio": 4.14,
+    "yoyJobs": -23,
+    "ratioDiff": -0.8
+   },
+   {
+    "name": "運輸・郵便事務従事者",
+    "sub": true,
+    "newJobs": 2402,
+    "jobs": 6520,
+    "newSeekers": 550,
+    "seekers": 2444,
+    "ratio": 2.67,
+    "newRatio": 4.37,
+    "yoyJobs": -9.9,
+    "ratioDiff": -0.3
+   },
+   {
+    "name": "事務用機器操作員",
+    "sub": true,
+    "newJobs": 1821,
+    "jobs": 4905,
+    "newSeekers": 2356,
+    "seekers": 18534,
+    "ratio": 0.26,
+    "newRatio": 0.77,
+    "yoyJobs": -16.6,
+    "ratioDiff": -0.08
+   },
+   {
+    "name": "販売従事者",
+    "sub": false,
+    "newJobs": 66798,
+    "jobs": 178176,
+    "newSeekers": 19465,
+    "seekers": 96476,
+    "ratio": 1.85,
+    "newRatio": 3.43,
+    "yoyJobs": -6.8,
+    "ratioDiff": -0.04
+   },
+   {
+    "name": "商品販売従事者",
+    "sub": true,
+    "newJobs": 39124,
+    "jobs": 102129,
+    "newSeekers": 11378,
+    "seekers": 58897,
+    "ratio": 1.73,
+    "newRatio": 3.44,
+    "yoyJobs": -5.6,
+    "ratioDiff": -0.03
+   },
+   {
+    "name": "販売類似職業従事者",
+    "sub": true,
+    "newJobs": 1749,
+    "jobs": 4838,
+    "newSeekers": 430,
+    "seekers": 2371,
+    "ratio": 2.04,
+    "newRatio": 4.07,
+    "yoyJobs": -2,
+    "ratioDiff": 0.02
+   },
+   {
+    "name": "営業職業従事者",
+    "sub": true,
+    "newJobs": 25925,
+    "jobs": 71209,
+    "newSeekers": 7657,
+    "seekers": 35208,
+    "ratio": 2.02,
+    "newRatio": 3.39,
+    "yoyJobs": -8.7,
+    "ratioDiff": -0.07
+   },
+   {
+    "name": "サービス職業従事者",
+    "sub": false,
+    "newJobs": 177831,
+    "jobs": 487459,
+    "newSeekers": 38641,
+    "seekers": 181033,
+    "ratio": 2.69,
+    "newRatio": 4.6,
+    "yoyJobs": -4,
+    "ratioDiff": -0.07
+   },
+   {
+    "name": "家庭生活支援サービス職業従事者",
+    "sub": true,
+    "newJobs": 681,
+    "jobs": 1736,
+    "newSeekers": 105,
+    "seekers": 508,
+    "ratio": 3.42,
+    "newRatio": 6.49,
+    "yoyJobs": -1.2,
+    "ratioDiff": 0.39
+   },
+   {
+    "name": "介護サービス職業従事者",
+    "sub": true,
+    "newJobs": 76288,
+    "jobs": 208859,
+    "newSeekers": 11191,
+    "seekers": 52683,
+    "ratio": 3.96,
+    "newRatio": 6.82,
+    "yoyJobs": -1.5,
+    "ratioDiff": 0.03
+   },
+   {
+    "name": "保健医療サービス職業従事者",
+    "sub": true,
+    "newJobs": 8838,
+    "jobs": 23527,
+    "newSeekers": 1834,
+    "seekers": 8177,
+    "ratio": 2.88,
+    "newRatio": 4.82,
+    "yoyJobs": -5.9,
+    "ratioDiff": -0.08
+   },
+   {
+    "name": "生活衛生サービス職業従事者",
+    "sub": true,
+    "newJobs": 11695,
+    "jobs": 31239,
+    "newSeekers": 1828,
+    "seekers": 10363,
+    "ratio": 3.01,
+    "newRatio": 6.4,
+    "yoyJobs": -6.3,
+    "ratioDiff": -0.11
+   },
+   {
+    "name": "飲食物調理従事者",
+    "sub": true,
+    "newJobs": 41094,
+    "jobs": 111064,
+    "newSeekers": 10725,
+    "seekers": 48051,
+    "ratio": 2.31,
+    "newRatio": 3.83,
+    "yoyJobs": -5.1,
+    "ratioDiff": -0.07
+   },
+   {
+    "name": "接客・給仕職業従事者",
+    "sub": true,
+    "newJobs": 25363,
+    "jobs": 74871,
+    "newSeekers": 6720,
+    "seekers": 32393,
+    "ratio": 2.31,
+    "newRatio": 3.77,
+    "yoyJobs": -7.1,
+    "ratioDiff": -0.16
+   },
+   {
+    "name": "居住施設・ビル等管理人",
+    "sub": true,
+    "newJobs": 3512,
+    "jobs": 8401,
+    "newSeekers": 2720,
+    "seekers": 10743,
+    "ratio": 0.78,
+    "newRatio": 1.29,
+    "yoyJobs": -7.9,
+    "ratioDiff": -0.13
+   },
+   {
+    "name": "その他のサービス職業従事者",
+    "sub": true,
+    "newJobs": 10360,
+    "jobs": 27762,
+    "newSeekers": 3518,
+    "seekers": 18115,
+    "ratio": 1.53,
+    "newRatio": 2.94,
+    "yoyJobs": -3.6,
+    "ratioDiff": -0.02
+   },
+   {
+    "name": "保安職業従事者",
+    "sub": false,
+    "newJobs": 36517,
+    "jobs": 97526,
+    "newSeekers": 3508,
+    "seekers": 14237,
+    "ratio": 6.85,
+    "newRatio": 10.41,
+    "yoyJobs": 8.3,
+    "ratioDiff": 0.19
+   },
+   {
+    "name": "農林漁業従事者",
+    "sub": false,
+    "newJobs": 5680,
+    "jobs": 15647,
+    "newSeekers": 2950,
+    "seekers": 14959,
+    "ratio": 1.05,
+    "newRatio": 1.93,
+    "yoyJobs": -2.2,
+    "ratioDiff": -0.01
+   },
+   {
+    "name": "生産工程従事者",
+    "sub": false,
+    "newJobs": 79327,
+    "jobs": 210449,
+    "newSeekers": 26543,
+    "seekers": 126250,
+    "ratio": 1.67,
+    "newRatio": 2.99,
+    "yoyJobs": 5.7,
+    "ratioDiff": 0.15
+   },
+   {
+    "name": "生産設備制御・監視従事者(金属製品)",
+    "sub": true,
+    "newJobs": 1864,
+    "jobs": 4579,
+    "newSeekers": 989,
+    "seekers": 4181,
+    "ratio": 1.1,
+    "newRatio": 1.88,
+    "yoyJobs": 22,
+    "ratioDiff": 0.19
+   },
+   {
+    "name": "生産設備制御・監視従事者(金属製品を除く)",
+    "sub": true,
+    "newJobs": 2910,
+    "jobs": 7552,
+    "newSeekers": 896,
+    "seekers": 3778,
+    "ratio": 2,
+    "newRatio": 3.25,
+    "yoyJobs": 11.6,
+    "ratioDiff": 0.21
+   },
+   {
+    "name": "機械組立設備制御・監視従事者",
+    "sub": true,
+    "newJobs": 1166,
+    "jobs": 3161,
+    "newSeekers": 547,
+    "seekers": 2342,
+    "ratio": 1.35,
+    "newRatio": 2.13,
+    "yoyJobs": 51.8,
+    "ratioDiff": 0.51
+   },
+   {
+    "name": "製品製造・加工処理従事者(金属製品)",
+    "sub": true,
+    "newJobs": 15486,
+    "jobs": 42070,
+    "newSeekers": 4218,
+    "seekers": 18830,
+    "ratio": 2.23,
+    "newRatio": 3.67,
+    "yoyJobs": 10.9,
+    "ratioDiff": 0.27
+   },
+   {
+    "name": "製品製造・加工処理従事者(金属製品を除く)",
+    "sub": true,
+    "newJobs": 24677,
+    "jobs": 63735,
+    "newSeekers": 7854,
+    "seekers": 37628,
+    "ratio": 1.69,
+    "newRatio": 3.14,
+    "yoyJobs": -1.1,
+    "ratioDiff": 0.02
+   },
+   {
+    "name": "機械組立従事者",
+    "sub": true,
+    "newJobs": 9222,
+    "jobs": 24786,
+    "newSeekers": 5088,
+    "seekers": 25035,
+    "ratio": 0.99,
+    "newRatio": 1.81,
+    "yoyJobs": 25.7,
+    "ratioDiff": 0.28
+   },
+   {
+    "name": "機械整備・修理従事者",
+    "sub": true,
+    "newJobs": 13698,
+    "jobs": 37872,
+    "newSeekers": 2145,
+    "seekers": 9782,
+    "ratio": 3.87,
+    "newRatio": 6.39,
+    "yoyJobs": -3.1,
+    "ratioDiff": -0.18
+   },
+   {
+    "name": "製品検査従事者(金属製品)",
+    "sub": true,
+    "newJobs": 1689,
+    "jobs": 4288,
+    "newSeekers": 760,
+    "seekers": 3382,
+    "ratio": 1.27,
+    "newRatio": 2.22,
+    "yoyJobs": 17.3,
+    "ratioDiff": 0.21
+   },
+   {
+    "name": "製品検査従事者(金属製品を除く)",
+    "sub": true,
+    "newJobs": 2284,
+    "jobs": 5811,
+    "newSeekers": 719,
+    "seekers": 3142,
+    "ratio": 1.85,
+    "newRatio": 3.18,
+    "yoyJobs": 7.8,
+    "ratioDiff": 0.23
+   },
+   {
+    "name": "機械検査従事者",
+    "sub": true,
+    "newJobs": 1477,
+    "jobs": 3716,
+    "newSeekers": 481,
+    "seekers": 2328,
+    "ratio": 1.6,
+    "newRatio": 3.07,
+    "yoyJobs": 24.9,
+    "ratioDiff": 0.51
+   },
+   {
+    "name": "生産関連・生産類似作業従事者",
+    "sub": true,
+    "newJobs": 4854,
+    "jobs": 12879,
+    "newSeekers": 2846,
+    "seekers": 15822,
+    "ratio": 0.81,
+    "newRatio": 1.71,
+    "yoyJobs": -2.6,
+    "ratioDiff": -0.04
+   },
+   {
+    "name": "輸送・機械運転従事者",
+    "sub": false,
+    "newJobs": 47505,
+    "jobs": 124606,
+    "newSeekers": 14304,
+    "seekers": 59292,
+    "ratio": 2.1,
+    "newRatio": 3.32,
+    "yoyJobs": -2.7,
+    "ratioDiff": -0.05
+   },
+   {
+    "name": "鉄道運転従事者",
+    "sub": true,
+    "newJobs": 70,
+    "jobs": 164,
+    "newSeekers": 34,
+    "seekers": 154,
+    "ratio": 1.06,
+    "newRatio": 2.06,
+    "yoyJobs": 36.7,
+    "ratioDiff": 0.3
+   },
+   {
+    "name": "自動車運転従事者",
+    "sub": true,
+    "newJobs": 38226,
+    "jobs": 100024,
+    "newSeekers": 9846,
+    "seekers": 39003,
+    "ratio": 2.56,
+    "newRatio": 3.88,
+    "yoyJobs": -2.4,
+    "ratioDiff": -0.03
+   },
+   {
+    "name": "船舶・航空機運転従事者",
+    "sub": true,
+    "newJobs": 21,
+    "jobs": 102,
+    "newSeekers": 32,
+    "seekers": 169,
+    "ratio": 0.6,
+    "newRatio": 0.66,
+    "yoyJobs": -23.9,
+    "ratioDiff": -0.23
+   },
+   {
+    "name": "その他の輸送従事者",
+    "sub": true,
+    "newJobs": 2665,
+    "jobs": 6710,
+    "newSeekers": 2149,
+    "seekers": 9520,
+    "ratio": 0.7,
+    "newRatio": 1.24,
+    "yoyJobs": -0.4,
+    "ratioDiff": 0
+   },
+   {
+    "name": "定置・建設機械運転従事者",
+    "sub": true,
+    "newJobs": 6523,
+    "jobs": 17606,
+    "newSeekers": 2243,
+    "seekers": 10446,
+    "ratio": 1.69,
+    "newRatio": 2.91,
+    "yoyJobs": -5.5,
+    "ratioDiff": -0.17
+   },
+   {
+    "name": "建設・採掘従事者",
+    "sub": false,
+    "newJobs": 42284,
+    "jobs": 115981,
+    "newSeekers": 4819,
+    "seekers": 22246,
+    "ratio": 5.21,
+    "newRatio": 8.77,
+    "yoyJobs": 2.1,
+    "ratioDiff": 0.03
+   },
+   {
+    "name": "建設躯体工事従事者",
+    "sub": true,
+    "newJobs": 7121,
+    "jobs": 19512,
+    "newSeekers": 560,
+    "seekers": 2281,
+    "ratio": 8.55,
+    "newRatio": 12.72,
+    "yoyJobs": 2.6,
+    "ratioDiff": 0.54
+   },
+   {
+    "name": "建設従事者(建設躯体工事従事者を除く)",
+    "sub": true,
+    "newJobs": 11318,
+    "jobs": 31315,
+    "newSeekers": 1529,
+    "seekers": 6978,
+    "ratio": 4.49,
+    "newRatio": 7.4,
+    "yoyJobs": 2,
+    "ratioDiff": 0.03
+   },
+   {
+    "name": "電気工事従事者",
+    "sub": true,
+    "newJobs": 7865,
+    "jobs": 21519,
+    "newSeekers": 1259,
+    "seekers": 6694,
+    "ratio": 3.21,
+    "newRatio": 6.25,
+    "yoyJobs": 5.1,
+    "ratioDiff": -0.14
+   },
+   {
+    "name": "土木作業従事者",
+    "sub": true,
+    "newJobs": 15861,
+    "jobs": 43286,
+    "newSeekers": 1453,
+    "seekers": 6218,
+    "ratio": 6.96,
+    "newRatio": 10.92,
+    "yoyJobs": 0.4,
+    "ratioDiff": 0.33
+   },
+   {
+    "name": "採掘従事者",
+    "sub": true,
+    "newJobs": 119,
+    "jobs": 349,
+    "newSeekers": 18,
+    "seekers": 75,
+    "ratio": 4.65,
+    "newRatio": 6.61,
+    "yoyJobs": 5.8,
+    "ratioDiff": 0.9
+   },
+   {
+    "name": "運搬・清掃・包装等従事者",
+    "sub": false,
+    "newJobs": 71707,
+    "jobs": 180822,
+    "newSeekers": 44950,
+    "seekers": 256182,
+    "ratio": 0.71,
+    "newRatio": 1.6,
+    "yoyJobs": -1.4,
+    "ratioDiff": 0.01
+   },
+   {
+    "name": "運搬従事者",
+    "sub": true,
+    "newJobs": 27054,
+    "jobs": 67336,
+    "newSeekers": 11925,
+    "seekers": 56123,
+    "ratio": 1.2,
+    "newRatio": 2.27,
+    "yoyJobs": 9.5,
+    "ratioDiff": 0.11
+   },
+   {
+    "name": "清掃従事者",
+    "sub": true,
+    "newJobs": 25289,
+    "jobs": 63408,
+    "newSeekers": 11381,
+    "seekers": 56242,
+    "ratio": 1.13,
+    "newRatio": 2.22,
+    "yoyJobs": -8.3,
+    "ratioDiff": -0.12
+   },
+   {
+    "name": "包装従事者",
+    "sub": true,
+    "newJobs": 3484,
+    "jobs": 9011,
+    "newSeekers": 1711,
+    "seekers": 9919,
+    "ratio": 0.91,
+    "newRatio": 2.04,
+    "yoyJobs": 3.4,
+    "ratioDiff": 0.02
+   },
+   {
+    "name": "その他の運搬・清掃・包装等従事者",
+    "sub": true,
+    "newJobs": 15880,
+    "jobs": 41067,
+    "newSeekers": 19933,
+    "seekers": 133898,
+    "ratio": 0.31,
+    "newRatio": 0.8,
+    "yoyJobs": -6.8,
+    "ratioDiff": -0.01
+   }
+  ]
+ }
+}

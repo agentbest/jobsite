@@ -61,6 +61,13 @@ jobs:
           # 求人票の「共通タグ（自動）」を付け直し、data/common-tags-jobs.json（記事と同じタグが付いた求人）を書く
           node tools/media/assign-common-tags.js --write || echo "::warning::共通タグの付与に失敗しました（前回のまま続けます）"
 
+      # 転職市場の統計レポート（/news/・2026-12-12〜）。厚労省の発表を取り込み、今週の回を _news/published.json に足す。
+      # 第1月曜＝求人倍率／第2＝平均賃金／第3＝職業別／第4＝都道府県別（tools/stats-news/run.js の先頭）。
+      # 失敗しても求人の更新は続ける（数字の検算に通らない月は記事にしない作り）。PDFを読むので poppler-utils を入れる
+      - name: 統計レポートの取り込み
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null || echo "::warning::poppler-utils を入れられませんでした"
+          node tools/stats-news/run.js || echo "::warning::統計レポートの取り込みに失敗しました（求人の更新は続けます）"
       - name: 再生成
         run: node rebuild.js
 
