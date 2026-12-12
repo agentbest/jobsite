@@ -862,6 +862,9 @@ _guide/articles/<slug>.md（公開する原稿）・_guide/drafts/（書きか�
   - 対応が null のハブ（posting-terms・salary-terms・working-conditions・company-check・application・selection・offer）の記事・ハブには、職種を問わない新着の求人4件（記事ごとにずらす）と求人一覧・企業一覧へのリンクを出す（`generalBlock()`。会社の見方は企業一覧が先）
 - www.agent-best.net/media（職種別の年収・面接・職務経歴書・20代/30代…）と重ねないため、切り口は「求人票の読み方・求人で求められること・応募〜内定の実務」。企画は `python tools/make-guide-plan.py`（slug は URL なので変えない）。
 - `robots.txt` は `/_guide/` を拒否（.nojekyll なので原稿の .md も配信されるため）。
+- **2026-12-12 Google に記事が1本も登録されていなかった**（GSC：記事は「検出－インデックス未登録」、/guide/ は「認識されていません」。求人ページからは /guide/ トップへの1本しかリンクが無かった）。対策：
+  - 求人ページに「この職種の転職ガイド」3本（`guide.js` の `jobLinks()`。職種が合うハブの記事を求人IDで決まる位置から3本＝全体で記事に行き渡る。合わない求人は職種を問わないハブの記事）。12/12 の試算で求人13,574件すべてに出て、記事1,907本中1,807本にリンクが付いた
+  - 記事は `sitemap-guide.xml` に分けた（`sitemap.xml` から外し、robots.txt に2本目として書く）。Search Console に別に送信して、記事の登録数を追う
 - 手元の `node rebuild.js` は求人データの差で生成物が約2万ファイル変わる。記事の公開は原稿（`_guide/`）だけ commit すれば翌朝の Actions で出る。すぐ出したいときだけ手元で rebuild した `guide/`・`sitemap.xml` を足す。
 
 ## 404対策（2026-10-12）

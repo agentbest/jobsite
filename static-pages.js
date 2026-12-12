@@ -575,6 +575,10 @@ function jobPage(ctx, j, related){
   const guides = (gHub && ctx.mediaGuides && ctx.mediaGuides[gHub]) || [];
   const guideSec = guides.length ? `<div class="pd-sec"><h3>応募前に読む</h3><div class="pd-more">${guides.map(([slug, title]) =>
       `<a href="https://www.agent-best.net/media/${esc(slug)}/?utm_source=jobs&utm_medium=job-guide">${esc(title)}</a>`).join('')}</div></div>` : '';
+  /* 転職ガイド（jobs の /guide/）の記事 3本。guide.js の jobLinks（2026-12-12） */
+  const gdLinks = ctx.guideFor ? ctx.guideFor(j) : [];
+  const gdSec = gdLinks.length ? `<div class="pd-sec"><h3>この職種の転職ガイド</h3><div class="pd-more">${gdLinks.map(([slug, title]) =>
+      `<a href="/guide/${esc(slug)}/">${esc(title)}</a>`).join('')}<a href="/guide/">転職ガイドの記事一覧</a></div></div>` : '';
 
   const main = `<div class="dt-head">
       <div class="dt-co-row">${logoHtml(j, 'jrow__logo--lg')}<p class="dt-co">${coRec ? `<a href="${esc(ctx.coPath(coRec))}" style="color:inherit">${esc(co)}</a>` : esc(co)}</p></div>
@@ -592,6 +596,7 @@ function jobPage(ctx, j, related){
     ${reqMeta ? `<div class="pd-sec"><h3>募集要項</h3><dl class="pd-meta">${reqMeta}</dl></div>` : ''}
     ${sec('選考プロセス', j.selectionProcess, true)}
     ${guideSec}
+    ${gdSec}
     <div class="pd-sec"><h3>この求人に応募する</h3>${cta}</div>
     ${share}
     ${relSec}
@@ -988,6 +993,8 @@ function build(root, full){
     };
   }
 
+  ctx.guideFor = require('./guide').jobLinks(root, jobGroupOf);
+
   /* 4. 求人ページ */
   const jobRoot = path.join(root, 'job');
   const closedAdded = recordClosedJobs(root, jobRoot, new Set(full.map(j => j.id)));
@@ -1027,7 +1034,6 @@ function build(root, full){
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const urls = [{ loc: `${SITE}/`, lastmod: today, pri: '1.0' }]
     .concat(pk.urls)
-    .concat(gd.urls)
     .concat(mk.urls)
     .concat(pages.filter(p => p.hub || p.jobs.length >= LP_MIN).map(p => ({ loc: `${SITE}/${p.rel}/`, lastmod: today, pri: '0.8' })))   /* LP_MIN 未満は noindex（landingPage） */
     .concat(co.urls.map(u => ({ loc: u.loc, lastmod: u.lastmod || today, pri: u.pri })))
@@ -1035,13 +1041,18 @@ function build(root, full){
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls.map(u => `<url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.pri}</priority></url>`).join('\n') + '\n</urlset>\n';
   fs.writeFileSync(path.join(root, 'sitemap.xml'), xml, 'utf8');
+  /* 転職ガイドは別のサイトマップに分ける（2026-12-12）。Search Console で記事の登録数を求人と分けて追うため。両方を robots.txt に書く */
+  const gdPath = path.join(root, 'sitemap-guide.xml');
+  if(gd.urls.length) fs.writeFileSync(gdPath, '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + gd.urls.map(u => `<url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.pri}</priority></url>`).join('\n') + '\n</urlset>\n', 'utf8');
+  else fs.rmSync(gdPath, { force: true });
   /* data/（求人JSON）と assets/ は検索結果に出しても意味が無いので除外する */
   /* data/list.json だけは検索画面（index.html）の描画に要るので Googlebot に許可する（2026-09-21〜） */
   /* 応募フォーム（apply.html?job=…）と検索画面の ?job= / ?cat= 付きURLは、どれも canonical で apply.html・トップに
      まとめられるだけのURL。求人数だけ増えてクロールを食うので巡回させない（2026-10-29、GSCの代替ページ約2,000件）。
      「/?」はクエリ付きのトップだけに当たり、トップ自体（/）と /data/list.json は対象外 */
-  fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nAllow: /data/list.json\nAllow: /data/companies-list.json\nDisallow: /data/\nDisallow: /_guide/\nDisallow: /apply.html\nDisallow: /?\n\nSitemap: ${SITE}/sitemap.xml\n`, 'utf8');
-  console.log(`sitemap.xml を書き出しました: ${urls.length} URL（求人は Google に載せる ${full.filter(ctx.indexable).length}件／掲載 ${full.length}件・直接取引の求人 ${DIRECT.size}件）`);
+  fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nAllow: /data/list.json\nAllow: /data/companies-list.json\nDisallow: /data/\nDisallow: /_guide/\nDisallow: /apply.html\nDisallow: /?\n\nSitemap: ${SITE}/sitemap.xml\n${gd.urls.length ? `Sitemap: ${SITE}/sitemap-guide.xml\n` : ''}`, 'utf8');
+  console.log(`sitemap.xml を書き出しました: ${urls.length} URL・sitemap-guide.xml ${gd.urls.length} URL（求人は Google に載せる ${full.filter(ctx.indexable).length}件／掲載 ${full.length}件・直接取引の求人 ${DIRECT.size}件）`);
 }
 
 module.exports = { build, jobHubOf, jobGroupOf, jobName, fmtSalary, locShort, GROUP_SLUG, jobCities, jobPlaces, cityUnit, cityRel, CITY_SLUG };

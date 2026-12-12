@@ -439,4 +439,30 @@ function renderMarkdown(md, esc, bySlug){
   return { html, toc, faq };
 }
 
-module.exports = { build, parseArticle };
+/* 求人ページ → 転職ガイドの記事（2026-12-12）。GSCで記事が「検出－インデックス未登録」のままだったため、
+   Google がよく読む求人ページから記事へ直接リンクを張る。職種が合うハブの記事を、求人IDで決まる位置から JOB_LINKS 本。
+   求人ごとに位置がずれるので、全体で見るとハブの全記事にリンクが行き渡る。合うハブが無い求人は職種を問わないハブ（対応 null）の記事。
+   job ページは guide の build より先に作るので、ここは記事の frontmatter だけ読む軽い版。 */
+const JOB_LINKS = 3;
+function jobLinks(root, jobGroupOf){
+  const src = path.join(root, '_guide'), artDir = path.join(src, 'articles');
+  const files = fs.existsSync(artDir) ? fs.readdirSync(artDir).filter(f => f.endsWith('.md')) : [];
+  if(!files.length) return () => [];
+  const tax = JSON.parse(fs.readFileSync(path.join(src, 'taxonomy.json'), 'utf8'));
+  const byHub = {};
+  files.forEach(f => { const a = parseArticle(path.join(artDir, f), f.replace(/\.md$/, '')); if(a.status !== 'draft') (byHub[a.hub] = byHub[a.hub] || []).push([a.slug, a.title]); });
+  Object.values(byHub).forEach(l => l.sort((x, y) => x[0].localeCompare(y[0])));
+  const hubs = [], general = [];
+  tax.groups.forEach(g => g.hubs.forEach(([slug, , m]) => { if(!byHub[slug]) return; if(m && (m.c || m.g)) hubs.push({ cs: m.c ? new Set(m.c) : null, gs: m.g ? new Set(m.g) : null, list: byHub[slug] }); else general.push(...byHub[slug]); }));
+  const subOf = j => String(j.jobCategory || '').replace(/（[^（）]*）\s*$/, '').trim();
+  const num = s => parseInt(createHash('md5').update(String(s)).digest('hex').slice(0, 8), 16);
+  const pick = (list, id) => { const n = Math.min(JOB_LINKS, list.length), s = num(id) % list.length; return Array.from({ length: n }, (_, i) => list[(s + i) % list.length]); };
+  return j => {
+    const sub = subOf(j), grp = jobGroupOf(j.jobCategory);
+    /* 中分類まで合うハブを先に。無ければ大分類だけ合うハブ */
+    const h = hubs.find(x => x.cs && x.cs.has(sub) && (!x.gs || x.gs.has(grp))) || hubs.find(x => !x.cs && x.gs && x.gs.has(grp));
+    return h ? pick(h.list, j.id) : (general.length ? pick(general, j.id) : []);
+  };
+}
+
+module.exports = { build, parseArticle, jobLinks };
