@@ -53,6 +53,8 @@ const CSS = `<style>
 
 function build(root, ctx, h){
   const { esc, SITE } = h;
+  /* skill は jobs と同じ記事を載せ、canonical を jobs に向ける（h.canonSite）。⚠ このファイルは agentbest/skill に同じものがある（鏡写し） */
+  const CANON = h.canonSite || SITE;
   const out = path.join(root, 'news');
   fs.rmSync(out, { recursive: true, force: true });
   const pubFile = path.join(root, '_news', 'published.json');
@@ -79,7 +81,7 @@ function build(root, ctx, h){
     .replace('__TITLE__', () => esc(`${title} - エージェントベストジョブ転職`))
     .replace(/__OGTITLE__/g, () => esc(title))
     .replace(/__DESC__/g, () => esc(desc))
-    .replace(/__CANON__/g, () => esc(SITE + canon))
+    .replace(/__CANON__/g, () => esc(CANON + canon))
     .replace('__CRUMB__', () => crumbHtml(crumb))
     .replace('__MAIN__', () => CSS + main + (ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/<\//g, '<\\/')}</script>` : ''));
   const cta = `<div class="lp__cta"><h2>数字の先にある、個別の求人の話を</h2><p>統計は市場全体の平均です。同じ職種でも、企業ごとに求める経験や条件は違います。希望を送っていただければ、掲載外の求人も含めて個別にお探しします。ご利用は無料です。</p>
@@ -218,7 +220,7 @@ function build(root, ctx, h){
     h.writePage(root, `news/${p.slug}`, page({ title, desc: desc.slice(0, 160), canon: url(p), crumb: [['統計レポート', '/news/'], [title, url(p)]], main,
       ld: { '@context': 'https://schema.org', '@type': 'Article', headline: title.slice(0, 110), datePublished: p.date, dateModified: p.date, inLanguage: 'ja',
         author: { '@type': 'Organization', name: '株式会社エージェントベスト' }, publisher: { '@type': 'Organization', name: '株式会社エージェントベスト' },
-        mainEntityOfPage: SITE + url(p), isBasedOn: d.source.page } }));
+        mainEntityOfPage: CANON + url(p), isBasedOn: d.source.page } }));
     urls.push({ loc: SITE + url(p), lastmod: p.date, pri: '0.6' });
   }
 
