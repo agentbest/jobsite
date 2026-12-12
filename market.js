@@ -100,7 +100,7 @@ function build(root, ctx, groups, H){
     <section class="mk-sec"><h2>このデータについて</h2>
       <ul class="mk-about"><li>対象：${esc(today)}時点でエージェントベストジョブ転職に掲載中の中途採用の求人のうち、職種の大分類が「${esc(g)}」のもの</li>
       <li>年収：求人票に企業が記載した提示年収（年収下限・上限）。月給・時給からの換算はしていません。年収の記載が無い求人は年収の集計から除いています</li>
-      <li>当サイトに掲載している求人の集計で、転職市場全体の相場を示すものではありません</li>
+      <li>当サイトに掲載している求人の集計で、転職市場全体の相場を示すものではありません${fs.existsSync(path.join(root, '_news', 'published.json')) ? '。市場全体の動きは、厚生労働省の統計をまとめた<a href="/news/">転職市場レポート</a>（有効求人倍率・平均賃金など・毎週月曜更新）をご覧ください' : ''}</li>
       <li>毎朝の求人更新にあわせて数字を更新しています。引用される場合は出典として本ページのURLを記載してください</li></ul>
     </section>
     <div class="lp__all"><a href="/jobs/${esc(slug)}/">${esc(g)}の求人${s.n.toLocaleString()}件を見る →</a></div>
