@@ -867,6 +867,20 @@ _guide/articles/<slug>.md（公開する原稿）・_guide/drafts/（書きか�
   - 記事は `sitemap-guide.xml` に分けた（`sitemap.xml` から外し、robots.txt に2本目として書く）。Search Console に別に送信して、記事の登録数を追う
 - 手元の `node rebuild.js` は求人データの差で生成物が約2万ファイル変わる。記事の公開は原稿（`_guide/`）だけ commit すれば翌朝の Actions で出る。すぐ出したいときだけ手元で rebuild した `guide/`・`sitemap.xml` を足す。
 
+## 転職市場の統計レポート（`news/`）— 2026-12-12
+
+ハチワレさん「公的な転職倍率や賃金のレポートを出す」「第1週は転職倍率、第2週は平均賃金」。**毎週月曜 06:00 の update-jobs.yml で1本**。
+```
+tools/stats-news/run.js（厚労省の一般職業紹介状況＝RSSで発見／毎月勤労統計 速報＝URLが月で決まる）
+  → data/stats/kyujin|chingin/<YYYY-MM>.json（表どうしの検算に通った月だけ保存）→ _news/published.json（どの回・どの月・いつ）
+  → rebuild の 5d：news.js → news/index.html・news/<slug>/ → sitemap-guide.xml
+```
+- 回：第1月曜＝求人倍率／第2＝平均賃金／第3＝職業別（参考統計表6）／第4＝都道府県別（第6表-1）／第5＝出していない回。数字が未発表なら出していない回を順に出す。職業別・都道府県別は同じ月の求人倍率を出した後だけ。
+- PDFは `pdftotext -raw`（-layout は都道府県の表で行がずれる）。Actions は poppler-utils を入れてから回す。
+- ⚠ 書くのは公表資料の数字と機械的に言えること（前月差・前年差・順位）だけ。原因の推測・予想は書かない。ハローワークの統計であることを各記事に書く。
+- 記事の本文は保存しない＝news.js の型を直すと過去の記事も変わる。やり直しは `node tools/stats-news/run.js --theme <回>`、試しは `--dry --date YYYY-MM-DD`。
+- skill は jobs の記録を `tools/stats-news/sync.js` で受け取って同じ記事を出す（news.js は鏡写し・canonical は jobs・skill の sitemap には入れない）。
+
 ## 404対策（2026-10-12）
 
 Search Console の「見つかりませんでした（404）」393件（10/12時点）の中身は、**掲載終了で消した求人ページ約340件**と、**件数が10件を割って消えた一覧ページ約35件**（`/area/akita/`・`/jobs/retail-food/osaka/` など）、旧Squarespace時代のURL少々。
