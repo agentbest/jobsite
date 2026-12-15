@@ -527,23 +527,15 @@ function attachTags(){
 }
 attachTags();
 
-/* 申し込みフォームは「どの求人から来たか」を見出しに出すだけなので、
-   求人データ全部（3.5MB）ではなく ID・企業名・職種名・年収だけを持たせる。 */
-function fmtSalary(j){
-  const mn = j.salaryMin, mx = j.salaryMax;
-  if(mn != null && mx != null) return mn === mx ? `${mn}万円` : `${mn}〜${mx}万円`;
-  if(mx != null) return `〜${mx}万円`;
-  if(mn != null) return `${mn}万円〜`;
-  return '';
-}
+/* 申し込みフォームは求人データを埋め込まない（2026-12-15〜）。開いたときに data/jobs/<求人ID>.json を1件だけ読む。
+   以前は全求人の見出し（約1.8MB）を埋めていて、Vercel の転送量が膨らんだ。⚠ 埋め戻さない。 */
 if(jobs){
-  /* 表形式 [id, 会社名, 職種名, 年収]。apply-template.html 側で {id,company,name,salary} に展開する */
-  const mini = jobRows.map(j => [j.id, j.company || '', j.position || j.jobCategory || j.title || '求人', fmtSalary(j)]);
   const tplPath = path.join(dir, 'apply-template.html');
   if(fs.existsSync(tplPath)){
-    const out = fs.readFileSync(tplPath, 'utf8').replace('__JOBS_MINI__', () => embed(mini));
+    const out = fs.readFileSync(tplPath, 'utf8');
+    if(out.includes('__JOBS_MINI__')) throw new Error('apply-template.html に __JOBS_MINI__ が残っています（求人一覧を埋め込まない作りに変えました）');
     fs.writeFileSync(path.join(dir, 'apply.html'), out, 'utf8');
-    console.log('apply.html を再生成しました:', mini.length, '件の求人見出しを内蔵');
+    console.log('apply.html を再生成しました（求人データは埋め込まず、開いたときに1件だけ読む）');
   }else{
     console.log('apply-template.html が無いのでスキップしました。');
   }

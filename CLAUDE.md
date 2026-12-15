@@ -33,14 +33,16 @@ template.html / apply-template.html / job-template.html / landing-template.html 
 |---|---|---|
 | `index.html`（約280KB・gzip後83KB） | `template.html` | 一覧用の求人データは**埋め込まない**（2026-09-21〜）。`data/list.json`（表形式 `{k,r}`・タグは番号・約5MB）を `<script type="module">` のトップレベル await で読む。`__LIST_VER__` に中身のハッシュが入る。本文は `data/jobs/<求人ID>.json` |
 | `company/<企業ID>/index.html`（約4,800社。**求人0件の会社には「同じ業界で募集中の求人」8件を載せ、タイトルに（募集中0件）を出さない**＝2026-10-01）・`company/index.html`・`company/industry/<code>/` | `company-template.html` | 企業ページ・企業一覧・業界ページ（`company-pages.js`）。`data/companies.json`（`node fetch-companies.js`）から。**求人が0件でも消さない** |
-| `apply.html`（約1.2MB） | `apply-template.html` | `__JOBS_MINI__` ＝ ID・企業名・職種名・年収**だけ**（表形式 `[id,会社名,職種名,年収]`） |
+| `apply.html`（約57KB） | `apply-template.html` | **何も埋め込まない**（テンプレの写し）。求人の見出しは開いたときに `data/jobs/<求人ID>.json` を1件だけ読む（2026-12-15〜） |
 | `job/<求人ID>/index.html`（5,700件・約45KB/件） | `job-template.html` | 求人1件の本文・JobPosting 構造化データ・求人ごとの title/OGP（`static-pages.js`） |
 | `jobs/<職種>/`・`jobs/<職種>/<勤務地>/`・`area/<勤務地>/` | `landing-template.html` | 職種×勤務地の一覧（新規は10件以上、公開中は5件以上で維持） |
 | `data/closed-jobs.json` | — | 掲載終了した求人の控え（`404.html` が読む）。`static-pages.js` の `recordClosedJobs()` |
 | `sitemap.xml` / `robots.txt` / `assets/site.css` | — | `static-pages.js` が作る。`site.css` は `template.html` の `<style>` の写し |
 
-⚠ **`apply.html` に求人データ全部を持たせない。** 申し込みフォームが必要なのは「どの求人から来たか」の
-見出しだけなので、`rebuild.js` が最小限に削って埋めている。全部入れると3.5MBのフォームになる。
+⚠ **`apply.html` に求人データを埋め込まない（見出しの一覧も）。** 2026-12-15 まで全求人の見出し（約5,700件・1.8MB／圧縮後0.6MB）を埋めていて、
+特化サイト5つからの閲覧が4倍に増えた日に Vercel（jobs-front）の転送量が15倍になり、月1TBの枠を超えるペースになった。
+いまは `apply-template.html` の `JOB_DATA_BASE`（`https://agentbest.github.io/jobsite/data/jobs/`・絶対URL）から `?job=` の1件だけ fetch する。
+特化サイト（〇〇tenshoku.com）でも apply.html が出るため相対パスにしない（向こうの `/data/` は specialty-page に回る）。`rebuild.js` はテンプレに `__JOBS_MINI__` が残っていると止まる。
 
 `index.html` は自己完結の静的HTML（CDN非依存）。詳細・Airtable取得元・フィールド対応は `README.md` にある。
 
