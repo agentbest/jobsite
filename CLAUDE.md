@@ -79,6 +79,14 @@ data/media-jobs/<slug>.json = { k:'tag'|'co'|'ind'|'hub'|'group', l, t?, j:[[id,
 - 手元で試すときは `node tools/media/sync-articles.js`（Airtable に書かない）→ `node media-jobs.js`
 - 2026-10-15 初回：記事タグ2,440本・自社求人66本・カード10,024件中 skill 4,081件
 
+## n1（外国籍の経験者向け）の転職ガイドに出す求人（`data/n1-jobs.json`・2026-12-20）
+
+n1.agent-best.net の /guide/ の記事（n1-lp の tools/build.mjs）が閲覧時に `https://agentbest.github.io/jobsite/data/n1-jobs.json` を fetch して、本文のあと・相談ボックスの前に求人カード4枚を出す（Vercel の転送量を使わないよう github.io を直接読む）。`rebuild.js` の最後で `tools/n1-jobs.js` が作る（毎週月曜の Actions でも自動）。
+- 中身：`{ updated, n:{区分:件数}, c:{ engineer|consultant|bilingual: [[求人ID, 社名, 職種名, 年収, 勤務地], …] } }`（各区分 1社1件・最大40件・約14KB）
+- 判定は求人票の本文の文言だけ：A＝外国籍可・国籍不問・多国籍・ビザ/在留資格のサポート・「外国籍の場合はN1」など／B＝ビジネスレベルの日本語。日本国籍が条件・外国籍不可・日本語ネイティブ必須・「現地採用」は出さない。A→B・年収順
+- ⚠ 当社が外国籍可・ビザを保証する書き方にしない（n1 側の見出しは「外国籍の方の応募について記載のある求人」）。在留資格の記事（cat='visa'）は n1 側で求人一覧へのリンクだけ
+- 手元で試すときは `node tools/n1-jobs.js`
+
 ## 転職メディアの企業記事へのリンク（2026-10-01）
 
 `node fetch-media-companies.js` → `data/media-companies.json`（{ 企業レコードID: [記事slug, タイトル] }）。コーポレートの `/media/search.json` の企業記事と、`data/companies.json` の社名を正規化して突き合わせる（686本中406本が一致）。企業ページに「〇〇への転職ガイド」欄、求人ページの企業情報に記事リンクが出る。毎朝の Actions でも取得する（失敗しても前回のファイルで続行）。逆向き（記事→企業ページ）は agentbest-lp の `tools/jobsite-companies/`。 同じスクリプトが `data/media-guides.json`（職種ハブ→職務経歴書・志望動機・面接対策・年収相場の記事）も作り、求人ページの「応募前に読む」に出す。求人の職種→ハブの対応は `static-pages.js` の `JOBCAT_HUB`（求人の約7割をカバー）。

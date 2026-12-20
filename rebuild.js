@@ -560,3 +560,7 @@ if(jobs){
    コーポレートの記事の転職ボックスが閲覧時に読む。中身と理由は media-jobs.js の先頭にある。
    data/list.json（上で書いたもの）と data/media-index.json（fetch-media-companies.js）から作る。 */
 require('./media-jobs').build(dir);
+
+/* ---------- n1.agent-best.net の転職ガイドに出す求人（data/n1-jobs.json・2026-12-20） ----------
+   求人票の本文に外国籍の応募・ビジネスレベルの日本語の記載がある求人。中身と理由は tools/n1-jobs.js の先頭にある。 */
+require('./tools/n1-jobs').build(dir);
