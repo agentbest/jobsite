@@ -2,7 +2,7 @@
    AI生成の架空の空間。企業の実際の施設・オフィスを示すものではない。 */
 const companies = {
   '3-shake':'technology', architex:'architecture', beyondwell:'consulting',
-  bpio:'consulting', bridgeone:'sales', channel:'technology', datax:'technology',
+  bpio:'consulting', bridgeone:'sales', eforce:'engineer', channel:'technology', datax:'technology',
   estie:'architecture', feriest:'sales', finatext:'pm', frogwell:'consulting',
   globalway:'pm', hal:'engineer', 'keis-software':'engineer', levacari:'sales',
   loglass:'executive', lts:'consulting', macp:'ma', ninae:'fde', nohara:'architecture',
@@ -10,7 +10,7 @@ const companies = {
   varietas:'technology', willgate:'ma', wisevine:'public-finance',
 };
 const themes = {pm:'pm', consulting:'consulting', 'it-consulting':'technology',
-  ma:'ma', fde:'fde', executive:'executive', engineer:'engineer', sales:'sales', zaiseika:'public-finance'};
+  ma:'ma', fde:'fde', executive:'executive', engineer:'engineer', sales:'sales', zaiseika:'public-finance', embedded:'technology'};
 const descriptions = {
   architecture:'ガラス建築と朝の光', pm:'プロジェクトを構想するスタジオ',
   consulting:'都市を望むボードルーム', technology:'精密に並ぶサーバーラック',
