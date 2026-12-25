@@ -34,9 +34,15 @@
   "closingImg": "1606044466411-207a9a49711f",
   "site": {
     "repo": "engineer-lp",
-    "url": "https://engineertenshoku.com/",
+    "url": "https://lp.engineertenshoku.com/",
     "name": "未経験からエンジニア",
     "label": "未経験からエンジニア転職（特設サイト）"
+  },
+  "jobsite": {
+    "host": "engineertenshoku.com",
+    "url": "https://www.engineertenshoku.com/",
+    "name": "エンジニア転職",
+    "label": "エンジニア転職（ITエンジニアの求人サイト）"
   },
   "companies": [
     {

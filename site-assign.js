@@ -22,9 +22,12 @@ const SPECIALTY = {
   pm: { label: 'PM転職', role: /プロ(?:ジェクト|ダクト)[・\s]?(?:マネ[ーイ]?ジャー?|マネジメント|責任者|リーダー?)|プロマネ|(?:^|[^a-z])(?:pjm|pdm|pmo|pm)(?![a-z])|(?:project|product)\s+manag(?:er|ement)/i },
   consult: { label: 'コンサル転職', role: /コンサル|consult(?:ant|ing)|アドバイザリー/i },
   sales: { label: '営業転職', role: /営業(?!事務|アシスタント|サポート|所|日)|セールス(?!フォース)|アカウント(?:エグゼクティブ|マネージャー)|\b(?:sales|account executive|account manager|SDR|BDR)\b/i },
+  /* engineertenshoku.com（2026-12-26）。職種の末尾「（エンジニア）」。研究開発は化学・創薬などが多いので載せない（ハチワレさん指示） */
+  engineersite: { label: 'エンジニア転職', role: /（エンジニア）$/ },
 };
 /* 当たる特化サイトが複数あるときの優先順：狭い領域ほど先（M&Aコンサル営業 → M&A） */
-const PRIORITY = ['ma', 'embedded', 'pm', 'consult', 'sales'];
+/* エンジニア転職は最後：先のサイトに当たらなかったエンジニア求人だけが入り、既存サイトの求人は減らない */
+const PRIORITY = ['ma', 'embedded', 'pm', 'consult', 'sales', 'engineersite'];
 const MANUAL = Object.fromEntries(Object.entries(SPECIALTY).map(([k, v]) => [v.label, k]));
 MANUAL['jobsのみ'] = '';
 
@@ -38,6 +41,7 @@ function embeddedRole(position, category) {
 function matches(key, j) {
   const pos = String(j.position || ''), cat = String(j.jobCategory || ''), title = String(j.title || '');
   if (key === 'embedded') return embeddedRole(pos || title, cat);
+  if (key === 'engineersite') return SPECIALTY.engineersite.role.test(cat) && !/研究開発/.test(cat);
   const re = SPECIALTY[key].role;
   return [pos, cat].some(v => re.test(v.normalize('NFKC'))) || (!pos && re.test(title.normalize('NFKC')));
 }
