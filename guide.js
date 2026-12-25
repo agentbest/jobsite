@@ -46,6 +46,13 @@ function articleImages(article, group){
 }
 
 const artSrc = id => ART_DIR + String(id).padStart(3, '0') + '.webp';
+/* 記事ごとの画像（2026-12-25〜）。タイトル＋話題に合うイラストの 1200×630。content-expansion の tools/article-art で作って
+   assets/guide-cover/<slug>.webp に置く（Actions では作れない＝フォントが Windows のもの。記事を公開する端末で作って commit する）。
+   無い記事は従来の共通イラスト（guide-art）に戻る。 */
+const COVER_DIR = '/assets/guide-cover/';
+let coverRoot = null;
+const coverOf = slug => coverRoot && fs.existsSync(path.join(coverRoot, 'assets', 'guide-cover', slug + '.webp')) ? COVER_DIR + slug + '.webp' : null;
+const coverImage = src => `<img class="gd-image gd-image--cover" src="${src}" alt="" width="1200" height="630" decoding="async" fetchpriority="high">`;
 const articleImage = (id, position) => `<img class="gd-image gd-image--${position}" src="${artSrc(id)}" alt="" width="960" height="540" decoding="async"${position === 'cover' ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 
 const PER_PAGE = 30;
@@ -104,8 +111,10 @@ function build(root, ctx, full, h){
   const artUrl = a => `/guide/${a.slug}/`;
   const hubUrl = (hb, p = 1) => `/guide/hub/${hb}/${p > 1 ? p + '/' : ''}`;
   const crumbHtml = list => [['ホーム', '/'], ...list].map(([nm, href], i, a) => i === a.length - 1 ? `<span class="cur">${esc(nm)}</span>` : `<a href="${esc(href)}">${esc(nm)}</a><span class="sep">›</span>`).join('');
-  const page = ({ title, desc, canon, crumb, main, ld, robots }) => {
+  coverRoot = root;
+  const page = ({ title, desc, canon, crumb, main, ld, robots, image }) => {
     let html = ctx.lpTpl;
+    if(image) html = html.replace('https://jobs.agent-best.net/assets/ogp.jpg', () => SITE + image);
     if(robots) html = html.replace('<meta name="robots" content="index,follow">', () => `<meta name="robots" content="${robots}">`);
     return html
       .replace('__TITLE__', () => esc(`${title} - エージェントベストジョブ転職`))
@@ -115,7 +124,7 @@ function build(root, ctx, full, h){
       .replace('__CRUMB__', () => crumbHtml(crumb))
       .replace('__MAIN__', () => GUIDE_CSS + main + (ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/<\//g, '<\\/')}</script>` : ''));
   };
-  const card = a => `<a class="gd-card" href="${artUrl(a)}"><span class="gd-hub">${esc(HUB[a.hub].label)}</span><h3>${esc(a.title)}</h3><p>${esc(a.description)}</p></a>`;
+  const card = a => `<a class="gd-card" href="${artUrl(a)}">${coverOf(a.slug) ? `<img class="gd-card__thumb" src="${coverOf(a.slug)}" alt="" width="1200" height="630" loading="lazy" decoding="async">` : ''}<span class="gd-hub">${esc(HUB[a.hub].label)}</span><h3>${esc(a.title)}</h3><p>${esc(a.description)}</p></a>`;
   const searchBox = `<form class="gd-search" action="/guide/search/" role="search"><input type="search" name="q" placeholder="記事を検索（例：法人営業 求人票、みなし残業、内定 条件）" aria-label="記事を検索"><button type="submit">検索</button></form>`;
   const cta = (title = '求人票だけでは分からないことを、面談でお伝えします') => `<div class="lp__cta"><h2>${esc(title)}</h2><p>同じ職種名でも、企業ごとに仕事の範囲や求める経験は違います。希望を送っていただければ、掲載外の求人も含めて個別にお探しします。ご利用は無料です。</p>
       <div class="pd-cta"><a class="btn-apply" href="/${esc(ctx.C.APPLY_PAGE)}" data-apply="">転職支援に申し込む（無料）</a><a class="btn-ghost" href="${esc(ctx.C.CONSULT_URL)}" target="_blank" rel="noopener">まず話だけ聞いてみる</a><a class="line-btn" href="${esc(ctx.C.LINE_ADD_URL)}" target="_blank" rel="noopener noreferrer" data-line-cta="guide">${ctx.C.LINE_ICON}<span>LINEで相談する</span></a></div></div>`;
@@ -239,6 +248,7 @@ function build(root, ctx, full, h){
     ].filter((x, i, arr) => x.slug !== a.slug && arr.indexOf(x) === i).slice(0, 6);
     const hub = HUB[a.hub];
     const [cover, detail] = articleImages(a, hub.group);
+    const own = coverOf(a.slug);
     const section = toc[Math.floor(toc.length / 2)];
     const detailImage = articleImage(detail, 'detail');
     const illustratedBody = section
@@ -251,7 +261,7 @@ function build(root, ctx, full, h){
       author: { '@type': 'Organization', name: '株式会社エージェントベスト', url: 'https://www.agent-best.net/' },
       publisher: { '@type': 'Organization', name: '株式会社エージェントベスト', url: 'https://www.agent-best.net/' },
       mainEntityOfPage: SITE + artUrl(a),
-      image: [SITE + artSrc(cover), SITE + artSrc(detail)]
+      image: [SITE + (own || artSrc(cover)), SITE + artSrc(detail)]
     }, {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [
@@ -264,13 +274,13 @@ function build(root, ctx, full, h){
     if(faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage',
       mainEntity: faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) });
     writePage(root, `guide/${a.slug}`, page({
-      title: a.title, desc: a.description, canon: artUrl(a),
+      title: a.title, desc: a.description, canon: artUrl(a), image: own,
       crumb: [['転職ガイド', '/guide/'], [hub.label, hubUrl(a.hub)], [a.title, artUrl(a)]],
       main: `<article class="gd-art">
     <a class="gd-hub" href="${hubUrl(a.hub)}">${esc(hub.label)}</a>
     <h1>${esc(a.title)}</h1>
     <p class="gd-meta">公開 ${esc(a.pubDate)}${a.updated && a.updated !== a.pubDate ? `／更新 ${esc(a.updated)}` : ''}　監修：株式会社エージェントベスト（有料職業紹介 13-ユ-316964）</p>
-    ${articleImage(cover, 'cover')}
+    ${own ? coverImage(own) : articleImage(cover, 'cover')}
     ${toc.length > 2 ? `<nav class="gd-toc" aria-label="目次"><strong>目次</strong><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>` : ''}
     <div class="gd-body">
 ${illustratedBody}
@@ -288,7 +298,7 @@ ${illustratedBody}
   }
 
   /* ---------- 検索（noindex） ---------- */
-  fs.writeFileSync(path.join(out, 'search.json'), JSON.stringify(arts.map(a => ({ u: artUrl(a), t: a.title, d: a.description, h: HUB[a.hub].label, k: (a.tags || []).join(' '), i: artSrc(articleImages(a, HUB[a.hub].group)[0]) }))), 'utf8');
+  fs.writeFileSync(path.join(out, 'search.json'), JSON.stringify(arts.map(a => ({ u: artUrl(a), t: a.title, d: a.description, h: HUB[a.hub].label, k: (a.tags || []).join(' '), i: coverOf(a.slug) || artSrc(articleImages(a, HUB[a.hub].group)[0]) }))), 'utf8');
   writePage(root, 'guide/search', page({
     title: '転職ガイドの記事を検索', desc: '転職ガイドの記事を検索できます。', canon: '/guide/search/', robots: 'noindex,follow',
     crumb: [['転職ガイド', '/guide/'], ['検索', '/guide/search/']],
@@ -299,7 +309,7 @@ var q=new URLSearchParams(location.search).get('q')||'';document.querySelector('
 fetch('/guide/search.json').then(function(r){return r.json();}).then(function(all){var w=q.toLowerCase().split(/\\s+/).filter(Boolean);
 var hit=w.length?all.filter(function(a){var s=(a.t+' '+a.d+' '+a.h+' '+a.k).toLowerCase();return w.every(function(x){return s.indexOf(x)>=0;});}):[];
 document.getElementById('gd-count').textContent=w.length?'「'+q+'」の記事 '+hit.length+'本':'キーワードを入れて検索してください';
-document.getElementById('gd-list').innerHTML=hit.slice(0,100).map(function(a){var image=/^\\/assets\\/guide-art\\/\\d{3}\\.webp$/.test(a.i)?'<img class="gd-card__thumb" src="'+a.i+'" alt="" width="960" height="540" loading="lazy" decoding="async">':'';return '<a class="gd-card" href="'+a.u+'">'+image+'<span class="gd-hub">'+esc(a.h)+'</span><h3>'+esc(a.t)+'</h3><p>'+esc(a.d)+'</p></a>';}).join('');});})();
+document.getElementById('gd-list').innerHTML=hit.slice(0,100).map(function(a){var image=/^\\/assets\\/guide-(art\\/\\d{3}|cover\\/[a-z0-9-]+)\\.webp$/.test(a.i)?'<img class="gd-card__thumb" src="'+a.i+'" alt="" width="1200" height="630" loading="lazy" decoding="async">':'';return '<a class="gd-card" href="'+a.u+'">'+image+'<span class="gd-hub">'+esc(a.h)+'</span><h3>'+esc(a.t)+'</h3><p>'+esc(a.d)+'</p></a>';}).join('');});})();
 </script>`
   }));
 
@@ -314,9 +324,9 @@ const GUIDE_CSS = `<style>
   .gd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0}
   .gd-card{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-card,12px);background:var(--surface);color:var(--ink);text-decoration:none}
   .gd-card:hover{border-color:var(--accent)}.gd-card h3{font-size:15px;line-height:1.5;margin:4px 0 6px}.gd-card p{margin:0;font-size:13px;color:var(--ink-3);line-height:1.6}
-  .gd-card__thumb{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:0 0 10px;background:var(--surface-2)}
+  .gd-card__thumb{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:8px;margin:0 0 10px;background:var(--surface-2)}
   .gd-image{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-card,12px);background:var(--surface-2)}
-  .gd-image--cover{margin:0 0 24px}.gd-image--detail{margin:28px 0}
+  .gd-image--cover{margin:0 0 24px;aspect-ratio:1200/630}.gd-image--detail{margin:28px 0}
   .gd-hub{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);text-decoration:none}
   .gd-pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:18px 0}.gd-pager a,.gd-pager span{min-width:36px;padding:6px 10px;text-align:center;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink-2)}.gd-pager span{background:var(--accent);color:#fff;border-color:var(--accent)}
   .gd-art{max-width:760px}.gd-art h1{font-size:clamp(21px,3.4vw,28px);line-height:1.45;margin:6px 0 8px}
