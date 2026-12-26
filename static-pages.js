@@ -431,6 +431,9 @@ function locShort(j){
   if(base && areas.length > 1) base += ' 他' + (areas.length - 1);
   return base;
 }
+/* 特化サイト（site-assign.js の割り当て）を持つ求人は、そのサイトの求人ページを正規にする（2026-12-26・ハチワレさん「各ドメインでちゃんと独立してほしい」）。
+   jobs にもページは残すが、canonical は特化サイトを向け、sitemap には入れない。skill に出る求人は今までどおり jobs が正規 */
+const SPECIALTY_HOME = { ma: 'https://www.matenshoku.com', embedded: 'https://www.kumikomitenshoku.com', pm: 'https://www.pmtenshoku.com', consult: 'https://www.consultenshoku.com', sales: 'https://www.eigyotenshoku.com' };
 const jobPath = j => `/job/${encodeURIComponent(j.id)}/`;
 const applyHref = (APPLY_PAGE, j) => `/${APPLY_PAGE}?job=${encodeURIComponent(j.id)}`;
 
@@ -439,7 +442,7 @@ function jobPage(ctx, j, related){
   const { C, jobTpl: tpl, tagCat, tagSlug, tagDesc, tagCatsAll } = ctx;
   const name = jobName(j);
   const co = j.company || '企業非公開';
-  const canon = SITE + jobPath(j);
+  const canon = (SPECIALTY_HOME[ctx.owner[j.id]] || SITE) + jobPath(j);
   const idx = ctx.indexable ? ctx.indexable(j) : true;   /* Google に載せる求人か（build() の INDEX 基準） */
   const apply = applyHref(C.APPLY_PAGE, j);
 
@@ -893,6 +896,7 @@ function build(root, full){
     lpExists: rel => lpSet.has(rel),
   };
   const DIRECT = directJobIds(root);
+  ctx.owner = require('./site-assign').assign(full).out;
   ctx.indexable = () => true;   /* 2026-12-08 絞り込みをやめた（上のコメント） */
   /* 当社だけの一次情報（insights/<slug>.json・approved のものだけ。insights.js の先頭） */
   const INS = require('./insights').load(root);
@@ -1042,7 +1046,7 @@ function build(root, full){
     .concat(mk.urls)
     .concat(pages.filter(p => p.hub || p.jobs.length >= LP_MIN).map(p => ({ loc: `${SITE}/${p.rel}/`, lastmod: today, pri: '0.8' })))   /* LP_MIN 未満は noindex（landingPage） */
     .concat(co.urls.map(u => ({ loc: u.loc, lastmod: u.lastmod || today, pri: u.pri })))
-    .concat(full.filter(ctx.indexable).map(j => ({ loc: SITE + jobPath(j), lastmod: j.createdAt || (j.recordCreatedAt || today).slice(0, 10), pri: '0.6' })));
+    .concat(full.filter(j => ctx.indexable(j) && !SPECIALTY_HOME[ctx.owner[j.id]]).map(j => ({ loc: SITE + jobPath(j), lastmod: j.createdAt || (j.recordCreatedAt || today).slice(0, 10), pri: '0.6' })));
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls.map(u => `<url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.pri}</priority></url>`).join('\n') + '\n</urlset>\n';
   fs.writeFileSync(path.join(root, 'sitemap.xml'), xml, 'utf8');
@@ -1057,7 +1061,7 @@ function build(root, full){
      まとめられるだけのURL。求人数だけ増えてクロールを食うので巡回させない（2026-10-29、GSCの代替ページ約2,000件）。
      「/?」はクエリ付きのトップだけに当たり、トップ自体（/）と /data/list.json は対象外 */
   fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nAllow: /data/list.json\nAllow: /data/companies-list.json\nDisallow: /data/\nDisallow: /_guide/\nDisallow: /apply.html\nDisallow: /?\n\nSitemap: ${SITE}/sitemap.xml\n${gd.urls.length ? `Sitemap: ${SITE}/sitemap-guide.xml\n` : ''}`, 'utf8');
-  console.log(`sitemap.xml を書き出しました: ${urls.length} URL・sitemap-guide.xml ${gd.urls.length} URL（求人は Google に載せる ${full.filter(ctx.indexable).length}件／掲載 ${full.length}件・直接取引の求人 ${DIRECT.size}件）`);
+  console.log(`sitemap.xml を書き出しました: ${urls.length} URL・sitemap-guide.xml ${gd.urls.length} URL（求人は jobs が正規 ${full.filter(j => !SPECIALTY_HOME[ctx.owner[j.id]]).length}件・特化サイトが正規 ${full.filter(j => SPECIALTY_HOME[ctx.owner[j.id]]).length}件／掲載 ${full.length}件・直接取引の求人 ${DIRECT.size}件）`);
 }
 
 module.exports = { build, jobHubOf, jobGroupOf, jobName, fmtSalary, locShort, GROUP_SLUG, jobCities, jobPlaces, cityUnit, cityRel, CITY_SLUG };

@@ -228,7 +228,9 @@ function featureJobsHtml(slug, coSlug, jobs, base) {
 function featurePage(f, items, style, why, opt = {}) {
   f = applyVisuals(f, 'feature');
   const m = !!opt.mirror, base = m ? SITE : '';
-  const canonical = `${SITE}/pickup/${f.slug}/`;
+  /* 求人検索の特化サイト（f.jobsite）がある特集は、そのサイトの /pickup/ を正規にする（2026-12-26） */
+  const own = (f.jobsiteUrl || (f.jobsite && f.jobsite.url));
+  const canonical = own ? `${own}pickup/` : `${SITE}/pickup/${f.slug}/`;
   const src = opt.src || (m ? `lp-${f.slug}` : 'pickup');
   const utm = `https://calendly.com/r_matsuoka?utm_source=${src}&utm_campaign=feature-${f.slug}`;
   const cta = (label, cls = 'btn') => `<a class="${cls}" href="${utm}" target="_blank" rel="noopener" data-consult="${src}-feature-${f.slug}">${e(label)}</a>`;
@@ -419,8 +421,8 @@ function build(root, live) {
     const dir = path.join(root, 'pickup', f.slug);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), featurePage(f, items, style, why), 'utf8');
-    /* 求人検索サイト（www.〇〇tenshoku.com・jobs-front が host ごとに /pickup/ をここへ向ける）用の入口。canonical は jobs のまま */
-    if (f.jobsite) fs.writeFileSync(path.join(dir, 'site.html'), featurePage({ ...f, site: f.jobsite }, items, style, why, { mirror: true, src: `site-${f.slug}` }), 'utf8');
+    /* 求人検索サイト（www.〇〇tenshoku.com・jobs-front が host ごとに /pickup/ をここへ向ける）用の入口。canonical はそのサイトの /pickup/（2026-12-26〜） */
+    if (f.jobsite) fs.writeFileSync(path.join(dir, 'site.html'), featurePage({ ...f, site: f.jobsite }, items, style, why, { mirror: true, src: `site-${f.slug}` }).replaceAll('エージェントベストジョブ転職', `エージェントベスト｜${e(f.jobsite.name || f.name)}`), 'utf8');
     else fs.rmSync(path.join(dir, 'site.html'), { force: true });
     fs.writeFileSync(path.join(dir, 'jobs.json'), JSON.stringify({ updated: new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), companies: Object.fromEntries(items.map(x => [x.slug, x.jobs])) }), 'utf8');
     feats.push({ slug: f.slug, name: f.name, hero: f.hero, count: items.length, jobs: items.reduce((n, x) => n + x.jobs.length, 0) });
@@ -439,7 +441,7 @@ function build(root, live) {
   console.log(`厳選特集（pickup/）を書き出しました: 企業LP ${list.length}社（当サイト未掲載の求人 ${unlinked}件は文字だけ・掲載終了の求人は外した）・テーマ別特集 ${feats.map(f => `${f.slug} ${f.count}社/${f.jobs}件`).join('・') || 'なし'}`);
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   return { urls: [{ loc: `${SITE}/pickup/`, lastmod: today, pri: '0.8' }]
-    .concat(feats.map(f => ({ loc: `${SITE}/pickup/${f.slug}/`, lastmod: today, pri: '0.8' })))
+    .concat(feats.filter(f => !(f.jobsiteUrl || (f.jobsite && f.jobsite.url))).map(f => ({ loc: `${SITE}/pickup/${f.slug}/`, lastmod: today, pri: '0.8' })))
     .concat(list.map(x => ({ loc: `${SITE}/pickup/company/${x.slug}/`, lastmod: today, pri: '0.8' }))) };
 }
 

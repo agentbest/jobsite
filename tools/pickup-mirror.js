@@ -1,5 +1,5 @@
 /* 特化サイト（lp.〇〇tenshoku.com など）に「おすすめ企業特集」の入口ページを書き出す（2026-11-15）
-   正（canonical）は jobs.agent-best.net/pickup/<theme>/。特化サイト側はこのページを /pickup/index.html に置くだけ。
+   正（canonical）は jobs.agent-best.net/pickup/<theme>/（_features に jobsite がある特集は、その求人検索サイトの /pickup/・2026-12-26〜）。特化サイト側はこのページを /pickup/index.html に置くだけ。
    求人リストは開いたときに jobs の pickup/<theme>/jobs.json を読んで差し替えるので、掲載終了は向こうでも自動で外れる。
    会社を足した・理由を直したなど pickup-src/_features/<theme>.json を変えたときだけ、ここを回して各サイトに push する。
 

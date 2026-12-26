@@ -795,7 +795,7 @@ X / Facebook / LinkedIn / はてなブックマーク / リンクをコピー（
 - ⚠ **1求人は最大2サイト（2026-11-15・松岡さん）。** jobs には常に載せ、2つ目は skill か特化サイト（M&A・組込み・PM・コンサル・営業）の**どれか1つ**。`site-assign.js`（rebuild.js の最後）が `data/site-assign.json`（{updated, sites:{skill:[ID…], ma:[…], …}}）を書き、jobs-front の `api/specialty.js` が特化サイトの一覧をこれで絞る。
   - 決め方：skill に出る求人（site-split.js の skillOnly）→ skill。それ以外は特化サイトの条件（正規表現・jobs-front の写し）に当たるものから優先順 M&A＞組込み＞PM＞コンサル＞営業 で1つ。
   - Airtable「掲載する特化サイト（手動）」`fldCTFmQxQfo1vHAG`（単一選択：jobsのみ／M&A転職／組込み転職／PM転職／コンサル転職／営業転職）が入っていればそれが優先。skill に出る求人は手動でも特化サイトに出さない（ログに名指し）。
-  - 特化サイト（〇〇tenshoku.com）とエージェントベストサーチ（agent-hi-kaku.com）で /job/<ID>/ を開くと jobs へ 301（jobs-front の vercel.json）。
+  - **特化5サイトに割り当てた求人は、特化サイトの /job/<ID>/ が正規（2026-12-26・ハチワレさん「各ドメインでちゃんと独立してほしい」）。** jobs の求人ページは残すが canonical は特化サイトを向け、jobs の sitemap には入れない（`static-pages.js` の `SPECIALTY_HOME`）。`_features` に `jobsite` がある特集も、そのサイトの /pickup/ が正規。エージェントベストサーチ（agent-hi-kaku.com）の /job/<ID>/ は jobs へ 301。
   - 11/15 の試算：jobs 13,586件のうち skill 730・M&A 155・組込み 204・PM 1,226・コンサル 1,532・営業 2,924・jobs だけ 6,815。
 - Search Console（10/19）: 求人情報は有効342件・無効0。ページ全体の未登録のうち「クロール済み - インデックス未登録」4,856件はサンプルの94%が `/job/`。求人票の本文が他媒体と同じ文面のため、Google が載せる価値を低く見ている可能性が高い。
 - 静的ページには★（気になる）・マイページが無い。右レールの「検索画面で開く」（`/?job=<求人ID>`）から使う。
@@ -838,7 +838,7 @@ pickup-src/<slug>.json（1社1ファイル）＋ _style.html（CSS）＋ _why.ht
 - ⚠ 書いてよいのは公開情報だけ。エージェント向け情報・非公開/限定公開の求人・確かめられない数字（No.1 等）・企業の応募ページへのリンク・直接応募だけの特典（入社祝い金）・出典の ATS 名や媒体名は**書かない**。詳しい決まりは `pickup-pages.js` の先頭。
 - 下書きと道具の正は手元の `C:\Users\user\focus-lp\`（data/<slug>.json に社内メモ `_todo`・出典URL `_sources` が付いている。**このリポジトリには `_todo` と `_sources` を外して置く**）。書き方は `focus-lp\tools\SCHEMA.md`。
 - 画像は `pickup-src/_visuals.js` の対応表が正。2026-12-04 の全ページ画像刷新依頼で、特集用のオリジナルAI生成画像10種（`assets/pickup-visuals/`）へ移行。企業の実際の施設ではないことを明記する。一覧と詳細は同じ画像に揃える。640px WebP はカード、1536px WebP は本文・ヒーロー、1200px JPEG は共有画像用。
-- canonical は jobs 側（特化ドメイン lp.〇〇tenshoku.com に同じ特集を置くときは jobs を正にする＝11/14 決定）。
+- 企業LPの canonical は jobs 側。テーマ別特集は、`jobsite` がある5本だけ特化サイトの /pickup/ が正（2026-12-26 に 11/14 の決定を変更）。lp.〇〇tenshoku.com の写しも同じ正規URLになる。
 - ヘッダー（4テンプレ）に「厳選特集」→ `/pickup/`。
 - まだ無いもの：Airtable の「注力」チェック（出し入れ・おすすめ順の上位寄せ・カードの厳選バッジ）。
 - **上位固定の注目企業（2026-11-26・ハチワレさん「データXとNINAEを上位固定して強化」）**：`pickup-src/_pinned.json`（companyId・slug・任意で limit）。検索画面（`template.html` の `PINNED`／`pinFirst()`）は「新着順」「おすすめ順」のとき絞り込みに合うこの会社の求人を先頭に出す（会社を交互・各社は年収順。年収順・企業名順は触らない）、カードに「注目企業」ラベル、結果の上に特設ページ（企業LP）への帯。一覧ページ・求人ページの「同じ職種の求人」（`static-pages.js` の `sortForList`）と `/pickup/` の企業LP一覧も先頭に出す。外すときは配列から消すだけ。
