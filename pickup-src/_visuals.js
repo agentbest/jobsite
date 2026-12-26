@@ -10,7 +10,7 @@ const companies = {
   varietas:'technology', willgate:'ma', wisevine:'public-finance',
 };
 const themes = {pm:'pm', consulting:'consulting', 'it-consulting':'technology',
-  ma:'ma', fde:'fde', executive:'executive', engineer:'engineer', sales:'sales', zaiseika:'public-finance', embedded:'technology'};
+  ma:'ma', fde:'fde', executive:'executive', engineer:'engineer', 'engineer-career':'technology', sales:'sales', zaiseika:'public-finance', embedded:'technology'};
 const descriptions = {
   architecture:'ガラス建築と朝の光', pm:'プロジェクトを構想するスタジオ',
   consulting:'都市を望むボードルーム', technology:'精密に並ぶサーバーラック',
