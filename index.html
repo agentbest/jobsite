@@ -725,6 +725,11 @@
   .pd-sec > h3{font-size:15px; font-weight:800; margin:0 0 12px; padding-bottom:9px; border-bottom:2px solid var(--accent-soft); display:flex; align-items:center; gap:9px}
   .pd-sec > h3::before{content:""; width:4px; height:15px; background:var(--accent); border-radius:2px}
   .pd-sec > .rich + .pd-meta{margin-top:18px; padding-top:16px; border-top:1px solid var(--line)}
+  /* 勤務条件の早見（募集要項の先頭・detailParts の quick） */
+  .pd-quick{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin:0 0 20px}
+  .pd-quick > div{background:var(--surface-2); border-radius:8px; padding:10px 12px}
+  .pd-quick dt{font-size:11.5px; font-weight:700; color:var(--ink-3)}
+  .pd-quick dd{margin:3px 0 0; font-size:14px; font-weight:700; color:var(--ink); line-height:1.5}
   .pd-meta{display:grid; grid-template-columns:auto 1fr; gap:10px 18px; font-size:13.5px}
   .pd-meta dt{color:var(--ink-3); font-weight:700; white-space:nowrap}
   .pd-meta dd{margin:0; color:var(--ink); white-space:pre-wrap}
@@ -972,6 +977,7 @@
     .rich h4{font-size:16px}
     .rich h5{font-size:14.5px}
     /* 項目名と内容を縦積みにして横潰れを防ぐ */
+    .pd-quick{grid-template-columns:repeat(2,minmax(0,1fr))}
     .pd-meta{grid-template-columns:1fr; gap:2px}
     .pd-meta dt{font-size:12.5px; color:var(--ink-3); margin-top:10px}
     .pd-meta dt:first-child{margin-top:0}
@@ -1187,7 +1193,7 @@
       </div>
       <!-- 人気のタグ。タグ検索の入口。中身は data/tags.json と実際の件数から下のJSが決める -->
       <div class="hero__quick" id="heroTags">
-        <span class="hero__quick-lbl">タグで探す</span><button type="button" data-hq-tag="remote-full">フルリモート可 <span class="mono" style="opacity:.7;font-size:11px">639</span></button><button type="button" data-hq-tag="inexperienced-ok">未経験歓迎 <span class="mono" style="opacity:.7;font-size:11px">487</span></button><button type="button" data-hq-tag="holidays-125">年間休日125日以上 <span class="mono" style="opacity:.7;font-size:11px">1366</span></button><button type="button" data-hq-tag="listed">上場企業 <span class="mono" style="opacity:.7;font-size:11px">2000</span></button><button type="button" data-hq-tag="second-newgrad">第二新卒歓迎 <span class="mono" style="opacity:.7;font-size:11px">208</span></button><button type="button" data-hq-tag="startup">スタートアップ <span class="mono" style="opacity:.7;font-size:11px">2172</span></button>
+        <span class="hero__quick-lbl">タグで探す</span><button type="button" data-hq-tag="remote-full">フルリモート可 <span class="mono" style="opacity:.7;font-size:11px">639</span></button><button type="button" data-hq-tag="inexperienced-ok">未経験歓迎 <span class="mono" style="opacity:.7;font-size:11px">487</span></button><button type="button" data-hq-tag="holidays-125">年間休日125日以上 <span class="mono" style="opacity:.7;font-size:11px">1367</span></button><button type="button" data-hq-tag="listed">上場企業 <span class="mono" style="opacity:.7;font-size:11px">2012</span></button><button type="button" data-hq-tag="second-newgrad">第二新卒歓迎 <span class="mono" style="opacity:.7;font-size:11px">209</span></button><button type="button" data-hq-tag="startup">スタートアップ <span class="mono" style="opacity:.7;font-size:11px">2174</span></button>
       </div>
       <div class="hero__stats">
         <div><b id="totalCount">0</b><span>掲載中の求人</span></div>
@@ -1428,7 +1434,7 @@
    タグは番号（t）で入っていて、TAGS の定義後（下の JOBS.forEach）で名前に戻す。 */
 const JOBS = (d=>{ if(Array.isArray(d)) return d; const k=d.k||[]; return (d.r||[]).map(row=>{ const o={}; k.forEach((key,i)=>{ const v=row[i]; if(v!==null&&v!==undefined&&v!=="") o[key]=v; }); return o; }); })(await (async()=>{
   try{
-    const r=await fetch("data/list.json?v=05ff92692e",{cache:"force-cache"});
+    const r=await fetch("data/list.json?v=81a370a0c9",{cache:"force-cache"});
     if(!r.ok) throw new Error("HTTP "+r.status);
     return await r.json();
   }catch(e){
@@ -2543,6 +2549,104 @@ document.addEventListener("click",async e=>{
 const BASE_TITLE = document.title;
 let listScroll = 0;
 
+/* DETAIL_ROWS:start 求人票の細かい項目（Airtable の22列・2026-12-26〜）を画面用に組む。
+   static-pages.js がこの範囲をそのまま読み取って使う（2か所に持たないため）。jobsite・skill・shinsotsu で同じもの（鏡写し）。
+   ・元の欄（仕事内容・勤務地・福利厚生）に「見出し＋同じ文」があり、直後が次の見出しか末尾のときだけ、そこから取り除いて別の項目に出す。
+   ・そうでないときは元の欄をそのまま残し、別の項目には出さない（同じ文を2回出さない・文を途中で切らない）。
+   ・データは変えない。JobPosting（構造化データ）は元の値を使う。 */
+function detailParts(j){
+  const d = j.detail || {};
+  const text = v => v == null ? "" : String(v).replace(/\r\n?/g, "\n");
+  const bare = l => l.replace(/^[\s#＃■□◆◇▼▽●○◎★☆▶►・※*【\[［＜<《〈「（(]+/, "").replace(/[\s】\]］＞>》〉」）):：*]+$/, "").trim();
+  const isHead = l => /^\s*(【[^】]+】|[■□◆◇▼▽●◎★▶►]|[＜<][^＞>]+[＞>]|[《〈\[［][^》〉\]］]+[》〉\]］]|#{1,6}\s|[～〜][^～〜]+[～〜]\s*$)/.test(l);
+  /* 欄の先頭が欄の名前そのもの（「■福利厚生」など）なら落とす */
+  const dropLabel = (t, names) => {
+    const ls = t.split("\n");
+    while(ls.length > 1 && (!ls[0].trim() || names.includes(bare(ls[0])))) ls.shift();
+    return ls.join("\n").trim();
+  };
+  const src = {
+    jobContent: text(j.jobContent), location: text(j.location), benefits: text(j.benefits),
+    workHours: text(j.workHours), holidays: text(j.holidays),
+  };
+  /* 見出し＋値を元の欄から取り除く。取り除けたら true */
+  const take = (key, value, word) => {
+    const v = text(value).trim(), t = src[key];
+    if(!v || !t) return false;
+    for(let i = t.indexOf(v); i >= 0; i = t.indexOf(v, i + 1)){
+      const head = t.slice(0, i).match(/(^|\n)([^\n]+?)[ \t　]*\n*$/);
+      if(!head) continue;
+      const line = head[2], b = bare(line);
+      if(b.length > 20 || !word.test(b) || !(isHead(line) || /[:：]\s*$/.test(line))) continue;
+      const rest = t.slice(i + v.length);
+      if(rest && !/^[ \t　]*(\n|$)/.test(rest)) continue;
+      const next = rest.split("\n").find(l => l.trim()) || "";
+      if(next && !isHead(next)) continue;
+      const mark = v.charAt(0);
+      if(next && /[■□◆◇▼▽●○◎★▶►【＜<《〈\[［]/.test(mark) && next.trim().charAt(0) === mark) continue;
+      const gap = /\n[ \t　]*\n/.test(t.slice(Math.max(0, i - head[0].length - 2), i - head[0].length + 1)) || /^[ \t　]*\n[ \t　]*\n/.test(rest) ? "\n\n" : "\n";
+      src[key] = (t.slice(0, i - head[0].length) + gap + rest.replace(/^\s+/, "")).trim();
+      return true;
+    }
+    return takeLines(key, v, word);
+  };
+  /* 「<試用期間> 3ヶ月」のように見出しと値が同じ行のとき（全角・半角の違いは無視して、行のまとまりごと一致したら取り除く） */
+  const norm = s => s.normalize("NFKC").replace(/\s/g, "");
+  const takeLines = (key, v, word) => {
+    const ls = src[key].split("\n"), want = norm(v);
+    for(let i = 0; i < ls.length; i++){
+      const m = norm(ls[i]).match(/^[■□◆◇●・※]*[\[<【《〈(]?([^\[\]<>【】《》〈〉():]{2,12})[\]>】》〉):]+(.+)$/);
+      if(!m || !word.test(m[1])) continue;
+      let got = m[2], k = i;
+      while(got.length < want.length && k + 1 < ls.length) got += norm(ls[++k]);
+      if(got !== want) continue;
+      const next = ls.slice(k + 1).find(l => l.trim()) || "";
+      if(next && !isHead(next) && !/^\s*[※・(（]/.test(next)) continue;
+      let s = i;
+      while(s > 0 && (!ls[s - 1].trim() || (isHead(ls[s - 1]) && word.test(bare(ls[s - 1])) && bare(ls[s - 1]).length <= 12))) s--;
+      const before = ls.slice(0, s).join("\n").trim(), after = ls.slice(k + 1).join("\n").trim();
+      src[key] = before && after ? before + "\n\n" + after : before + after;
+      return true;
+    }
+    return false;
+  };
+  const num = v => typeof v === "number" && v > 0 ? v : 0;
+  const cond = d.probationTerms === "本採用と同じ" ? "条件は本採用と同じ" : d.probationTerms === "本採用と違う" ? "期間中は条件が異なる" : "";
+  const months = num(d.probationMonths);
+  const quick = [
+    ["勤務制度", d.workSystem ? d.workSystem + (d.coreTime ? "（コアタイム " + d.coreTime + "）" : "") : ""],
+    ["休憩", num(d.breakMin) ? d.breakMin + "分" : ""],
+    ["年間休日", num(d.holidaysYear) ? d.holidaysYear + "日" + (new RegExp("(^|[^0-9０-９])" + d.holidaysYear + "\\s*日\\s*以上").test(text(j.holidays) + text(j.workHours) + text(j.benefits)) ? "以上" : "") : ""],
+    ["休日", d.holidayType || ""],
+    ["固定残業", num(d.fixedOvertime) ? d.fixedOvertime + "時間分" : ""],
+    ["賞与", num(d.bonus) ? "年" + d.bonus + "回" : ""],
+    ["昇給", num(d.raise) ? "年" + d.raise + "回" : ""],
+    ["退職金・企業年金", d.pension || ""],
+    ["転勤", d.transfer || ""],
+    ["試用期間", months ? months + "か月" + (cond ? "（" + cond + "）" : "") : ""],
+  ].filter(r => r[1]);
+  const secs = [], place = [], terms = [];
+  const move = (to, key, label, value, word) => { if(value && take(key, value, word)) to.push([label, text(value).trim()]); };
+  move(secs, "jobContent", "募集背景", d.background, /背景/);
+  move(secs, "jobContent", "配属部署", d.dept, /部署|配属|組織/);
+  move(secs, "jobContent", "開発環境", d.devEnv, /環境|スタック|技術|ツール/);
+  move(secs, "jobContent", "キャリアパス", d.career, /キャリア/);
+  move(place, "location", "アクセス", d.access, /アクセス|最寄|交通/);
+  move(place, "location", "勤務地の変更の範囲", d.changeScope, /変更の範囲/);
+  if(d.probation){ take("benefits", d.probation, /試用/); terms.push(["試用期間", text(d.probation).trim()]); }
+  move(terms, "benefits", "加入保険", d.insurance, /保険/);
+  move(terms, "benefits", "諸手当", d.allowances, /手当/);
+  move(terms, "benefits", "受動喫煙対策", d.smoking, /喫煙/);
+  return {
+    quick: quick.length >= 2 ? quick : [], secs, place, terms,
+    jobContent: dropLabel(src.jobContent, ["仕事内容", "仕事概要", "仕事についての詳細"]),
+    location: dropLabel(src.location, ["勤務地"]),
+    benefits: dropLabel(src.benefits, ["福利厚生", "待遇・福利厚生", "待遇"]),
+    workHours: dropLabel(src.workHours, ["勤務時間", "就業時間"]),
+    holidays: dropLabel(src.holidays, ["休日", "休日・休暇", "休日休暇"]),
+  };
+}
+/* DETAIL_ROWS:end */
 function metaRow(k,v){ return v?`<dt>${esc(k)}</dt><dd>${esc(mdUnesc(v))}</dd>`:""; }
 function detailOpen(){ return !$("#detail").hidden; }
 function jobName(j){ return j.position||j.jobCategory||j.title||"求人"; }
@@ -2688,12 +2792,17 @@ function renderDetail(j, keepScroll){
       </div>
     </div>`;
 
+  const dv = detailParts(j);
+  const rows = list => list.map(([k,v])=>metaRow(k,v)).join("");
+  const quick = dv.quick.length?`<dl class="pd-quick">${dv.quick.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:"";
   const reqMeta = [
     metaRow("給与（原文）", j.salaryRaw),
-    metaRow("勤務地", j.location),
-    metaRow("勤務時間", j.workHours),
-    metaRow("休日・休暇", j.holidays),
-    metaRow("福利厚生", j.benefits),
+    metaRow("勤務地", dv.location),
+    rows(dv.place),
+    metaRow("勤務時間", dv.workHours),
+    metaRow("休日・休暇", dv.holidays),
+    metaRow("福利厚生", dv.benefits),
+    rows(dv.terms),
   ].join("");
   /* 会社概要は長文なので本文組み、残りの1行項目だけを表に残す */
   const coMeta = [
@@ -2718,11 +2827,12 @@ function renderDetail(j, keepScroll){
     ${tagSec}
     ${j._full?"":`<div class="pd-sec"><p class="pd-loading" aria-live="polite">求人の詳細を読み込んでいます…</p></div>`}
     ${j._loadFailed&&!j.jobContent?`<div class="pd-sec"><p class="pd-loading">求人の詳細を読み込めませんでした。時間をおいて再度お試しください。</p></div>`:""}
-    ${sec("仕事内容", j.jobContent, true)}
+    ${sec("仕事内容", dv.jobContent, true)}
+    ${dv.secs.map(([k,v])=>sec(k, v, true)).join("")}
     ${sec("必須条件", j.must, true)}
     ${sec("歓迎条件", j.welcome, true)}
     ${sec("求める人物像", j.idealPerson, true)}
-    ${reqMeta?`<div class="pd-sec"><h3>募集要項</h3><dl class="pd-meta">${reqMeta}</dl></div>`:""}
+    ${reqMeta||quick?`<div class="pd-sec"><h3>募集要項</h3>${quick}<dl class="pd-meta">${reqMeta}</dl></div>`:""}
     ${sec("選考プロセス", j.selectionProcess, true)}
     <div class="pd-sec"><h3>この求人に応募する</h3>${cta}</div>
     ${shareHtml(j)}

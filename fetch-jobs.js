@@ -71,6 +71,31 @@ const F = {
   hidden:           'fldHvKsNpzFCEEjRV', // サイトに掲載しない（チェック）。募集中のまま公開だけしない求人（2026-10-16新設）
   siteManual:       'fldCTFmQxQfo1vHAG', // 掲載する特化サイト（手動）。1求人は最大2サイト。空なら site-assign.js が自動で選ぶ（2026-11-15新設）
 };
+/* 求人票の細かい項目（2026-12-26新設の22列）。値があるものだけ job.detail に入れる。画面は template.html の detailParts() */
+const DF = {
+  probation:        'fld007YMxPGJmotRJ', // 試用期間
+  probationMonths:  'fldjoz4eIVWtaqgwC', // 試用期間（月数）
+  probationTerms:   'fldZKJmZ9ySxZuqfm', // 試用期間中の条件（単一選択）
+  insurance:        'fldOxgvrfY3U5OdKh', // 加入保険
+  smoking:          'fld9mGnHHC3nGLjA7', // 受動喫煙対策
+  allowances:       'fldNVvbEO7wbYHUhJ', // 諸手当
+  pension:          'fldszLTFjO6eoWCFi', // 退職金・企業年金（単一選択）
+  workSystem:       'fld6TOOBBAAX6gn1K', // 勤務制度（単一選択）
+  coreTime:         'fldepvOSREMJRhqLx', // コアタイム
+  breakMin:         'fldJq1zKjWtv4xP6d', // 休憩（分）
+  holidaysYear:     'fld1E3u5rgBpAEUO1', // 年間休日数
+  holidayType:      'fldW3PFzLqYeVHskz', // 休日制度（単一選択）
+  fixedOvertime:    'fld3cEMiZ8WuD8fsR', // 固定残業（時間）
+  bonus:            'fld7CeSbiozZlQGPN', // 賞与（年回数）
+  raise:            'fldmJKW6ZwLv8N1tJ', // 昇給（年回数）
+  access:           'fld4n8WSF6M4yvo7w', // アクセス
+  transfer:         'fld0bUS9OxxheNLUY', // 転勤（単一選択）
+  changeScope:      'fldykUITioIPcWKBO', // 変更の範囲（就業場所）
+  background:       'fldRhPxReUn4wU7TF', // 募集背景
+  dept:             'fldDVp4Ywz6EkB86n', // 配属部署
+  devEnv:           'fldwh201uktnVIvAZ', // 開発環境
+  career:           'fldHpuDTwoWAJsyWW', // キャリアパス
+};
 const CO_TABLE = 'tblBNNH9sJjldPmZZ', CO_NAME = 'fld03vEbeabi8IQDN';
 const IND_TABLE = 'tblfn5HIG6pPiQ2LE', IND_NAME = 'fldXKyZtMheTlkX1r';
 
@@ -192,7 +217,7 @@ function flat(v){
   const indName = new Map(inds.map(r => [r.id, r.fields[IND_NAME] || '']));
 
   console.log('求人DB（求人票）を取得しています');
-  const recs = await listAll(TABLE_ID, Object.values(F));
+  const recs = await listAll(TABLE_ID, Object.values(F).concat(Object.values(DF)));
 
   const jobs = [];
   let skipped = 0;
@@ -265,6 +290,15 @@ function flat(v){
     const sm = flat(f[F.siteManual]);
     if(sm) job.siteManual = sm;
     for(const k of TEXT_KEYS) job[k] = sanitize(job[k], r.id, k);
+    /* 細かい項目。空の求人は detail を持たない */
+    const detail = {};
+    for(const k of Object.keys(DF)){
+      const v = f[DF[k]];
+      if(v === undefined || v === null || v === '') continue;
+      const x = typeof v === 'string' ? sanitize(v, r.id, 'detail.' + k) : (typeof v === 'object' && v.name ? v.name : v);
+      if(x !== null && x !== undefined && x !== '') detail[k] = x;
+    }
+    if(Object.keys(detail).length) job.detail = detail;
     jobs.push(job);
   }
   if(sanitized.length){
@@ -306,6 +340,9 @@ function flat(v){
   console.log(`  勤務地（都道府県）あり: ${jobs.length - noPref}件 / 空 ${noPref}件`
     + (noPref ? '（空の求人はサイトが勤務地の原文から推測します。エリアで正しく出したい求人はこの列を埋めてください）' : ''));
   const tagged = jobs.filter(j => j.tags && j.tags.length);
+  const nDetail = jobs.filter(j => j.detail).length;
+  console.log('  細かい項目（試用期間・年間休日など）あり:', nDetail, '件');
+  if(!nDetail) console.log('  ⚠ 細かい項目が1件も入っていません（DF の列IDか、取得する列の指定を確認してください）');
   console.log('  タグあり:', tagged.length, '件（1件あたり平均',
     tagged.length ? (tagged.reduce((a, j) => a + j.tags.length, 0) / tagged.length).toFixed(1) : 0, 'タグ）');
   if(jobs.length - tagged.length){
