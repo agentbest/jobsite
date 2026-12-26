@@ -34,17 +34,17 @@ function kindIssues(v, today) {
   const says = [];
   if (/アルバイト|パートタイム|(?<![ァ-ヶー])パート(?=\s*(?:募集|スタッフ|社員|[】\])>＞》\/・、_|｜]|$))/m.test(t)) says.push('アルバイト・パート');
   if (/業務委託(?!契約|先|の?営業|管理|事業|案件|エージェント|人材|の?活用)|[【\[(]\s*(?:副業|フリーランス)\s*[・\/】\])]/.test(t)) says.push('業務委託');
-  if (/派遣社員|[【\[(]\s*派遣\s*[】\])]/.test(t) && !/無期/.test(t)) says.push('派遣');
+  if (/派遣社員|[【\[(]\s*派遣\s*[】\])]/.test(t) && !/無期/.test(t)) says.push('派遣社員');
   if (/契約社員|嘱託|有期雇用/.test(t) && !/(?:嘱託|契約社員?)[^\n】\])]{0,6}(?:も可|可能|でも可|相談)/.test(t)) says.push('契約社員');
   if (/非常勤|スポット勤務|[(（]スポット/.test(t)) says.push('非常勤');
   if (!emp.length && says.length && !reg) add('雇用形態', '雇用形態が空欄で、題名は「' + says.join('・') + '」（正社員にしない）', '', says.join(','));
-  const miss = says.filter(x => !emp.includes(x));
+  const miss = says.filter(x => !emp.includes(x) && !(x === '非常勤' && emp.some(e => e === 'アルバイト・パート' || e === '業務委託')));   // 選択肢に非常勤は無いので、この2つなら合っているとみなす
   if (miss.length && !reg && emp.includes('正社員') && emp.length === 1) add('雇用形態', '題名は「' + says.join('・') + '」なのに雇用形態が「正社員」', emp.join(','), says.join(','));
   else if (!miss.length && says.length && !reg && emp.includes('正社員')) add('雇用形態', '題名に正社員の記載がないのに「正社員」も入っている', emp.join(','), says.join(','));
   else if (!says.length && emp.length === 1 && emp[0] === '正社員' && /^\s*(?:【?給与】?\s*)?時給/.test(s(v.salaryRaw)) && !/年収|年俸|月給|月収|正社員/.test(s(v.salaryRaw) + head)) add('雇用形態', '給与が時給だけなのに雇用形態が「正社員」', emp.join(','), '');
   // --- 年収の原文の中の食い違い（リバスタ 営業企画：「650万〜8,000万円」と「想定年収650万〜800万円」）
   const raw = s(v.salaryRaw).replace(/,/g, ''), tops = [];
-  for (const m of raw.matchAll(/年収[^\n\d]{0,8}(\d+)\s*(万)?\s*円?\s*[-~〜～ー–]\s*(\d+)\s*(万)?\s*円/g)) { const n = Number(m[3]) / (m[4] ? 1 : 10000); if (n >= 200) tops.push(n); }
+  for (const m of raw.matchAll(/(?<!基本給|固定給|ベース)年収[^\n\d]{0,8}(\d+)\s*(万)?\s*円?\s*[-~〜～ー–]\s*(\d+)\s*(万)?\s*円/g)) { const n = Number(m[3]) / (m[4] ? 1 : 10000); if (n >= 200) tops.push(n); }
   if (tops.length > 1 && Math.max(...tops) >= Math.min(...tops) * 3) add('給与（原文）', '原文の中で年収の上限が食い違っている（桁の誤りの疑い）', tops.join('万円 と ') + '万円', '');
   return out;
 }
