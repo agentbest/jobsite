@@ -982,3 +982,10 @@ node rebuild.js         → company/<企業ID>/index.html（会社概要・事�
   4. 既存ページ・データの削除、求人データの一括置換
   5. 複数リポジトリへの一括変更
 - Publicリポジトリ。push前にトークン・APIキーの混入をgrepで確認する（**Supabase の Secret key が入っていないこと**を特に確認）。
+
+## 勤務地の「本社所在地：」の行（2026-12-26）
+
+Airtable「勤務地」には、実際の勤務地の下に「本社所在地：〒…」を書き添える（勤務地が分からない求人はこの行だけ）。
+本社は働く場所とは限らないので、`work-location.js` の `workLoc()` で除いてから都道府県・市区町村・JobPosting の jobLocation を判定する。
+残りの文に「本社」「最寄」があるときは、これまでどおり原文を使う。求人ページの「勤務地」欄は原文のまま。
+⚠ jobsite・skill・shinsotsu・zaiseika-tenshoku に同じ `work-location.js` があり、各 `template.html` にも写しがある。片方だけ直さないこと。

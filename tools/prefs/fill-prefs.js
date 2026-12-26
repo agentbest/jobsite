@@ -46,6 +46,8 @@ const AREA_HINT = {};
 }
 const TOKYO_WARDS = ["千代田区","新宿区","文京区","台東区","墨田区","江東区","品川区","目黒区","大田区",
   "世田谷区","渋谷区","中野区","杉並区","豊島区","荒川区","板橋区","練馬区","足立区","葛飾区","江戸川区"];
+/* 「本社所在地：…」の行は勤務地の判定に使わない（work-location.js の写し。片方だけ直さないこと） */
+function workLoc(loc){ const raw=String(loc||""), rest=raw.split(/\r?\n/).filter(s=>!/^\s*本社所在地\s*[:：]/.test(s)).join("\n").trim(); return /本社|最寄/.test(rest)?raw:rest; }
 function areasOf(loc){
   loc = String(loc || "");
   const hit = PREFS.filter(p => loc.includes(p));
@@ -56,6 +58,7 @@ function areasOf(loc){
   return [...out];
 }
 function prefsOf(loc){
+  loc = workLoc(loc);
   const a = areasOf(loc);
   if(a.length) return a;
   if(/全国/.test(loc)) return ['全国'];

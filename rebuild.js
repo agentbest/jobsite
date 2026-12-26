@@ -288,9 +288,10 @@ const PREFS = ["北海道","青森県","岩手県","宮城県","秋田県","山�
 /* 勤務地の都道府県。**Airtable の「勤務地（都道府県）」列（j.prefs）が正**（2026-09-22新設）。
    列が空の求人だけ、勤務地の原文から推測する（areasOf）。「全国」「海外」は絞り込みの値としてそのまま使う。
    ⚠ template.html にも同じ関数がある。片方だけ直さないこと（勤務地の絞り込みが食い違う）。 */
+const { workLoc } = require('./work-location');   /* 「本社所在地：」の行は勤務地の判定に使わない */
 function prefsOfJob(j){
   const pf = (j.prefs || []).filter(Boolean);
-  return pf.length ? pf : areasOf(j.location || '');
+  return pf.length ? pf : areasOf(workLoc(j.location));
 }
 /* template.html の areasOf() と同じ。**片方だけ直さないこと**（勤務地の絞り込みが食い違う） */
 /* 都道府県が書かれていない求人（「取引先構内」「大阪市北区…」「東京」など）のための手掛かり。
@@ -359,6 +360,7 @@ function lighten(full){
     /* 求人タイトル(表示)は「会社名＋ポジション」なので、ポジションがあれば持たない（検索は会社名・ポジションで引ける） */
     if(o.position) delete o.title;
     /* 勤務地はカードでは県＋市区町村に整形されるだけなので長い原文は切る（詳細では原文が出る） */
+    if(typeof o.location === 'string') o.location = workLoc(o.location);
     if(typeof o.location === 'string' && o.location.length > 70) o.location = o.location.slice(0, 70);
     if(typeof o.createdAt === 'string') o.createdAt = o.createdAt.slice(0, 10);
     o.t = (j.tags || []).map(n => tagIdx.get(n)).filter(i => i !== undefined);

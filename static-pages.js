@@ -252,6 +252,7 @@ function postalPlaces(text){
   }
   return out;
 }
+const { workLoc } = require('./work-location');
 function jobPlaces(j, co){
   const prefs = (j.areas || []).filter(p => PREF_SLUG[p]);
   const place = (pref, city, zip, street) => ({ '@type': 'Place', address: Object.assign({ '@type': 'PostalAddress', addressCountry: 'JP' },
@@ -263,13 +264,14 @@ function jobPlaces(j, co){
     seen.add(ad.pref + (ad.city || '') + (ad.street || ''));
     out.push(place(ad.pref, ad.city, /^\d{3}-\d{4}$/.test(ad.zip || '') ? ad.zip : '', ad.street));
   }
-  for(const a of postalPlaces(j.location)){
+  const work = workLoc(j.location);   /* 「本社所在地：」の行は働く場所として扱わない */
+  for(const a of postalPlaces(work)){
     if(prefs.length && !prefs.includes(a.pref)) continue;
     const key = a.pref + a.city + a.street;
     if([...seen].some(k => k.startsWith(a.pref + a.city))) continue;
     seen.add(key); out.push(place(a.pref, a.city, a.zip, a.street));
   }
-  for(const m of plain(j.location).matchAll(LOC_RE)){
+  for(const m of plain(work).matchAll(LOC_RE)){
     /* 「勤務地：静岡県静岡県袋井市」のように県名が重なると市区町村側に県名が入るので、頭の県名を外して付け替える */
     let pref = m[1], city = m[2];
     for(let dup; (dup = Object.keys(PREF_SLUG).find(p => city.startsWith(p))); ){ pref = dup; city = city.slice(dup.length); }
@@ -285,7 +287,7 @@ function jobPlaces(j, co){
   /* 市区町村が拾えなかった都道府県も Place として残す */
   prefs.forEach(p => { if(![...seen].some(k => k.startsWith(p))) out.push(place(p)); });
   /* 都道府県が決まらず「本社」勤務と書かれていれば、企業DBの本社住所 */
-  if(!out.length && co && /本社/.test(String(j.location || ''))){
+  if(!out.length && co && /本社/.test(work)){
     const a = postalPlaces(co.addr)[0];
     if(a) out.push(place(a.pref, a.city, a.zip, a.street));
     else if(co.pref && PREF_SLUG[co.pref]) out.push(place(co.pref));
@@ -414,7 +416,7 @@ function logoHtml(j, extra){
 /* 勤務地の短い表記（カード用）。template.html の locLabel() を簡略化したもの */
 const PREFS = Object.keys(PREF_SLUG);
 function locShort(j){
-  const loc = String(j.location || '');
+  const loc = workLoc(j.location);
   const areas = j.areas || [];
   const lines = loc.split(/\n/).map(s => s.trim()).filter(Boolean);
   let base = '';

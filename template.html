@@ -1602,6 +1602,8 @@ const AREA_HINT={};
 /* 東京23区のうち、他の政令市に同名の区が無いものだけ */
 const TOKYO_WARDS=["千代田区","新宿区","文京区","台東区","墨田区","江東区","品川区","目黒区","大田区",
   "世田谷区","渋谷区","中野区","杉並区","豊島区","荒川区","板橋区","練馬区","足立区","葛飾区","江戸川区"];
+/* 「本社所在地：…」の行は勤務地の判定に使わない（work-location.js の写し。片方だけ直さないこと） */
+function workLoc(loc){ const raw=String(loc||""), rest=raw.split(/\r?\n/).filter(s=>!/^\s*本社所在地\s*[:：]/.test(s)).join("\n").trim(); return /本社|最寄/.test(rest)?raw:rest; }
 function areasOf(loc){
   loc=String(loc||"");
   const hit=PREFS.filter(p=>loc.includes(p));
@@ -1682,7 +1684,7 @@ function empBand(n){ return (typeof n==="number" && n>0) ? EMP_BANDS.find(b=>n<=
 /* enrich each job: prefectures + remote flag + salary sort key */
 JOBS.forEach(j=>{
   if(Array.isArray(j.t)){ j.tags=j.t.map(i=>TAGS[i]&&TAGS[i].name).filter(Boolean); delete j.t; }
-  const loc=(j.location||"");
+  const loc=workLoc(j.location);
   /* areas / remote / lead は rebuild.js が先に計算して埋めてある（本文は index.html に無いため）。
      areas の正は Airtable の「勤務地（都道府県）」列（rebuild.js の prefsOfJob）。
      無いとき（古いデータ）だけここで勤務地の原文から推測する */
