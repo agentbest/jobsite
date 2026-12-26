@@ -1,6 +1,6 @@
 {
   "slug": "engineer",
-  "order": 7,
+  "order": 7.5,
   "name": "未経験からエンジニアのおすすめ企業特集",
   "title": "未経験からエンジニアのおすすめ企業特集｜未経験歓迎のエンジニア求人｜エージェントベストジョブ転職",
   "description": "ほかの仕事からITエンジニアを目指す方へ。エージェントベストがおすすめする企業の中から、未経験の方を歓迎するエンジニアの募集がある会社をまとめました。育て方と働き方を、公開情報をもとに紹介します。",
@@ -37,12 +37,6 @@
     "url": "https://lp.engineertenshoku.com/",
     "name": "未経験からエンジニア",
     "label": "未経験からエンジニア転職（特設サイト）"
-  },
-  "jobsite": {
-    "host": "engineertenshoku.com",
-    "url": "https://www.engineertenshoku.com/",
-    "name": "エンジニア転職",
-    "label": "エンジニア転職（ITエンジニアの求人サイト）"
   },
   "companies": [
     {
