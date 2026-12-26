@@ -10,6 +10,7 @@
 
 const fs = require('fs'), path = require('path');
 const { nonJobReason } = require('./nonjob.js');   // 求人ではない行（カジュアル面談の受付・説明会・セミナー・日付の過ぎた選考会）を弾く（2026-11-14）
+const { siteBlockReason } = require('./job-kind.js');   // 区分は中途なのに新卒の求人・題名がアルバイト/業務委託/派遣の求人を弾く（2026-12-26・正本は airtable-gate/lib/job-kind.js）
 
 const BASE_ID   = 'appYkc36EvioYoL1A';   // base「人材紹介事業」
 const TABLE_ID  = 'tblyPZZasXTM2tcrV';   // table「求人DB（求人票）」
@@ -198,7 +199,7 @@ function flat(v){
   /* 募集停止の扱い（2026-10-11）。行は消さずに「募集状況」を募集停止にする運用。
      本文に「募集終了日時 YYYY-MM-DD」があって過ぎている求人も載せない（キャリアバンク由来の書式）。 */
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   // JST
-  const closed = [], expired = [], hidden = [], nonjob = [], badEmp = [];
+  const closed = [], expired = [], hidden = [], nonjob = [], wrongKind = [], badEmp = [];
   for(const r of recs){
     const f = r.fields;
     const title = (f[F.title] || '').trim();
@@ -208,6 +209,9 @@ function flat(v){
     if(f[F.hidden] === true){ hidden.push(`${r.id} ${title.slice(0, 40)}`); continue; }
     const nj = nonJobReason(`${title}\n${f[F.position] || ''}`, today);
     if(nj){ nonjob.push(`${r.id} ${nj}：${title.slice(0, 50)}`); continue; }
+    // 区分・雇用形態の入れ間違いで、中途サイトに新卒やアルバイトの求人が出るのを防ぐ最後の確認（区分が新卒の行は rebuild.js が落とす）
+    const wk = siteBlockReason({ title, position: f[F.position], must: f[F.must], salaryRaw: f[F.salaryRaw], kubun: flat(f[F.kubun]), employment: String(flat(f[F.employment]) || '').split(/\s*[\/／,、]\s*/).filter(Boolean) }, today);
+    if(wk){ wrongKind.push(`${r.id} ${wk}：${title.slice(0, 50)}`); continue; }
     /* 雇用形態は正社員・契約社員だけ載せる（2026-11-25・松岡さん指示「正社員と契約社員以外は掲載してほしくない」）。
        併記（「正社員 / アルバイト・パート」など）は求人を残し、正社員・契約社員以外の表記だけ落とす。空欄は不明なので残す */
     const empAll = flat(f[F.employment]);
@@ -280,6 +284,10 @@ function flat(v){
   if(badEmp.length){
     console.log(`  正社員・契約社員以外の雇用形態の求人を ${badEmp.length}件 除外しました:`);
     badEmp.forEach(x => console.log('    ' + x));
+  }
+  if(wrongKind.length){
+    console.log(`  ⚠ 区分が中途の新卒求人と、題名がアルバイト・業務委託・派遣の求人を ${wrongKind.length}件 除外しました。Airtable の「区分」「雇用形態」が合っているか確認してください（判定は job-kind.js）:`);
+    wrongKind.forEach(x => console.log('    ' + x));
   }
   if(expired.length){
     console.log(`  ⚠ 本文の募集終了日時を過ぎた求人を ${expired.length}件 除外しました。Airtable で「募集状況」を募集停止にしてください:`);

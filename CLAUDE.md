@@ -989,3 +989,10 @@ Airtable「勤務地」には、実際の勤務地の下に「本社所在地：
 本社は働く場所とは限らないので、`work-location.js` の `workLoc()` で除いてから都道府県・市区町村・JobPosting の jobLocation を判定する。
 残りの文に「本社」「最寄」があるときは、これまでどおり原文を使う。求人ページの「勤務地」欄は原文のまま。
 ⚠ jobsite・skill・shinsotsu・zaiseika-tenshoku に同じ `work-location.js` があり、各 `template.html` にも写しがある。片方だけ直さないこと。
+
+## 新卒・アルバイト・業務委託・派遣の求人を取り込みで弾く（`job-kind.js`・2026-12-26）
+
+ハチワレさん「新卒の求人が中途の媒体に出たり、この辺りを検閲する仕組みがほしい」。`fetch-jobs.js` が `job-kind.js` の `siteBlockReason()` を呼び、区分が中途（または空）なのに新卒の求人と、題名がアルバイト・業務委託・派遣の求人を載せずに**ログに名指し**する。Airtable の行は触らない。
+
+- 「第二新卒歓迎」「新卒採用の人事」「新卒紹介の営業」「無期雇用派遣（正社員）」「副業OK」と、「正社員/業務委託」「契約社員/アルバイト」の併記は載せる。
+- ⚠ 正本は手元の `airtable-gate/lib/job-kind.js`。jobsite と skill の `job-kind.js` はその写しで、3か所を同じ内容にする。試験は `node --test test/job-kind.test.js`（airtable-gate で実行）。
