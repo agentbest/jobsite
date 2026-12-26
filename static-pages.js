@@ -433,7 +433,7 @@ function locShort(j){
 }
 /* 特化サイト（site-assign.js の割り当て）を持つ求人は、そのサイトの求人ページを正規にする（2026-12-26・ハチワレさん「各ドメインでちゃんと独立してほしい」）。
    jobs にもページは残すが、canonical は特化サイトを向け、sitemap には入れない。skill に出る求人は今までどおり jobs が正規 */
-const SPECIALTY_HOME = { ma: 'https://www.matenshoku.com', embedded: 'https://www.kumikomitenshoku.com', pm: 'https://www.pmtenshoku.com', consult: 'https://www.consultenshoku.com', sales: 'https://www.eigyotenshoku.com' };
+const SPECIALTY_HOME = { ma: 'https://www.matenshoku.com', embedded: 'https://www.kumikomitenshoku.com', pm: 'https://www.pmtenshoku.com', consult: 'https://www.consultenshoku.com', sales: 'https://www.eigyotenshoku.com', engineersite: 'https://www.engineertenshoku.com' };
 const jobPath = j => `/job/${encodeURIComponent(j.id)}/`;
 const applyHref = (APPLY_PAGE, j) => `/${APPLY_PAGE}?job=${encodeURIComponent(j.id)}`;
 
