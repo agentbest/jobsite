@@ -5,7 +5,7 @@ hub: offer
 pubDate: 2026-11-24
 tags: ["試用期間","本採用","最低賃金"]
 related: ["shiyou-kikan","shiyou-kikan-nyusha","naitei-tsuuchi","roudou-joken-kakunin","minashi-zangyo","offer-mendan"]
-sources: [{"t":"求職者の皆さまへ 企業から受ける労働条件明示のルールが変わります（厚生労働省）","u":"https://www.mhlw.go.jp/content/001114112.pdf"},{"t":"最低賃金法（e-Gov法令検索）","u":"https://laws.e-gov.go.jp/law/334AC0000000137"},{"t":"最低賃金の減額の特例許可制度（群馬労働局）","u":"https://jsite.mhlw.go.jp/gunma-roudoukyoku/hourei_seido_tetsuzuki/saitei_tingin/chingin01_3.html"},{"t":"地域別最低賃金の全国一覧（厚生労働省）","u":"https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/minimumichiran/index.html"},{"t":"労働基準法（e-Gov法令検索）","u":"https://laws.e-gov.go.jp/law/322AC0000000049"},{"t":"モデル就業規則 令和7年12月版（厚生労働省労働基準局監督課）","u":"https://www.mhlw.go.jp/content/001620507.pdf"}]
+sources: [{"t":"求職者の皆さまへ 企業から受ける労働条件明示のルールが変わります（厚生労働省）","u":"https://www.mhlw.go.jp/content/001114112.pdf"},{"t":"最低賃金法（e-Gov法令検索）","u":"https://laws.e-gov.go.jp/law/334AC0000000137"},{"t":"最低賃金の減額の特例許可制度（群馬労働局）","u":"https://jsite.mhlw.go.jp/gunma-roudoukyoku/hourei_seido_tetsuzuki/saitei_tingin/chingin01_3.html"},{"t":"地域別最低賃金の全国一覧（厚生労働省）","u":"https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/minimumichiran/index.html"},{"t":"労働基準法（e-Gov法令検索）","u":"https://laws.e-gov.go.jp/law/322AC0000000049"},{"t":"モデル就業規則 令和8年12月版（厚生労働省労働基準局監督課）","u":"https://www.mhlw.go.jp/content/001786195.pdf"}]
 ---
 試用期間中の給与は、本採用後と同じ求人もあれば、低く設定されている求人もあります。違う場合は、試用期間中の額が求人票や労働条件通知書に示されることになっていて、厚生労働省のリーフレットにも「月給◯◯円（ただし、試用期間中は月給◯◯円）」という記載例があります。低く設定されていても、最低賃金を下回ることができるのは、会社が都道府県労働局長の許可を受けた場合に限られます。本採用については、いつ・どんな基準で判断され、給与がいつから本採用後の額に切り替わるのかを、就業規則と労働条件通知書で確かめます。
 

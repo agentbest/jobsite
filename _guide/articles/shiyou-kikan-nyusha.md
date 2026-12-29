@@ -5,7 +5,7 @@ hub: offer
 pubDate: 2026-11-24
 tags: ["試用期間","入社後","本採用"]
 related: ["shiyou-kikan","shiyou-kikan-chingin","nyusha-go","nyusha-go-tenshoku","naitei-tsuuchi"]
-sources: [{"t":"モデル就業規則（令和7年12月版・厚生労働省労働基準局監督課）","u":"https://www.mhlw.go.jp/content/001620507.pdf"},{"t":"適用事業所と被保険者（日本年金機構）","u":"https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/20150518.html"},{"t":"年次有給休暇はどのような場合に、何日与えなければならないのでしょうか？（スタートアップ労働条件・厚生労働省）","u":"https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q1.html"},{"t":"総合労働相談コーナーのご案内（厚生労働省）","u":"https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html"}]
+sources: [{"t":"モデル就業規則（令和8年12月版・厚生労働省労働基準局監督課）","u":"https://www.mhlw.go.jp/content/001786195.pdf"},{"t":"適用事業所と被保険者（日本年金機構）","u":"https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/20150518.html"},{"t":"年次有給休暇はどのような場合に、何日与えなければならないのでしょうか？（スタートアップ労働条件・厚生労働省）","u":"https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q1.html"},{"t":"総合労働相談コーナーのご案内（厚生労働省）","u":"https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html"}]
 ---
 試用期間中に気をつけたいのは、①就業規則と労働条件通知書で試用期間の決まりを確かめること、②上司と期待されている役割や評価の観点をすり合わせること、③勤怠と給与明細を毎月確かめることの3つです。試用期間中も労働契約はすでに成立していて、報酬が支払われていれば社会保険の加入の対象にもなります。不安なことは早めに確かめ、記録を残しておくと、本採用までを落ち着いて過ごしやすくなります。
 

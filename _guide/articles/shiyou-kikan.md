@@ -5,7 +5,7 @@ hub: posting-terms
 pubDate: 2026-11-22
 tags: ["試用期間","労働条件","求人票の読み方"]
 related: ["shiyou-kikan-nyusha","seishain-keiyaku","naitei-tsuuchi","kyujin-houtei-meiji","nyusha-go"]
-sources: [{"t":"求職者の皆さまへ 企業から受ける労働条件明示のルールが変わります（厚生労働省）","u":"https://www.mhlw.go.jp/content/001114112.pdf"},{"t":"モデル就業規則 令和7年12月版（厚生労働省労働基準局監督課）","u":"https://www.mhlw.go.jp/content/001620507.pdf"},{"t":"個別労働紛争のあっせん事例 試用期間中の解雇（厚生労働省）","u":"https://www.mhlw.go.jp/churoi/assen/dl/jirei09.pdf"},{"t":"労働基準法（e-Gov法令検索）","u":"https://laws.e-gov.go.jp/law/322AC0000000049"},{"t":"労働契約法（e-Gov法令検索）","u":"https://laws.e-gov.go.jp/law/419AC0000000128"},{"t":"民法（e-Gov法令検索）","u":"https://laws.e-gov.go.jp/law/129AC0000000089"}]
+sources: [{"t":"求職者の皆さまへ 企業から受ける労働条件明示のルールが変わります（厚生労働省）","u":"https://www.mhlw.go.jp/content/001114112.pdf"},{"t":"モデル就業規則 令和8年12月版（厚生労働省労働基準局監督課）","u":"https://www.mhlw.go.jp/content/001786195.pdf"},{"t":"個別労働紛争のあっせん事例 試用期間中の解雇（厚生労働省）","u":"https://www.mhlw.go.jp/churoi/assen/dl/jirei09.pdf"},{"t":"労働基準法（e-Gov法令検索）","u":"https://laws.e-gov.go.jp/law/322AC0000000049"},{"t":"労働契約法（e-Gov法令検索）","u":"https://laws.e-gov.go.jp/law/419AC0000000128"},{"t":"民法（e-Gov法令検索）","u":"https://laws.e-gov.go.jp/law/129AC0000000089"}]
 ---
 試用期間がある求人は、「期間の長さ」「試用期間中の給与や雇用形態が本採用後と違うか」「延長の定めがあるか」の3点を読みます。試用期間は、入社後に仕事への適性などを見るための期間ですが、その間も労働契約は成立しています。会社が試用期間中だからといって自由に解雇できるわけではなく、働く側にとっても、条件の違いを入社前に把握しておけば心配しすぎる必要はありません。
 
