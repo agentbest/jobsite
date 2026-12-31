@@ -786,10 +786,11 @@ async function submit(){
     timing:      val("timing") || null,
     job_hunting_status: val("status") || null,
     referrer:    val("referrer") || null,   /* Airtable「求職者（HP）」の「知ったきっかけ」に入る */
-    message:     val("message") || null,
+    /* 特化サイトでも同じフォームが出るので、応募元のサイトを先頭に付ける（Airtable「ご希望・ご質問」・メールで見分ける。財政課転職と同じやり方） */
+    message:     ["【応募元サイト："+location.host+"】", val("message")].filter(Boolean).join("\n"),
     consent:     true,
     source:      "jobsite",
-    page_path:   location.pathname + location.search
+    page_path:   location.host + location.pathname + location.search
   };
 
   try{
