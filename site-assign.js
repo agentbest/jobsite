@@ -24,10 +24,14 @@ const SPECIALTY = {
   sales: { label: '営業転職', role: /営業(?!事務|アシスタント|サポート|所|日)|セールス(?!フォース)|アカウント(?:エグゼクティブ|マネージャー)|\b(?:sales|account executive|account manager|SDR|BDR)\b/i },
   /* engineertenshoku.com（2026-12-26）。職種の末尾「（エンジニア）」。研究開発は化学・創薬などが多いので載せない（ハチワレさん指示） */
   engineersite: { label: 'エンジニア転職', role: /（エンジニア）$/ },
+  /* marketingtenshoku.com（2026-12-31）。職種がマーケティング・メディアプランナー・広告のプロデューサーの求人と、求人名で分かるもの */
+  marketingsite: { label: 'マーケティング転職', role: /（マーケティング）$|^マーケティング$|^メディアプランナー（広告）|^プロデューサー・ディレクター（広告）/,
+    name: /マーケ|marketing|広告運用|運用型広告|リスティング|SEO|広報|PR(?:担当|職|・|\/)|インフルエンサー|SNS(?:運用|担当|マーケ)|商品企画|ブランド(?:マネ|担当|戦略)|EC(?:運営|担当|サイト運)|CRM担当|メディアプランナー|PMM/i,
+    not: /営業|セールス|エンジニア|人事|採用|経理|総務|アシスタント|障がい/, notCat: /営業|エンジニア|人事|事務|管理/ },
 };
 /* 当たる特化サイトが複数あるときの優先順：狭い領域ほど先（M&Aコンサル営業 → M&A） */
 /* エンジニア転職は最後：先のサイトに当たらなかったエンジニア求人だけが入り、既存サイトの求人は減らない */
-const PRIORITY = ['ma', 'embedded', 'pm', 'consult', 'sales', 'engineersite'];
+const PRIORITY = ['ma', 'embedded', 'pm', 'consult', 'sales', 'engineersite', 'marketingsite'];
 const MANUAL = Object.fromEntries(Object.entries(SPECIALTY).map(([k, v]) => [v.label, k]));
 MANUAL['jobsのみ'] = '';
 
@@ -41,6 +45,10 @@ function embeddedRole(position, category) {
 function matches(key, j) {
   const pos = String(j.position || ''), cat = String(j.jobCategory || ''), title = String(j.title || '');
   if (key === 'embedded') return embeddedRole(pos || title, cat);
+  if (key === 'marketingsite') {
+    const s = SPECIALTY.marketingsite, p = (pos || title).normalize('NFKC');
+    return s.role.test(cat) || (s.name.test(p) && !s.not.test(p) && !s.notCat.test(cat));
+  }
   if (key === 'engineersite') return SPECIALTY.engineersite.role.test(cat) && !/研究開発/.test(cat);
   const re = SPECIALTY[key].role;
   return [pos, cat].some(v => re.test(v.normalize('NFKC'))) || (!pos && re.test(title.normalize('NFKC')));
