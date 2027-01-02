@@ -26,6 +26,16 @@
 <!-- 運営会社＝転職エージェント（有料職業紹介 13-ユ-316964）であることを検索エンジンに示す。コーポレートと同じ @id -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["Organization","EmploymentAgency"],"@id":"https://www.agent-best.net/#organization","name":"株式会社エージェントベスト","alternateName":"AGENT BEST","url":"https://www.agent-best.net/","logo":"https://www.agent-best.net/logo.png","description":"IT・スタートアップ・M&A・コンサル領域に特化した転職エージェント。20代・30代の若手ハイクラス・ハイエンド層の転職を支援しています。","address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"東京都","addressLocality":"港区","streetAddress":"六本木4-8-7 嶋田ビル5階"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"有料職業紹介事業許可","credentialCategory":"厚生労働大臣許可","identifier":"13-ユ-316964","recognizedBy":{"@type":"GovernmentOrganization","name":"厚生労働省"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://jobs.agent-best.net/#website","url":"https://jobs.agent-best.net/","name":"エージェントベストジョブ転職","inLanguage":"ja","publisher":{"@id":"https://www.agent-best.net/#organization"}}</script>
+<script>
+  /* ?job=<求人ID> で開いたときは、全求人の一覧（data/list.json・圧縮後 約3MB）を待たずに、
+     静的ページ /job/<求人ID>/（約16KB）の中身を先に出す（2027-01-02）。ここでは取りに行くだけ。差し込みは #applybar の直後 */
+  (function(){
+    var id=new URLSearchParams(location.search).get("job");
+    if(!id || !/^rec[A-Za-z0-9]+$/.test(id) || !window.fetch) return;
+    window.__jobPreview={id:id, shown:false, done:false,
+      req:fetch("/job/"+id+"/").then(function(r){ return r.ok?r.text():""; }).catch(function(){ return ""; })};
+  })();
+</script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1XXMP8Y1B4"></script>
 <script>
@@ -1399,6 +1409,34 @@
 
 <!-- スマホで求人詳細を見ている間だけ、画面下部に応募ボタンを固定する -->
 <div class="applybar" id="applybar" hidden></div>
+<script>
+  /* 求人の先出し（上の __jobPreview）。一覧が届くと openDetail() が引き継ぐ。本文は差し替えない（読んでいる位置がずれるため） */
+  (function(){
+    var p=window.__jobPreview; if(!p) return;
+    var $=function(id){ return document.getElementById(id); };
+    p.req.then(function(html){
+      if(!html || p.done) return;
+      var d=new DOMParser().parseFromString(html,"text/html");
+      var main=d.querySelector(".dt-main"), side=d.querySelector(".dt-side"), bar=d.querySelector(".applybar"), crumb=d.querySelector(".crumb");
+      if(!main || !side || !bar) return;
+      $("detailBody").innerHTML=main.innerHTML;
+      $("detailSide").innerHTML=side.innerHTML;
+      $("applybar").innerHTML=bar.innerHTML;
+      if(crumb) $("crumb").innerHTML=crumb.innerHTML;
+      $("listView").hidden=true; $("detail").hidden=false; $("applybar").hidden=false;
+      document.body.classList.add("detail-open");
+      p.baseTitle=document.title; document.title=d.title;
+      p.shown=true;
+    });
+    /* 一覧が届くまでの間だけ働く：応募クリックの記録と「一覧に戻る」。届いたあとは本体の処理に任せる */
+    document.addEventListener("click",function(e){
+      if(p.done || !p.shown || !e.target.closest) return;
+      var a=e.target.closest("a[data-apply]");
+      if(a && typeof window.gtag==="function") window.gtag("event","apply_click",{job_id:a.getAttribute("data-apply"), page_path:location.pathname, source:"preview"});
+      if(e.target.closest("#dtBack")) location.href="/";
+    });
+  })();
+</script>
 
 <!-- 「気になる」が一定数たまった人にだけ出す登録案内。ログイン済み・辞退済みには出ない。 -->
 <aside class="signal" id="signal" role="region" aria-labelledby="signalTitle" hidden>
@@ -2544,7 +2582,7 @@ document.addEventListener("click",async e=>{
    ワークポート/JAC と同じく、求人詳細は「一覧とは別のページ」として扱う。
    静的サイトなので実体は同じ index.html だが、?job=<求人ID> を pushState で
    積むので、戻るボタン・URL共有・ブラウザ履歴が普通のページと同じように動く。 */
-const BASE_TITLE = document.title;
+const BASE_TITLE = (window.__jobPreview && window.__jobPreview.baseTitle) || document.title;   /* 先出しで題名を変える前のもの */
 let listScroll = 0;
 
 /* DETAIL_ROWS:start 求人票の細かい項目（Airtable の22列・2026-12-26〜）を画面用に組む。
@@ -2734,13 +2772,17 @@ function openDetail(id){
   if(!j) return false;
   if(!detailOpen()) listScroll = window.pageYOffset;
   currentJob=j;
+  /* 静的ページの中身を先に出してあるときは、それを引き継ぐ（最初の1回だけ） */
+  const pv=window.__jobPreview, taken=!!(pv&&!pv.done&&pv.shown&&pv.id===id);
+  if(pv) pv.done=true;
   pushSeen(j.id);
   track("job_detail_open", {job_id:j.id, job_name:jobName(j), company:j.company||"", job_category:j.jobCategory||"", salary_max:j.salaryMax||0});
-  renderDetail(j,false);
-  if(!j._full) loadDetail(j).then(()=>{ if(currentJob===j && detailOpen()) renderDetail(j,true); });
+  renderDetail(j,taken,taken);
+  if(!taken && !j._full) loadDetail(j).then(()=>{ if(currentJob===j && detailOpen()) renderDetail(j,true); });
   return true;
 }
-function renderDetail(j, keepScroll){
+/* keepBody … 本文とパンくずは静的ページから先に出したものを残し、右の欄と下の応募バーだけ作り直す */
+function renderDetail(j, keepScroll, keepBody){
   const tags=[];
   if(j.jobCategory) tags.push(`<span class="tag tag--cat">${esc(j.jobCategory)}</span>`);
   empList(j).forEach(t=>tags.push(`<span class="tag">${esc(t)}</span>`));
@@ -2814,7 +2856,7 @@ function renderDetail(j, keepScroll){
     ?`<div class="pd-sec"><h3>企業情報</h3>${coBody}${coMeta?`<dl class="pd-meta">${coMeta}</dl>`:""}</div>`
     :"";
 
-  $("#detailBody").innerHTML=`
+  if(!keepBody) $("#detailBody").innerHTML=`
     <div class="dt-head">
       <div class="dt-co-row">${logoHtml(j,"jrow__logo--lg")}<p class="dt-co">${j.companyId?`<a href="/company/${encodeURIComponent(j.companyId)}/" style="color:inherit" title="会社概要・募集中の求人を見る">${esc(j.company||"企業非公開")}</a>`:esc(j.company||"企業非公開")}</p></div>
       <h1 class="dt-title" id="pdTitle">${esc(jobName(j))}</h1>
@@ -2843,7 +2885,7 @@ function renderDetail(j, keepScroll){
     <a class="btn-apply" href="${esc(applyHref(j))}" data-apply="${esc(j.id)}">この求人に応募する</a>`;
   bar.hidden=false;
 
-  $("#crumb").innerHTML=crumbJob(j);
+  if(!keepBody) $("#crumb").innerHTML=crumbJob(j);
   $("#listView").hidden=true;
   $("#detail").hidden=false;
   document.body.classList.add("detail-open");
@@ -2854,6 +2896,7 @@ function renderDetail(j, keepScroll){
 }
 
 function showListView(){
+  if(window.__jobPreview) window.__jobPreview.done=true;
   $("#detail").hidden=true;
   $("#listView").hidden=false;
   $("#applybar").hidden=true;
